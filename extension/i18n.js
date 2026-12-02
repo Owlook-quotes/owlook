@@ -14,6 +14,8 @@
     "Ripristina posizione e dimensioni": "Reset position and size", "Ripristina posizione e dimensioni del pannello": "Reset the panel's position and size",
     "Trascina per allargare": "Drag to widen", "Trascina per allargare la lista o il grafico": "Drag to resize the list or the chart", "Riempi lo schermo": "Fill the screen", "Riduci": "Restore size", "Trascina per allungare": "Drag to lengthen", "Trascina per allungare verso l'alto": "Drag to extend upward", "Trascina per spostare": "Drag to move",
     "Apri o chiudi il pannello": "Open or close the panel", "Lista": "List", "Portafoglio": "Portfolio",
+    "Indietro (Ctrl+Z)": "Back (Ctrl+Z)",
+    "Indietro": "Back",
     "Cerca…": "Search…", "Cerca nella lista o aggiungi un ticker": "Search the list or add a ticker", "Cerca nella lista o aggiungi un ticker (tasto /)": "Search the list or add a ticker (/ key)",
     "Cerca nel portafoglio o aggiungi un titolo": "Search the portfolio or add a holding", "Cerca nel portafoglio o aggiungi un titolo (tasto /)": "Search the portfolio or add a holding (/ key)",
     "Cancella": "Clear", "Cancella la ricerca": "Clear the search",
@@ -52,6 +54,7 @@
     "Il file contiene liste, portafoglio, titoli in evidenza e impostazioni: usalo per non perderli cambiando cartella o PC.": "The file contains your lists, portfolio, featured tickers and settings: use it so you don't lose them when you change folder or PC.",
     "File non valido: scegli un file esportato da Owlook.": "Invalid file: choose a file exported from Owlook.", "Sostituisci": "Replace",
     "Scarica una lista in formato .txt": "Download a list as .txt", "Lista da scaricare": "List to download", "Scarica .txt": "Download .txt", "Un ticker per riga (es. AAPL, ^GSPC, BTC-USD).": "One ticker per line (e.g. AAPL, ^GSPC, BTC-USD).",
+    "Segnali": "Signals", "Segnali: titoli per l'intraday e da tenere overnight": "Signals: stocks for intraday and to hold overnight",
     "Siti esclusi": "Excluded sites", "Sito da escludere": "Site to exclude", "es. intranet.azienda.it": "e.g. intranet.company.com", "Nessun sito escluso.": "No excluded sites.", "Riattiva": "Re-enable",
     "Qui il widget non compare e non scarica nulla. Per riattivarlo su un sito, toglilo da questa lista.": "The widget doesn't show or download anything on these sites. To re-enable it on a site, remove it from this list.",
     // ---- grafico ----

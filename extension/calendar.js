@@ -423,6 +423,103 @@ async function blsRelease(k, t) {
   const html = await fetchText(`${BLS}/news.release/${REL_CODE[k]}.nr0.htm?t=${Math.floor(Date.now() / 2000)}`, 8000);
   return parseRelease(k, html, expected(k, t));
 }
+// ---------- Comunicato BEA appena uscito (PIL, redditi e spesa con l'inflazione PCE) ----------
+// FRED riprende i dati del BEA da qualche minuto a un'ora dopo l'uscita: leggo il comunicato sul sito del BEA, online
+// alle 8:30 in punto. L'indirizzo nasce dal titolo (Drupal/Pathauto: minuscole, niente punteggiatura né parole come
+// "by", trattini, al massimo 100 caratteri con "/news/AAAA/", tagliato a fine parola).
+const BEA = "https://www.bea.gov";
+const BEA_STOP = new Set("a an as at before but by for from is in into like of off on onto per since than the this that to up via with".split(" "));
+function beaPath(title, year) {
+  const w = title.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9\s-]/g, " ").split(/[\s-]+/).filter((x) => x && !BEA_STOP.has(x));
+  const base = `/news/${year}/`;
+  let out = "";
+  for (const x of w) { const n = out ? `${out}-${x}` : x; if ((base + n).length > 100) break; out = n; }
+  return base + out;
+}
+const MONTH_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const ORD_Q = ["1st", "2nd", "3rd", "4th"], WORD_Q = ["first", "second", "third", "fourth"];
+// titoli dal calendario del BEA (per il giorno dell'uscita), una volta al giorno
+let beaSched = null;
+async function beaSchedTitles(t) {
+  const p = nyParts(t), day = `${MONTH_EN[p.m - 1]} ${p.d}`;
+  if (!beaSched || beaSched.d !== iso(p.y, p.m, p.d)) {
+    beaSched = { d: iso(p.y, p.m, p.d), txt: "" };
+    for (const u of ["/news/schedule", "/news/schedule/full"]) { try { beaSched.txt += " " + relText(await fetchText(BEA + u, 8000)); } catch (_) {} }
+  }
+  const out = [], re = new RegExp(`\\b${day}\\s+\\d{1,2}:\\d{2}\\s*[AP]M\\s+(?:N\\s?ews|D\\s?ata|News Release)?\\s*(.+?)(?=\\s+(?:View\\b|\\||(?:${MONTH_EN.join("|")})\\s+\\d{1,2}\\s+\\d{1,2}:\\d{2})|$)`, "g");
+  let m;
+  while ((m = re.exec(beaSched.txt))) out.push(m[1].trim());
+  return out;
+}
+// indirizzi possibili del comunicato: dal titolo in calendario, poi dai titoli abituali
+async function beaUrls(k, t) {
+  const p = nyParts(t), exp = expected(k, t), urls = [];
+  const titles = (await beaSchedTitles(t).catch(() => [])).filter((x) => (k === "gdp" ? /^(GDP|Gross Domestic Product)\b(?! by)/i.test(x) && /Quarter/i.test(x) : /^Personal Income and Outlays\b/i.test(x)));
+  if (k === "pce") titles.push(`Personal Income and Outlays, ${MONTH_EN[exp.m - 1]} ${exp.y}`);
+  else {
+    const q = (exp.m - 1) / 3, qy = `${ORD_Q[q]} Quarter${q === 3 ? " and Year" : ""} ${exp.y}`;
+    const n = (p.m - (exp.m + 2) + 12) % 12; // mesi dopo la fine del trimestre: 1 prima stima, 2 seconda, 3 terza
+    if (n <= 1) titles.push(`GDP (Advance Estimate), ${qy}`);
+    else if (n === 2) titles.push(`GDP (Second Estimate) and Corporate Profits, ${qy}`, `GDP (Second Estimate), ${qy}`);
+    else titles.push(`GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, ${qy}`);
+  }
+  for (const x of titles) { const u = beaPath(x, p.y); if (!urls.includes(u)) urls.push(u); }
+  return urls.slice(0, 3);
+}
+function beaText(html) { return relText(html).replace(/[–—](?=\d)/g, "-"); }
+// PIL: "Real gross domestic product (GDP) increased at an annual rate of 3.5 percent in the third quarter of 2026".
+// Il deflatore del PIL non è nel comunicato in HTML: arriva da FRED poco dopo (vedi actual).
+function parseBeaGdp(html, exp) {
+  const txt = beaText(html), q = (exp.m - 1) / 3;
+  // tollerante agli spazi lasciati dai tag (sul sito: "<strong>Real gross domestic product (GDP</strong>) increased")
+  const m = /Real gross domestic product\s*\(\s*GDP\s*\)\s*(increased|decreased|was unchanged)(?:\s+at an annual rate of\s+(\d+(?:\.\d+)?)\s*percent)?\s+in the\s+(first|second|third|fourth)\s+quarter of\s+(\d{4})/i.exec(txt);
+  if (!m || WORD_Q.indexOf(m[3].toLowerCase()) !== q || +m[4] !== exp.y) return null;
+  const g = /unchanged/i.test(m[1]) ? 0 : (/decreas/i.test(m[1]) ? -1 : 1) * +m[2];
+  return { vals: { gdp: pc(g) }, prevs: {}, est: [] };
+}
+// Redditi e spesa: tabella "Personal Income and Related Measures" (mese prima | mese) e, se manca, le frasi
+function parseBeaPio(html, exp) {
+  let txt = beaText(html);
+  const ti = new RegExp(`Personal Income and Outlays,\\s+${MONTH_EN[exp.m - 1]}\\s+${exp.y}\\b`, "i").exec(txt);
+  if (!ti) return null;
+  txt = txt.slice(ti.index);
+  const vals = {}, prevs = {};
+  const row = (lab) => { const r = new RegExp(`${lab}\\s+(-?\\d+\\.\\d)\\s+(-?\\d+\\.\\d)(?=\\s|$)`, "i").exec(txt); return r ? [+r[1], +r[2]] : null; };
+  const set = (key, r) => { if (r) { vals[key] = pc(r[1]); prevs[key] = pc(r[0]); } };
+  set("inc_mm", row("Current-dollar personal income"));
+  set("spend_mm", row("Current-dollar (?:PCE|personal consumption expenditures(?:\\s*\\(\\s*PCE\\s*\\))?)"));
+  set("pce_mm", row("PCE price index"));
+  set("cpce_mm", row("PCE price index,? excluding food and energy"));
+  const iM = txt.search(/From the preceding month, the PCE price index/i), iY = txt.search(/From the same month one year ago, the PCE price index/i);
+  if (!vals.pce_mm && iM >= 0) vals.pce_mm = pc(relChg(txt, /From the preceding month, the PCE price index/i));
+  if (!vals.cpce_mm && iM >= 0) vals.cpce_mm = pc(relChg(txt.slice(iM), /Excluding food and energy, the PCE price index/i));
+  if (iY >= 0) { vals.pce_yy = pc(relChg(txt, /From the same month one year ago, the PCE price index/i)); vals.cpce_yy = pc(relChg(txt.slice(iY), /Excluding food and energy, the PCE price index/i)); }
+  const amt = (re) => { const r = re.exec(txt); if (!r) return null; return (/decreas/i.test(r[1]) ? -1 : 1) * (r[2] ? 0 : +r[3]); };
+  if (!vals.inc_mm) vals.inc_mm = pc(amt(/Personal income\s+(increased|decreased)\s+\$\s?[\d.,]+\s+(?:billion|trillion)\s*\(\s*(less than\s+)?(\d+\.\d)\s*percent/i));
+  if (!vals.spend_mm) vals.spend_mm = pc(amt(/personal consumption expenditures\s*\(\s*PCE\s*\)\s*(increased|decreased)\s+\$\s?[\d.,]+\s+(?:billion|trillion)\s*\(\s*(less than\s+)?(\d+\.\d)\s*percent/i));
+  for (const x of Object.keys(vals)) if (!vals[x]) delete vals[x];
+  for (const x of Object.keys(prevs)) if (!prevs[x]) delete prevs[x];
+  return vals.pce_mm && vals.cpce_mm ? { vals, prevs, est: [] } : null;
+}
+async function beaRelease(k, t) {
+  const exp = expected(k, t), stamp = Math.floor(Date.now() / 2000);
+  for (const u of await beaUrls(k, t)) {
+    let html;
+    try { html = await fetchText(`${BEA}${u}?t=${stamp}`, 8000); } catch (_) { continue; } // prima delle 8:30 la pagina non c'è
+    const r = k === "gdp" ? parseBeaGdp(html, exp) : parseBeaPio(html, exp);
+    if (r) return { ...r, url: BEA + u };
+  }
+  return null;
+}
+// FRED (St. Louis Fed): serie del BEA, aggiornate da pochi minuti a un'ora dopo l'uscita
+async function fredActual(k, t) {
+  const y = nyParts(t).y, exp = expected(k, t), defs = FRED_SER[k], ids = [...new Set(Object.values(defs).map((d) => d[1]))], vals = {}, prevs = {};
+  const ser = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await fredSeries(id, y)])));
+  const last = (id) => ser[id][ser[id].length - 1];
+  const fresh = ids.every((id) => same(last(id), exp));
+  if (fresh) for (const [key, [kind, id]] of Object.entries(defs)) { vals[key] = metric(kind, ser[id]); prevs[key] = metric(kind, ser[id].slice(0, -1)); }
+  return { vals, prevs, fresh };
+}
 async function computeActual(k, t, prev) {
   const y = nyParts(t).y, exp = expected(k, t), vals = {}, prevs = {};
   const both = (key, kind, ser) => { vals[key] = metric(kind, ser); prevs[key] = metric(kind, ser.slice(0, -1)); };
@@ -441,14 +538,14 @@ async function computeActual(k, t, prev) {
     fresh = same(a[a.length - 1], exp) && same(b[b.length - 1], exp);
     if (fresh) { both("ret_mm", "mm", a); both("cret_mm", "mm", b); }
   } else if (FRED_SER[k]) {
-    const defs = FRED_SER[k], ids = [...new Set(Object.values(defs).map((d) => d[1]))];
-    const ser = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await fredSeries(id, y)])));
-    const last = (id) => ser[id][ser[id].length - 1];
-    fresh = ids.every((id) => same(last(id), exp));
-    if (fresh) for (const [key, [kind, id]] of Object.entries(defs)) both(key, kind, ser[id]);
+    // prima il comunicato del BEA (subito alle 8:30); FRED solo se non riesco a leggerlo
+    const rel = await beaRelease(k, t).catch(() => null);
+    if (rel) return { vals: rel.vals, prevs: rel.prevs, fresh: true, src: "bea", est: rel.est, url: rel.url, fd: Object.keys(FRED_SER[k]).every((x) => rel.vals[x]) ? 1 : 0 }; // fd: completo, FRED non serve
+    const f = await fredActual(k, t);
     // PIL: seconda e terza stima rivedono lo stesso trimestre. Lo considero aggiornato se il valore
     // è cambiato rispetto alla stima precedente, oppure passati 90 minuti dall'uscita.
-    if (fresh && k === "gdp" && prev && prev.gdp && Date.now() - t < 90 * 60000 && parseFloat(prev.gdp) === parseFloat(vals.gdp)) fresh = false;
+    if (f.fresh && k === "gdp" && prev && prev.gdp && Date.now() - t < 90 * 60000 && parseFloat(prev.gdp) === parseFloat(f.vals.gdp)) f.fresh = false;
+    return { vals: f.fresh ? f.vals : {}, prevs: f.fresh ? f.prevs : {}, fresh: f.fresh };
   } else if (k === "fomc") {
     const d = nyParts(t), url = `${FED}/newsevents/pressreleases/monetary${d.y}${pad(d.m)}${pad(d.d)}a.htm`;
     const r = await fetch(url, { cache: "no-store" });
@@ -488,7 +585,29 @@ async function actual(k, t, prev) {
     })().finally(() => { delete actJob[key + ":p"]; });
     return actJob[key + ":p"];
   }
-  if (c && c.fresh) return c;
+  // letto dal comunicato del BEA: quando FRED ha il dato nuovo completo quello che il comunicato non dà (deflatore
+  // ufficiale del PIL al posto di quello calcolato, qualche variazione) e mi fermo. Intanto rispondo con quello che ho.
+  if (c && c.fresh && c.src === "bea" && !c.fd && Date.now() - t > 8 * 60000 && (!c.fAt || Date.now() - c.fAt > 10 * 60000) && !actJob[key + ":f"]) {
+    actJob[key + ":f"] = (async () => {
+      let f = null;
+      try { f = await fredActual(k, t); } catch (_) {}
+      const { act: a2 = {} } = await chrome.storage.local.get("act").catch(() => ({}));
+      const base = a2[key] && a2[key].fresh ? a2[key] : c;
+      let out = { ...base, fAt: Date.now() };
+      // PIL: FRED è aggiornato se ha lo stesso PIL del comunicato (se la stima non è cambiata, dopo 90 minuti)
+      const ok = f && f.fresh && (k !== "gdp" || (parseFloat(f.vals.gdp) === parseFloat(base.vals.gdp)
+        && (Date.now() - t > 90 * 60000 || !prev || !prev.gdp || parseFloat(prev.gdp) !== parseFloat(base.vals.gdp))));
+      if (ok) {
+        const vals = { ...base.vals };
+        for (const x of Object.keys(f.vals)) if (f.vals[x] && (!vals[x] || (base.est || []).includes(x))) vals[x] = f.vals[x];
+        out = { ...out, vals, prevs: { ...(f.prevs || {}), ...(base.prevs || {}) }, est: [], fd: 1 };
+      } else if (Date.now() - t > 6 * 3600000) out.fd = 1; // dopo 6 ore resta il valore del comunicato
+      a2[key] = out;
+      await chrome.storage.local.set({ act: a2 }).catch(() => {});
+      return out;
+    })().finally(() => { delete actJob[key + ":f"]; });
+  }
+  if (c && c.fresh) return c.src === "bea" && !c.fd ? { ...c, part: 1 } : c; // part: la pagina richiede ogni minuto
   if (Date.now() < t) return { fresh: false, vals: {} };
   // nei 10 minuti dopo l'uscita chiedo il dato ogni pochi secondi (BLS: finché resta margine sul limite giornaliero)
   const since = Date.now() - t, n = BLS_SER[k] ? await blsCount(false) : 0;
@@ -503,7 +622,7 @@ async function actual(k, t, prev) {
     a2[key] = out;
     for (const x of Object.keys(a2)) if (+x.split(":")[1] < Date.now() - 30 * 86400000) delete a2[x]; // tengo un mese
     await chrome.storage.local.set({ act: a2 }).catch(() => {});
-    return out;
+    return out.fresh && out.src === "bea" && !out.fd ? { ...out, part: 1 } : out; // dal comunicato BEA: il resto arriva da FRED
   })().finally(() => { delete actJob[key]; });
   return actJob[key];
 }

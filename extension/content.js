@@ -133,6 +133,9 @@
   const ARROW = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.5 9l4.5 4.5L12.5 9"/></svg>';
   const CHEVL = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>';
   const CHEVR = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>';
+  const CHR = '<svg class="chr" viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>';
+  const CHUP = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>';
+  const CHDN = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
   const CHEV = '<svg class="chev" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
   const GEAR = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
 
@@ -148,6 +151,7 @@
   const KEY0 = st.key;
   st.excl = []; // siti in cui il widget non compare
   st.nsub = {}; // notizie: titoli con gli avvisi attivi { simbolo: da quando (ms) }
+  st.dkm = "s"; // Dock: "s" azioni, "c" cripto
   // il widget è su ogni pagina (accesso a tutti i siti dato e scelto) o compare solo col clic: lo decide il service worker
   let EVERY = false, evAsk = false;
   // nuova versione: dallo store (si installa al riavvio, o subito col tasto) o da scaricare dal sito (installazione manuale)
@@ -161,7 +165,7 @@
       ? `<span>${L(`Owlook ${esc(u.v)} è pronta: si installa al prossimo avvio di Chrome.`, `Owlook ${esc(u.v)} is ready: it installs the next time Chrome starts.`)}</span><button class="pill pri" data-a="updnow">${L("Aggiorna ora", "Update now")}</button><button class="icon sm" data-a="updx" aria-label="${L("Chiudi", "Close")}">${XSM}</button>`
       : `<span>${L(`È uscita Owlook ${esc(u.v)}.`, `Owlook ${esc(u.v)} is out.`)}</span><a class="pill pri" href="https://owlook-quotes.github.io/owlook/#install" target="_blank" rel="noopener noreferrer">${L("Scarica dal sito", "Download from the site")}</a><button class="icon sm" data-a="updx" aria-label="${L("Chiudi", "Close")}">${XSM}</button>`;
   }
-  const KEYS = ["lists", "cl", "theme", "hidden", "open", "bar", "sort", "cr", "ci", "lr", "ind", "key", "excl", "fut", "lay", "tz", "view", "pf", "tab", "psort", "pfcur", "fxr", "fxh", "lang", "nm", "rowc", "slotsOpen", "pfb", "glass", "calv", "ecap", "esess", "emine", "barOff", "tpl", "eview", "rcol", "nsub", "barRow", "zen", "nf", "fs"];
+  const KEYS = ["lists", "cl", "theme", "hidden", "open", "bar", "sort", "cr", "ci", "lr", "ind", "key", "excl", "fut", "lay", "tz", "view", "pf", "tab", "psort", "pfcur", "fxr", "fxh", "lang", "nm", "rowc", "slotsOpen", "pfb", "glass", "calv", "ecap", "esess", "emine", "barOff", "tpl", "eview", "rcol", "nsub", "barRow", "zen", "nf", "fs", "dkm", "dko", "dkv", "ntags", "tplOn", "dkh", "dkcol"];
   let rec = false; // registrazione della scorciatoia in corso
   let delArm = false, findQ = "", impData = null;
   // Siti esclusi: un dominio vale anche per i suoi sottodomini (es. "example.com" → "news.example.com")
@@ -199,7 +203,8 @@
         id: x.id.slice(0, 24), t: x.t.slice(0, 16),
         p: Object.fromEntries(Object.entries(x.p && typeof x.p === "object" ? x.p : {}).filter(([, n]) => typeof n === "number" && isFinite(n)).slice(0, 8)),
         c: Array.isArray(x.c) ? x.c.slice(0, 8).map((c) => (isHex(c) ? c : null)) : [],
-        w: Array.isArray(x.w) ? x.w.slice(0, 8).map((n) => (n >= 1 && n <= 4 ? Math.round(n) : null)) : []
+        w: Array.isArray(x.w) ? x.w.slice(0, 8).map((n) => (n >= 1 && n <= 4 ? Math.round(n) : null)) : [],
+        ...(x.nt ? { nt: true } : {}) // valore nascosto sull'asse dei prezzi: prima si perdeva a ogni salvataggio
       }));
     } else {
       // versioni precedenti: EMA 9, EMA 21, RSI e VWAP con interruttore → diventano indicatori normali
@@ -233,10 +238,16 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const dec = (p) => (p < 10 ? 4 : 2);
   // separatore delle migliaia anche sui numeri di 4 cifre (in italiano di norma 5946,42 → 5.946,42)
-  const fmt = (p) => p.toLocaleString(NLOC, { minimumFractionDigits: dec(p), maximumFractionDigits: dec(p), useGrouping: "always" });
+  // formattatori riusati: crearne uno a ogni numero (toLocaleString con opzioni) costa, e il grafico ne chiede
+  // decine a ogni movimento del mouse
+  const NFC = new Map(), DFC = new Map();
+  const nfc = (o) => { const k = NLOC + JSON.stringify(o); let f = NFC.get(k); if (!f) NFC.set(k, (f = new Intl.NumberFormat(NLOC, o))); return f; };
+  const dfc = (o) => { const k = LOC + JSON.stringify(o); let f = DFC.get(k); if (!f) DFC.set(k, (f = new Intl.DateTimeFormat(LOC, o))); return f; };
+  const nfd = (d) => nfc({ minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" });
+  const fmt = (p) => nfd(dec(p)).format(p);
   const val = (q) => (q ? fmt(q.price) : q === null ? "n/d" : "…");
   // percentuali con i decimali della lingua: 1,25% in italiano, 1.25% in inglese
-  const num2 = (v) => v.toLocaleString(NLOC, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" });
+  const num2 = (v) => nfd(2).format(v);
   const pctTxt = (c) => `${c >= 0 ? "▲" : "▼"}${num2(Math.abs(c))}%`;
   const PCT0 = () => `${num2(0)}%`;
   // Borsa del titolo chiusa (dopo la chiusura, di notte, prima dell'apertura, nel fine settimana):
@@ -270,7 +281,7 @@
   const IDX = /^\^|=F$|^FTSEMIB\.MI$|^IT40\.MI$/;
   const pxCur = (s) => (IDX.test(s) || (quotes[s] && quotes[s].qt === "INDEX") ? "" : curSym((quotes[s] && quotes[s].cur) || curGuess(s)));
   const curTag = (s) => { const c = pxCur(s); return c ? `<i class="cu" data-cu="${esc(s)}">${esc(c)}</i>` : ""; };
-  const fmt2 = (v) => v.toLocaleString(NLOC, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" });
+  const fmt2 = (v) => nfd(2).format(v);
   const money = (v, c) => `${fmt2(v)} ${curSym(c)}`.trim();
   const smoney = (v, c) => `${v >= 0 ? "+" : "−"}${money(Math.abs(v), c)}`;
   const fqty = (q) => q.toLocaleString(NLOC, { maximumFractionDigits: 6, useGrouping: "always" });
@@ -352,6 +363,7 @@
   const SB_PF = sbI('<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 9h15a3 3 0 0 0-3-3"/>');
   const SB_MAC = sbI('<path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'); // banca centrale: dati macro
   const SB_ERN = sbI('<path d="M4 20h16"/><path d="M6.5 20v-4M11 20v-7M15.5 20v-5"/><path d="M5 11l5-5 3 3 6-6"/><path d="M15 3h4v4"/>'); // barre in crescita: utili
+  const SB_DOCK = sbI('<path d="M13.6 2.8 5.8 13.4h5.6l-1 7.8 7.8-10.6h-5.6z"/>'); // fulmine: i titoli che si muovono di più (Dock)
   const SB_NEWS = sbI('<path d="M5 5h11v14H6a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1zM16 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>');
   const BELLOFF = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.6A6 6 0 0 1 18 11v4M6 11v5l-1.5 2H17"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.5 3.5l17 17"/></svg>';
   const BELLHD = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
@@ -465,6 +477,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,.row:focus-visible
 .fres{margin:8px 0 2px;padding-top:8px;border-top:1px dashed var(--line)}
 .fres .fhd{padding:0 8px 4px;font-size:11px;color:var(--mut);letter-spacing:.04em}
 .fres .res{grid-template-columns:auto minmax(0,1fr) 22px 22px auto auto;cursor:pointer}
+/* colonne larghe uguali in tutte le righe: i tasti dell'andamento e delle notizie uno sotto l'altro */
+.fres .res{grid-template-columns:60px minmax(0,1fr) 22px 22px 80px;column-gap:6px}
+.fres .res:has(.rtk>.lg){grid-template-columns:84px minmax(0,1fr) 22px 22px 80px}
+.fres .res>.rtk{display:flex;align-items:center;gap:6px;min-width:0}
+.fres .res>.rtk>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fres .res>.rtk>.lg{display:grid;place-items:center;flex:none;width:20px;height:20px;overflow:hidden;border-radius:6px;background:hsl(var(--lgh) 45% 42%);color:#fff;font-weight:700;font-size:9.5px}
+.fres .res>.rtk>.lg img{width:100%;height:100%;object-fit:cover}.fres .res>.rtk>.lg i{font-style:normal}
+.fres .res>.rnm{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.fres .res>.rnm,.fres .res>.rnm>em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fres .res>.rnm>em{font-style:normal;font-size:10px;color:var(--mut)}
+.fres .res>.radd{justify-self:end}
 .fres .res .lc{display:grid}
 .fres .fhd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .fres .fhd .fx{display:grid;place-items:center;width:22px;height:22px;padding:0;border-radius:50%;color:var(--mut)}
@@ -901,6 +924,7 @@ input[type=number]{width:44px;padding:2px 4px;font-size:11px}
 .cvals>span{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .cvals>.cvn{text-align:left;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
 .cvals>.cvh{color:var(--mut)}.cvals>.cvh.pub{color:var(--acc);font-weight:600}
+.cvals>span:not(.cvn){text-align:center} /* Precedente, Atteso e Pubblicato al centro sopra i loro valori */
 .cvals b{font-weight:700;color:var(--fg)}
 .cvals .ar{font-style:normal;margin-left:3px}.cvals .ar.good{color:var(--cgood)}.cvals .ar.bad{color:var(--cbad)}.cvals .ar.eq{color:var(--fg)}
 .calmore{display:block;margin:12px auto 2px}
@@ -911,7 +935,7 @@ input[type=number]{width:44px;padding:2px 4px;font-size:11px}
 .ctsub{margin-top:2px;font-size:calc(11px);line-height:1.35;color:var(--mut)}.ctsub .err{color:var(--dn)}
 /* barre di scorrimento del calendario e del pannello: sottili, arrotondate, dentro il riquadro (niente frecce) */
 .calbody,.sbody,.nvl{scrollbar-width:auto;scrollbar-color:auto}
-.calbody::-webkit-scrollbar,.sbody::-webkit-scrollbar,.nvl::-webkit-scrollbar{width:10px}
+.calbody::-webkit-scrollbar,.sbody::-webkit-scrollbar,.nvl::-webkit-scrollbar{width:10px;height:10px} /* in orizzontale sottile come in verticale */
 .calbody::-webkit-scrollbar-button,.sbody::-webkit-scrollbar-button,.nvl::-webkit-scrollbar-button{display:none;width:0;height:0}
 .calbody::-webkit-scrollbar-track,.sbody::-webkit-scrollbar-track,.nvl::-webkit-scrollbar-track{background:transparent}
 .calbody::-webkit-scrollbar-track{margin:16px 0}
@@ -1214,7 +1238,7 @@ select.pill,.txtsel{border:0;border-radius:10px;background:var(--seg)}
 @media (prefers-reduced-motion:reduce){.menu,.cpop,.modal,.modal>*,.panel,.fadein,.ctip{animation:none!important}}
 
 /* impostazioni salvate del grafico */
-.tplm{width:250px;display:flex;flex-direction:column;gap:4px}
+.tplm{width:206px;display:flex;flex-direction:column;gap:4px}
 .tplh{padding:2px 4px 4px;font-size:11px;font-weight:650;color:var(--mut)}
 .tplr{display:flex;align-items:center;gap:4px;border-radius:10px}
 .tplr:hover{background:var(--row2)}
@@ -1223,6 +1247,10 @@ select.pill,.txtsel{border:0;border-radius:10px;background:var(--seg)}
 .tpln small{font-size:11px;color:var(--mut)}
 .tplr .x{display:grid;place-items:center;width:22px;height:22px;margin-right:4px;border-radius:50%;color:var(--mut)}
 .tplr .x:hover{background:var(--row2);color:var(--fg)}
+.tplr.on,.tplr.on:hover{background:color-mix(in srgb,var(--acc) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 50%,transparent)}
+.tplr.on .tpln b{color:var(--acc)}
+.tplr .tplu{flex:none;height:24px;padding:0 9px;font-size:10.5px;white-space:nowrap}
+.tplr .tplok{flex:none;padding:0 8px;font-size:10.5px;font-weight:600;color:var(--up);white-space:nowrap}
 .tpls{display:flex;gap:6px;margin-top:6px}
 .tpls input{flex:1;min-width:0;height:28px;padding:0 10px;border-radius:999px}
 .tple{margin:2px 4px;font-size:11px;line-height:1.4;color:var(--mut)}
@@ -1258,6 +1286,17 @@ select.pill,.txtsel{border:0;border-radius:10px;background:var(--seg)}
 
 .pft{align-items:center}
 .pft .pfchg{flex:none;margin-left:auto}
+/* riquadro compatto: Cambia accanto ad Annulla, quantità e prezzo affiancati, valore e "Aggiungi" in fondo */
+.pfh{justify-content:flex-start;gap:6px}.pfh>span{margin-right:auto}
+.pft>.lg,#pfres .res>.lg{display:grid;place-items:center;flex:none;width:22px;height:22px;overflow:hidden;border-radius:6px;background:hsl(var(--lgh) 45% 42%);color:#fff;font-weight:700;font-size:10px}
+.pft>.lg img,#pfres .res>.lg img{width:100%;height:100%;object-fit:cover}.pft>.lg i,#pfres .res>.lg i{font-style:normal}
+.pfh>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#pfres .res:has(>.lg){grid-template-columns:22px auto minmax(0,1fr) auto}
+.pform .pfr:has(>.pfl[hidden]:only-child){display:none}
+.pfend{display:flex;align-items:stretch;gap:8px}
+.pfend>.pfcv{flex:1;min-width:0;margin-top:0;padding:7px 10px}
+.pfend>.pfbtn{align-self:flex-end;margin-left:auto}
+.pfcv em i{font-style:normal;font-weight:600;color:var(--fg)}
 
 /* spigoli del pannello: larghezza e altezza insieme */
 .rz-c{width:26px;height:26px;z-index:10}
@@ -1279,7 +1318,7 @@ select.pill,.txtsel{border:0;border-radius:10px;background:var(--seg)}
 .pbx:hover .bm{opacity:1}
 /* led verde: pulsa mentre arrivano i prezzi in tempo reale */
 .dot{position:relative}
-.dot.on::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:dotPulse 2s ease-out infinite;pointer-events:none}
+.dot.on::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:dotPulse 2s ease-out 3;pointer-events:none} /* 3 impulsi, poi fermo: un'animazione senza fine fa ridisegnare lo schermo 60 volte al secondo */
 @keyframes dotPulse{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.dot.on::after{animation:none}}
 /* titoli in evidenza: prezzi in grassetto come nelle liste */
@@ -1298,7 +1337,7 @@ select.pill,.txtsel{border:0;border-radius:10px;background:var(--seg)}
 #ewt{font-size:11px;font-weight:650;letter-spacing:-.01em}
 /* led "in uscita adesso" */
 .elive{display:inline-block;position:relative;width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none}
-.elive::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:dotPulse 1.6s ease-out infinite}
+.elive::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:dotPulse 1.6s ease-out 3}
 .et>.elive{position:absolute;width:9px;height:9px}
 .enm b .elive{margin-left:2px}
 @media (prefers-reduced-motion:reduce){.elive::after{animation:none}}
@@ -1419,6 +1458,9 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7}
 .bar .bi [data-f=c],.bar.two .bi [data-f=c]{font-size:11px;font-weight:500;line-height:14px;padding:2px 5px;min-width:46px;border-radius:7px}
 .bi .blc{display:grid;visibility:hidden;width:20px;height:20px}
 .bi:hover .blc,.bi:focus-within .blc,.bi .blc.on{visibility:visible}
+.bi .bbt{display:flex;align-items:center;gap:2px}
+.bar:not(.row1):not(.two) .bi .bbt{margin-left:-4px}.bar:not(.row1):not(.two) .bi .bbt>.blc{margin-left:0}
+.bi .bbt .blc.nwn{visibility:visible} /* notizie nuove: il pallino si vede sempre */
 .bi:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .bar.two .bi{grid-template-rows:20px 18px;row-gap:2px;height:44px;padding:2px 5px}
 .bar.two .bi>b{font-size:12px;font-weight:650;letter-spacing:-.01em}
@@ -1434,8 +1476,8 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7}
 .cfoot2 .cprev{width:22px;height:18px}
 
 /* andamento storico: valori in un riquadro grigio trasparente accanto al mouse */
-.htt{position:absolute;left:0;top:0;z-index:6;pointer-events:none;padding:8px 10px;border-radius:12px;font-size:11px;line-height:14px;color:var(--fg);background:rgba(236,237,241,.62);-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);box-shadow:0 4px 16px rgba(0,0,0,.14),inset 0 0 0 .5px rgba(0,0,0,.08);white-space:nowrap;box-sizing:border-box;width:132px;height:114px;overflow:hidden;}
-:host([data-theme=dark]) .htt{background:rgba(62,64,72,.55);box-shadow:0 4px 18px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.1)}
+.htt{position:absolute;left:0;top:0;z-index:6;pointer-events:none;padding:8px 10px;border-radius:12px;font-size:11px;line-height:14px;color:var(--fg);background:rgba(236,237,241,.94);-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);box-shadow:0 4px 16px rgba(0,0,0,.14),inset 0 0 0 .5px rgba(0,0,0,.08);white-space:nowrap;box-sizing:border-box;width:132px;height:114px;overflow:hidden;}
+:host([data-theme=dark]) .htt{background:rgba(50,52,59,.94);box-shadow:0 4px 18px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.1)}
 .htt .lgst{column-gap:8px;grid-template-columns:auto minmax(0,1fr);justify-content:stretch}
 .htt .lgd{overflow:hidden;text-overflow:ellipsis}
 .htt .lgp{grid-column:1 / -1;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis}.htt .lgp i{font-style:normal;color:var(--mut)}
@@ -1472,6 +1514,10 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7}
 }
 /* grafico molto stretto (pannello laterale): i periodi vanno sotto, sempre a destra */
 @container (max-width:470px){.chart>.ctop:has(#ranges){grid-template-areas:"cid act" "tbar tbar"}}
+/* le altre due viste dello stesso titolo, a sinistra del fuso orario */
+.chart>.ctop>.cact>.cviews{display:flex;gap:4px;margin-right:2px}
+.tb.cvb{width:32px;padding:0;justify-content:center;color:var(--mut)}
+.tb.cvb:hover{color:var(--fg)}
 .chart>.ctop>.tbar{justify-self:end;align-self:end;flex-wrap:nowrap}
 .chart>.ctop>.cid{display:flex;align-items:center;gap:10px;align-self:center}
 .cidt{min-width:0;flex:1;overflow:hidden} /* testi lunghi (es. "nel periodo visibile") si tagliano invece di finire sotto ai periodi */
@@ -1506,6 +1552,9 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7}
 .efil{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
 .efr{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .efr .ecaps{margin-right:auto}
+.efr .eclab{font-size:11px;color:var(--mut);white-space:nowrap;margin-right:-2px}
+.efr .eclab .ecl2{display:none}
+@container (max-width:503px){.efr .eclab .ecl2{display:inline}}
 .efr .tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}
 .efr .tabs::-webkit-scrollbar{display:none}
 /* settimana: capsula più corta */
@@ -1522,6 +1571,9 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7}
 .erh .ersort.on{color:var(--fg);font-weight:600}
 /* pannelli stretti: niente si deforma o esce dal suo riquadro */
 .cal,.chart{min-width:0}
+/* indietro e avanti nel pannello di sinistra: solo Ctrl+Z / Ctrl+Y e i tasti laterali del mouse, nessun tasto */
+:host([data-zen]) .chart .cact>.cviews{opacity:0;transition:opacity .25s ease}
+:host([data-zen]) .chart>.ctop:hover .cact>.cviews,:host([data-zen]) .chart .cact>.cviews:has(:focus-visible){opacity:1}
 .cal{container-type:inline-size}
 .cal>.ctop{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto auto auto;grid-template-areas:"cid cid ewk ecv ref max close" "fil fil fil fil fil fil fil";align-items:center;gap:8px 6px}
 .cal>.ctop>.cid{grid-area:cid;min-width:0}.cal>.ctop>.evwb{grid-area:evw}.cal>.ctop>.ewk{grid-area:ewk}.cal>.ctop>.ecv{grid-area:ecv}
@@ -1606,7 +1658,13 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7}
 .row>.lc{display:grid;visibility:hidden;width:22px;height:22px;border-radius:7px;justify-self:center}
 .row:hover>.lc,.row:focus-within>.lc,.row>.lc.on,.row>.lc.nwn{visibility:visible}
 .row>.lc.nwc{position:relative}
-.prow>.pic{display:flex;flex-direction:column;gap:4px;align-items:center}
+.prow>.pic{display:flex;flex-direction:row;gap:4px;align-items:center} /* andamento (o candele) e notizie affiancati, come nelle liste */
+/* stanno in fondo alla casella del nome (che resta larga): passando il mouse coprono la fine del nome */
+.row.prow:not(.ed)>.pn{grid-column:1;grid-row:1}
+.row.prow:not(.ed)>.pic{grid-column:1;grid-row:1;justify-self:end;position:relative;z-index:1;padding-left:14px;--pr:transparent}
+.row.prow:not(.ed):is(:hover,:focus-within)>.pic,.row.prow:not(.ed)>.pic:has(.lc.on,.lc.nwn){background:linear-gradient(90deg,transparent,var(--pr) 12px),linear-gradient(90deg,transparent,var(--solid) 12px)}
+.row.prow:not(.ed):hover>.pic{--pr:var(--row)}
+.row.prow.sel:not(.ed)>.pic{--pr:var(--row2)}
 .prow>.pic>.lc{display:grid;visibility:hidden;width:20px;height:20px;border-radius:6px}
 .prow:hover>.pic>.lc,.prow:focus-within>.pic>.lc,.prow>.pic>.lc.on,.prow>.pic>.lc.nwn{visibility:visible}
 .prow>.pic>.lc.nwc{position:relative}.prow>.pic>.lc.nwc>.nwd{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--solid)}
@@ -1650,7 +1708,6 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7}
 :host([data-theme=dark]){--upt:var(--up);--dnt:var(--dn)}
 .lp>small.ch,.prow>.prd>small.ch,.bar .bi [data-f=c],.esur{background:color-mix(in srgb,var(--mut) 16%,var(--solid));color:var(--mut);font-weight:600;border-radius:6px}
 .lp>small.ch.up,.prow>.prd>small.ch.up,.bar .bi [data-f=c].up,.esur.up{background:color-mix(in srgb,var(--up) 17%,var(--solid));color:var(--upt)}
-:host([data-fs=l]) .panel,:host([data-fs=l]) .bar:not(.row1){width:340px}
 .pbx .bm-d .lpr>b{font-weight:650} /* guadagno di oggi in valuta: colorato e in grassetto */
 /* impostazioni: i tasti a destra della voce, riquadri più bassi */
 #settings .field{background:none;border-radius:0;padding:9px 2px;border-bottom:1px solid var(--line)}
@@ -1668,7 +1725,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7}
 .side>.hd svg,.side .tools svg,.row>.lc svg,.icon svg,.tabs svg{stroke-width:1.5}
 /* prezzi in arrivo: blocchi che pulsano al posto dei numeri */
 @keyframes owSk{0%,100%{opacity:.5}50%{opacity:1}}
-.lp.sk .pr,.lp.sk>small.ch,.bi.sk [data-f=p],.bar .bi.sk [data-f=c]{color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;background:var(--row2);border-radius:6px;animation:owSk 1.4s ease-in-out infinite}
+.lp.sk .pr,.lp.sk>small.ch,.bi.sk [data-f=p],.bar .bi.sk [data-f=c]{color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;background:var(--row2);border-radius:6px;animation:owSk 1.4s ease-in-out 6}
 .lp.sk .pr,.bi.sk [data-f=p]{display:inline-block;min-width:54px}.lp.sk .cu,.bi.sk .cu{display:none}
 .bi.sk [data-f=p]{min-width:48px}
 .lp.sk>small.ch:empty::before,.bar .bi.sk [data-f=c]:empty::before{content:"\\00a0"}.bar .bi.sk [data-f=c]{display:inline-block;min-width:46px}
@@ -1703,16 +1760,23 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7}
 :host([data-zen]) .side>.hd>span:last-child:hover,:host([data-zen]) .side>.hd>span:last-child:has(:focus-visible),:host([data-zen]) .bar:hover>.go,:host([data-zen]) .bar:hover>.sep,:host([data-zen]) .bar:hover>.dot,:host([data-zen]) .bar>.go:has(:focus-visible),:host([data-zen]) .bar>.go:focus-visible,
 :host([data-zen]) .chart>.ctop:hover>.tbar,:host([data-zen]) .chart>.ctop:hover>.nbellbox,:host([data-zen]) .chart>.ctop:hover .cact>button,:host([data-zen]) .chart>.ctop:has(:focus-visible)>.tbar,:host([data-zen]) .chart>.ctop:has(:focus-visible) .cact>button,
 :host([data-zen]) .cal>.ctop:hover>:not(.cid),:host([data-zen]) .cal>.ctop:has(:focus-visible)>:not(.cid){opacity:1}
-:host([data-zen]) .secbar,:host([data-zen]) .sfoot,:host([data-zen]) .lrow,:host([data-zen]) #lists,:host([data-zen]) #thead,:host([data-zen]) #pform,:host([data-zen]) #fres,:host([data-zen]) #slotsfold,:host([data-zen]) #slots,:host([data-zen]) #slotsearch,:host([data-zen]) .side .note{display:none!important}
-:host([data-zen]) .side>.hd{margin-bottom:10px}
+:host([data-zen]) .sfoot,:host([data-zen]) #thead,:host([data-zen]) #pform,:host([data-zen]) #fres,:host([data-zen]) #slotsfold,:host([data-zen]) #slots,:host([data-zen]) #slotsearch,:host([data-zen]) .side .note{display:none!important}
+:host([data-zen]) .side>.hd{margin-bottom:0;padding-bottom:17px}
+/* zen: passando sopra la barra in alto ricompaiono tutti i tasti (testata, sezioni, liste); spostandosi sulle righe
+   spariscono di nuovo. Chiudendosi aspettano un attimo: si può scendere dalla testata ai tasti senza perderli. */
+:host([data-zen]) .side>.hd>span:last-child{transition:opacity .25s ease .12s}
+:host([data-zen]) .side>.hd:hover>span:last-child,:host([data-zen]) .side:has(>.secbar:hover,>.lrow:hover)>.hd>span:last-child{opacity:1;transition-delay:0s}
+:host([data-zen]) .side>.secbar,:host([data-zen]) .side>.lrow{max-height:0;margin-bottom:0;opacity:0;overflow:hidden;pointer-events:none;transition:max-height .22s ease .12s,margin-bottom .22s ease .12s,opacity .18s ease .12s}
+:host([data-zen]) .side:has(>.hd:hover,>.secbar:hover,>.lrow:hover,>.secbar:focus-within,>.lrow:focus-within,>.lrow>.find.open)>.secbar{max-height:40px;margin-bottom:8px;opacity:1;overflow:visible;pointer-events:auto;transition-delay:0s}
+:host([data-zen]) .side:has(>.hd:hover,>.secbar:hover,>.lrow:hover,>.secbar:focus-within,>.lrow:focus-within,>.lrow>.find.open)>.lrow{max-height:48px;margin-bottom:6px;opacity:1;overflow:visible;pointer-events:auto;transition-delay:0s}
 :host([data-zen]) .panel:not(.wide){height:auto}
 /* zen: righe alte come in modalità normale */
 :host([data-zen]) .chart .clock,:host([data-zen]) .chart #legend,:host([data-zen]) .chart #plegs,:host([data-zen]) .chart #htt{display:none!important} /* zen: niente scritte a sinistra né riquadro dei valori accanto al mouse */
 @media (prefers-reduced-motion:reduce){.brand .owl,.brand .oe,.brand .zc,.brand .bwm,.brand .zent,.brand .oi{transition:none!important;animation:none!important}}
 /* le capsule del riquadro dei titoli in evidenza sopra il riflesso, come nel pannello */
 .bar>.items,.bar>.go,.bar>.sep,.bar>.dot{position:relative;z-index:1}
-:host([data-zen]) .brand::before{content:"";position:absolute;left:2px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;
-background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent) 0,color-mix(in srgb,var(--acc) 22%,transparent) 45%,transparent 70%);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent);animation:owAura 5s cubic-bezier(.25,.6,.35,1) infinite}
+:host([data-zen]) .brand::before{content:"";position:absolute;left:0;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;
+background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent) 0,color-mix(in srgb,var(--acc) 22%,transparent) 45%,transparent 70%);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent);animation:owAura 5s cubic-bezier(.25,.6,.35,1) 3}
 @keyframes owAura{0%{transform:scale(.9);opacity:0}8%{opacity:.85}36%{opacity:0;transform:scale(1.6)}100%{opacity:0;transform:scale(1.6)}} /* si dissolve prima del bordo del pannello */
 :host([data-zen]) *::-webkit-scrollbar-thumb{background-color:transparent!important}
 :host([data-zen]) .scr::-webkit-scrollbar-thumb{background-color:var(--sb)!important}
@@ -1745,7 +1809,7 @@ background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent) 
 #settings #langseg button{padding:4px 14px;font-size:12px}
 #settings .sects .tab.on{background:var(--acc);color:var(--onacc)}
 .nmset{flex-direction:row;align-items:center;gap:10px}
-.nmset>.nmpv{flex:1;min-width:0}
+.nmset>.nmpv{flex:1;min-width:0;min-height:44px;box-sizing:border-box;display:flex;align-items:center} /* con o senza logo, alta uguale */
 .nmset>.nmgrid{display:flex;flex:none}
 .card .nmset .seg button{width:auto;padding:4px 10px}
 .upd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0 2px;padding:8px 8px 8px 10px;border-radius:12px;background:var(--accbg);font-size:11px;color:var(--fg)}
@@ -1774,11 +1838,14 @@ background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent) 
 .pfsd i.pftp.up{background:color-mix(in srgb,var(--up) 17%,var(--solid))}.pfsd i.pftp.dn{background:color-mix(in srgb,var(--dn) 17%,var(--solid))}
 .chart #ranges>button{height:28px}
 .cal>.ctop>.evwb{display:none!important}
-.cal>.ctop .ecaps .tab{padding:5px 11px}
+.cal>.ctop .ecaps .tab{padding:5px 7px}
+.ecaps .cu{margin-left:2px;font-size:.86em;opacity:.8} /* "$B" un po' più piccolo: capitalizzazione e viste stanno su una riga */
+@container (max-width:503px){.efr .eclab .ecl1{display:none}} /* pannello stretto: "Cap:" invece di "Market cap:" */
 .efr .ecaps{margin-right:auto}
-.efs{display:flex;align-items:center;gap:6px}
+.efs{display:flex;align-items:center;gap:4px}
 /* macro: prossimo dato in evidenza, conto alla rovescia in una capsula sotto il nome (i valori restano liberi) */
 .cev.next{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 24%,transparent),color-mix(in srgb,var(--acc) 7%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 55%,transparent)}
+.cev.next+.cev.next{margin-top:6px} /* più uscite lo stesso giorno: riquadri separati */
 /* utili: il giorno di oggi come la prossima uscita macro (viola che sfuma) */
 .ewd.today,.ersec.today,.ewd.today.ego:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 24%,transparent),color-mix(in srgb,var(--acc) 7%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 55%,transparent)}
 .ewd.today.ego:hover{filter:brightness(1.08)}
@@ -1938,6 +2005,19 @@ background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent) 
 .nph .npfl:hover{text-decoration:underline}
 .nph .npbk{margin-left:-6px}
 .nfr{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 14px;border-bottom:1px solid var(--line)}
+/* ticker seguiti: riquadro stretto, una riga per ticker con i tag scelti */
+.npop.fol{width:min(268px,calc(100% - 24px))}
+.npop.fol .nfr{gap:8px;padding:5px 8px 5px 12px}
+.npop.fol .nfr .hs .lg{width:22px;height:22px}
+.nftg{flex:none;display:flex;align-items:center;gap:4px;height:24px;padding:0 7px 0 9px;border:0;border-radius:8px;background:var(--row2);color:var(--mut);font:inherit;font-size:11px;cursor:pointer;max-width:110px;white-space:nowrap}
+.nftg:hover,.nftg.open{color:var(--fg)}
+.nftg svg{flex:none;opacity:.7;transition:transform .15s}
+.nftg.open svg{transform:rotate(180deg)}
+.nfr.off .nftg{opacity:.6}
+.nftl{display:flex;flex-wrap:wrap;gap:5px;padding:4px 12px 9px 42px;border-bottom:1px solid var(--line)}
+.nfc{height:24px;padding:0 9px;border:0;border-radius:999px;background:var(--row2);color:var(--mut);font:inherit;font-size:11px;cursor:pointer}
+.nfc:hover{color:var(--fg)}
+.nfc.on{background:color-mix(in srgb,var(--acc) 24%,transparent);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .nfr .hs{flex-direction:row;align-items:center;gap:9px;flex:1;min-width:0}
 .nfr .hs .lg{width:26px;height:26px}
 .nfr .hs b{font-size:12px}
@@ -1949,7 +2029,7 @@ background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent) 
 /* titoli in evidenza: niente sfumatura in fondo; la linea a destra diventa una piccola barra di scorrimento viola */
 .bar:not(.row1).bmore>.items,.bar:not(.row1).bless>.items{-webkit-mask:none;mask:none}
 .bar.bscr:not(.row1)>.sep{width:3px;margin:2px -1px;border-radius:2px;background:color-mix(in srgb,var(--fg) 13%,transparent);cursor:pointer}
-.bar.bscr:not(.row1)>.sep::after{content:"";position:absolute;left:0;right:0;top:var(--st,0%);height:var(--sh,100%);border-radius:2px;background:var(--acc);transition:top .18s}
+.bar.bscr:not(.row1)>.sep::after{content:"";position:absolute;left:0;right:0;top:var(--st,0%);height:var(--sh,100%);border-radius:2px;background:var(--acc)} /* niente transizione: segue lo scorrimento senza rincorrerlo */
 .bar.bscr:not(.row1)>.sep:hover::after{filter:brightness(1.2)}
 .bar.bscr:not(.row1)>.sep::before{content:"";position:absolute;inset:0 -6px}
 /* macro e utili hanno i loro tasti nella barra delle sezioni: niente scelta Macro/Utili nel calendario */
@@ -1988,24 +2068,43 @@ background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent) 
 #hubfil .hgb.on{background:color-mix(in srgb,#ff9f0a 20%,transparent)!important;box-shadow:inset 0 0 0 1.5px #ff9f0a}
 #cal .ctitle .hsub{margin-left:7px;font-weight:400;font-size:12px;color:var(--mut);white-space:nowrap}
 #cal .ctitle .hsub[hidden]{display:none}
-#cal .ctitle .hinfo{flex:none;display:grid;place-items:center;width:17px;height:17px;margin-left:7px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font:italic 600 10.5px/1 Georgia,serif;cursor:pointer}
-#cal .ctitle .hinfo:hover,#cal .ctitle .hinfo[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
+#cal .ctitle .hinfo{flex:none;display:grid;place-items:center;width:18px;height:18px;margin-left:7px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font-style:normal;font-weight:400;font-size:10px;line-height:1;cursor:pointer} /* come la "i" sotto le liste */
+#cal .ctitle .hinfo:hover,#cal .ctitle .hinfo[aria-expanded=true]{background:var(--row2)}
 #cal .ctitle .hinfo[hidden]{display:none}
 .hubinfo{margin-top:6px;max-width:520px;padding:8px 11px;border-radius:10px;background:var(--row2);color:var(--mut);font-size:11px;line-height:1.45}
 .hubinfo[hidden]{display:none}
 
 .hgd{display:inline-flex;gap:2px;align-items:center}
 .hgd b{width:5px;height:5px;border-radius:50%;background:currentColor}
-#hubnfl{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;cursor:grab;-webkit-mask:var(--nm,none);mask:var(--nm,none)}
-#hubnfl.mr{--nm:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-#hubnfl.ml{--nm:linear-gradient(90deg,transparent,#000 28px)}
-#hubnfl.ml.mr{--nm:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 .hsq{flex:none}
 .hsq.on{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
 .hsr{position:relative;display:flex;align-items:center;gap:6px}
 .hsr[hidden]{display:none}
 .hsr .find{flex:1}
 .hsr .hsi{display:grid;place-items:center}
+/* notizie: Tutte, grado, Tags, Liste, Portafoglio; la lente a destra */
+#hubfil{position:relative}
+#hubfil .hsp{flex:1}
+#hubfil .hdd{display:flex;align-items:center;gap:6px;height:26px;padding:0 9px 0 11px;flex:none}
+#hubfil .hdd.on{background:color-mix(in srgb,var(--acc) 20%,transparent)!important;color:var(--fg)!important;box-shadow:inset 0 0 0 1.5px var(--acc)}
+#hubfil .hcnt{display:grid;place-items:center;min-width:16px;height:16px;padding:0 4px;margin-left:-1px;border-radius:8px;background:var(--acc);color:#fff;font-size:10px;font-weight:700}
+#hubfil .hpf{flex:none;height:26px;padding:0 12px}
+.hgm .hck{display:grid;place-items:center;width:15px;height:15px;flex:none;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.hgm .hck svg{width:11px;height:11px}
+.hgm button[role=menuitemcheckbox].on{background:none}
+.hgm button[role=menuitemcheckbox].on:hover{background:var(--row2)}
+.hgm button.on .hck{background:var(--acc);box-shadow:none;color:#fff}
+.hgm button>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ricerca: si apre sopra la riga dei filtri, come quella del pannello di destra */
+#hubfil>#hubsr{position:absolute;left:0;right:0;top:-4px;z-index:8;display:block}
+#hubfil>#hubsr[hidden]{display:none}
+.hfind{height:34px;border-radius:12px;background:var(--solid,#1c1d24);border:1px solid var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent);padding:0 8px 0 11px;font-size:12.5px;gap:8px;max-width:none;animation:findIn .16s ease-out}
+.hfind svg{width:14px;height:14px}
+.hfind button{display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;background:none;color:var(--mut);cursor:pointer}
+.hfind button:hover{color:var(--fg)}
+#hubsr .hsug{right:0}
+.hsgh{padding:7px 8px 3px;font-size:10.5px;font-weight:600;color:var(--mut)}
+.hsgh+.hsg{margin-top:1px}
 .hsug{position:absolute;left:0;right:34px;top:calc(100% + 4px);z-index:20;max-height:260px;overflow:auto;padding:4px;border-radius:12px;background:var(--solid,#1c1d24);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .hsug[hidden]{display:none}
 .hsg{display:flex;align-items:center;gap:9px;width:100%;padding:6px 8px;border:0;border-radius:8px;background:none;color:var(--fg);font:inherit;font-size:12px;text-align:left;cursor:pointer}
@@ -2017,10 +2116,129 @@ background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent) 
 .hn .hs b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .hbell{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-left:0;padding:0;border:0;border-radius:7px;background:none;color:var(--mut);opacity:.55;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
 .hbell svg{width:13px;height:13px;transform-origin:50% 12%}
-.hn:hover .hbell,.hbell:focus-visible{opacity:1}
-.hbell:hover{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc);opacity:1}
+.hn:hover .hbell,.hn.hov .hbell,.hbell:focus-visible{opacity:1}
+.hn.hov{background:var(--row)}
+.hbell:hover,.hbell.hov{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc);opacity:1}
 .hbell.on{background:var(--acct);color:#fff;opacity:1}
+/* campanella delle notizie: come i tasti dell'andamento e delle notizie (viola tenue; piena se ricevi gli avvisi),
+   si illumina passandoci sopra */
+.hbell,.hbell:focus-visible{width:20px;height:20px;border-radius:4px;opacity:1;background:color-mix(in srgb,var(--acc) 14%,transparent);color:color-mix(in srgb,var(--acc) 72%,var(--fg))}
+.hbell.on{background:var(--acct,var(--acc));color:#fff}
+.hbell:hover,.hbell.hov,.hbell.on:hover,.hbell.on.hov{background:var(--acc);color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent),0 0 10px color-mix(in srgb,var(--acc) 45%,transparent)}
 .pfwl{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* periodi dello storico alti come i tasti delle candele: intestazione e grafico partono allo stesso punto */
+/* ---------- Dock (pannello di destra) ---------- */
+.dock{display:flex;flex-direction:column;gap:8px;padding:2px 4px 6px 0}
+/* ogni sottosezione nel suo riquadro grigio chiaro */
+.dks{position:relative;padding:2px 3px 3px;border:1px solid var(--line);border-radius:14px;background:var(--row)}
+.dkh{display:flex;align-items:center;gap:8px;padding:6px 8px 3px 9px}
+.dkl{display:inline-flex;align-items:center;gap:5px;padding:2px 0;border:0;background:none;color:var(--acc);font-size:12.5px;font-weight:700;cursor:pointer}
+.dkl .chev{transform:rotate(-90deg);color:currentColor;opacity:.7;transition:transform .15s,opacity .15s}
+.dkl:hover .chev,.dkl.on .chev{opacity:1;transform:rotate(-90deg) translateY(1px)}
+.dkl:hover,.dkl.on{color:color-mix(in srgb,var(--acc) 80%,var(--fg))}
+/* matita: si trascinano dalla maniglia e si spengono con l'interruttore */
+.dks.ed{padding:0}
+.dks.ed .dkh{padding:9px 10px 9px 6px}
+.dks.ed .dkl{cursor:default}
+.dks.ed .ph{display:grid;place-items:center;width:18px;height:22px;color:var(--mut);cursor:grab;touch-action:none}
+.dks.ed .tgl{margin-left:auto}
+.dks.off .dkl{color:var(--mut)}
+.dks.shift{transition:transform .15s ease}
+.dks.drag{z-index:2;border-color:var(--acc);box-shadow:0 8px 22px rgba(0,0,0,.3);cursor:grabbing}
+.dks.drag:not(.shift){transition:none}
+/* righe basse: logo, ticker, tasti, prezzo e variazione, "+" passando il mouse */
+.dkr{display:grid;grid-template-columns:22px minmax(0,1fr) 22px 22px minmax(78px,max-content) 20px;align-items:center;column-gap:6px;padding:5px 4px 5px 8px;border-radius:10px;cursor:pointer;position:relative}
+.dkr.nolg{grid-template-columns:0 minmax(0,1fr) 22px 22px minmax(78px,max-content) 20px}
+/* nome intero fin sotto i tasti; passando il mouse i tasti compaiono e il nome si accorcia prima di loro */
+.dkr>.lg{grid-column:1}.dkr>.dkt{grid-column:2/5;grid-row:1}.dkr>.lc:not(.nwc){grid-column:3;grid-row:1}.dkr>.lc.nwc{grid-column:4;grid-row:1}
+.dkr>.lp,.dkr.sk>.lp{grid-column:5;grid-row:1}.dkr>.dkplus{grid-column:6;grid-row:1}
+.dkr:is(:hover,:focus-within)>.dkt,.dkr:has(>.lc.on,>.lc.nwn)>.dkt{grid-column:2/3}
+.dkr>.lg{margin-right:2px}
+.dkr>.lc{display:grid;opacity:0;width:22px;height:22px;border-radius:7px} /* come nelle righe delle liste */
+.dkr:hover>.lc,.dkr:focus-within>.lc,.dkr>.lc.on,.dkr>.lc.nwn{opacity:1}
+.dkr>.lc.nwc{position:relative}.dkr>.lc.nwc>.nwd{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--bg)}
+.dkr>.lp{justify-self:end}
+.dkr:hover,.dkr:focus-visible{background:var(--row)}
+.dkr.sel{background:var(--row2)}
+.dkr.sel::after{content:"";position:absolute;left:2px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--acc)}
+.dkr+.dkr::before{content:"";position:absolute;top:0;left:8px;right:8px;height:1px;background:var(--line)}
+.dkr:hover::before,.dkr:hover+.dkr::before,.dkr.sel::before,.dkr.sel+.dkr::before{opacity:0}
+.dkr>.lg,.dktr .lg{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:27%;overflow:hidden;outline:.5px solid color-mix(in srgb,var(--fg) 10%,transparent);outline-offset:-.5px;background:hsl(var(--lgh) 45% 42%);color:#fff;font-size:10px;font-weight:700}
+.dkr>.lg img,.dktr .lg img{width:100%;height:100%;object-fit:cover;background:#17181c}
+.dkr>.lg i,.dktr .lg i{font-style:normal}
+.dkr.sk>.lg{background:var(--row2);outline:0}
+.dkt{display:flex;align-items:baseline;gap:5px;min-width:0;white-space:nowrap}
+.dkt>b{flex:none;font-size:12.5px;font-weight:700}
+.dkt>small{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:400;color:var(--mut)} /* nome dell'azienda accanto, più piccolo */
+.dkbt{display:flex;gap:4px}
+.dkbt>.lc{display:grid;opacity:0;width:22px;height:22px;border-radius:7px}
+.dkr:hover .dkbt>.lc,.dkr:focus-within .dkbt>.lc,.dkbt>.lc.on,.dkbt>.lc.nwn,.dktr:hover .dkbt>.lc,.dktr:focus-within .dkbt>.lc{opacity:1}
+.dkbt>.lc.nwc{position:relative}.dkbt>.lc.nwc>.nwd{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--bg)}
+.dkbt svg{stroke-width:1.5}
+.dkp{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-variant-numeric:tabular-nums;line-height:1.15}
+.dkp b{font-size:12px;font-weight:650;white-space:nowrap}
+.dkc{padding:0 5px;border-radius:5px;font-style:normal;font-size:10.5px;font-weight:650;line-height:16px;white-space:nowrap;background:var(--row2);color:var(--mut)}
+.dkc.up{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
+.dkc.dn{background:color-mix(in srgb,var(--dn) 18%,transparent);color:var(--dn)}
+.dkplus{display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;border-radius:6px;background:var(--row2);color:var(--mut);cursor:pointer;opacity:0}
+.dkr:hover .dkplus,.dkr:focus-within .dkplus,.dkplus.ok,.dkplus[aria-expanded=true]{opacity:1}
+.dkplus:hover{background:var(--acc);color:#fff}
+.dkplus.ok{background:color-mix(in srgb,var(--up) 22%,transparent);color:var(--up)}
+.dkplus svg{width:12px;height:12px}
+.dkr.sk b,.dkr.sk .dkp b{background:var(--row2);border-radius:5px;min-width:46px;animation:owSk 1.4s ease-in-out 6}
+.dknone{padding:6px 12px 10px;font-size:11.5px;color:var(--mut)}
+/* ---------- Dock: tabella e mappa a sinistra ---------- */
+#cal.dkon .ctsub,#cal.dkon .ecv,#cal.dkon .cfoot{display:none}
+#dkfil{flex-direction:column;align-items:stretch;gap:8px}
+.dkfh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dkchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.dkchips .lchip{flex:none;max-width:none;font-weight:600}.dkchips .lchip.on{font-weight:600} /* accesa o spenta, stessa larghezza */
+.dkb{padding-top:0} /* l'intestazione ferma tocca il bordo: sopra non spunta niente scorrendo */
+.dktab{display:inline-block;min-width:100%;font-variant-numeric:tabular-nums}
+.dkth,.dktr{display:grid;grid-template-columns:var(--dkcols);align-items:center;column-gap:12px;padding:0 12px 0 0}
+.dkth{position:sticky;top:0;z-index:2;padding-top:4px;padding-bottom:6px;background:linear-gradient(var(--row),var(--row)),var(--solid);font-size:11px;letter-spacing:0;color:var(--mut);border-bottom:1px solid var(--line)} /* come le intestazioni delle liste */
+.dkth .th{justify-content:flex-end;font-size:11px}
+.dkth .th i{font-style:normal;opacity:.6}.dkth .th.on{color:var(--fg)}
+.dkth .dkc-s{justify-content:flex-start}
+.dktr{min-height:38px;border-radius:12px;cursor:pointer;font-size:12px;position:relative}
+.dktr+.dktr::before{content:"";position:absolute;top:0;left:10px;right:10px;height:1px;background:var(--line);z-index:2}
+.dktr:hover,.dktr:focus-visible{background:var(--row)}.dktr:hover::before,.dktr:hover+.dktr::before{opacity:0}
+.dktr.sel{background:var(--row2)}
+.dktr>span{text-align:right;white-space:nowrap}
+.dktr>.dkc-s,.dktr>.dkc-bt{text-align:left}
+.dkc-s{position:sticky;left:0;z-index:1}
+.dktr>.dkc-s,.dkth>.dkc-s{align-self:stretch;display:flex;align-items:center;padding-left:10px;background:linear-gradient(var(--row),var(--row)),var(--solid)} /* il ticker resta fermo scorrendo di lato: sfondo pieno come il riquadro */
+.dktr:hover>.dkc-s,.dktr:focus-visible>.dkc-s{background:linear-gradient(var(--row),var(--row)),linear-gradient(var(--row),var(--row)),var(--solid)}
+.dktr.sel>.dkc-s{background:linear-gradient(var(--row2),var(--row2)),linear-gradient(var(--row),var(--row)),var(--solid)}
+#dkbody{overflow-x:auto;padding-left:0;padding-right:0}
+#dkbody::-webkit-scrollbar{height:14px}
+#dkbody::-webkit-scrollbar-thumb:horizontal{border-width:5px 4px;min-width:40px}
+#dkbody.hsb::-webkit-scrollbar-thumb:horizontal{border-width:2px 3px;background-color:color-mix(in srgb,var(--fg) 38%,transparent)} /* senza margine interno: la colonna del ticker, ferma, copre tutto quello che scorre sotto */
+.dkheat,.dknone,.dkfoot{margin-left:12px;margin-right:12px}
+.dkt0{display:flex;align-items:center;gap:7px;min-width:0}
+.dkt0 b{min-width:0;font-weight:700;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.dktr>.dkc-s{padding-left:8px;padding-right:4px;min-width:0}.dkth>.dkc-s{padding-left:8px}
+/* la colonna ferma copre anche lo spazio fino alla colonna dopo: lì sotto non spunta niente scorrendo */
+.dktr>.dkc-s::after,.dkth>.dkc-s::after{content:"";position:absolute;top:0;bottom:0;right:-12px;width:12px;background:inherit}
+.dktr>.dkc-bt .dkbt{justify-content:flex-start}
+/* matita: quali colonne vedere */
+.dkfr{display:flex;align-items:center;gap:6px}
+.dkcm .dkcmh{padding:4px 10px 6px;font-size:11px;font-weight:600;color:var(--mut)}
+.dktr .up{color:var(--up)}.dktr .dn{color:var(--dn)}
+.dktr .pr{font-weight:700}
+.dktr .espk{display:block;width:64px;height:26px}
+.dkrg{position:relative;display:grid;grid-template-columns:1fr 1fr;row-gap:3px;width:120px;padding-top:9px}
+.dkrg s{position:absolute;left:0;right:0;top:3px;height:3px;border-radius:2px;background:var(--row2);text-decoration:none}
+.dkrg i{position:absolute;top:0;width:3px;height:9px;margin-left:-1.5px;border-radius:2px;background:var(--acc);z-index:1}
+.dkrg small{font-size:10px;color:var(--mut)}.dkrg small+small{text-align:right}
+.dkheat{position:relative;margin:4px 10px 0}
+.dkleg{display:flex;gap:2px;margin:8px 12px 6px;max-width:340px}
+.dkleg span{flex:1;padding:3px 0;border-radius:4px;text-align:center;font-size:10px;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
+.dkhc{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;border:1px solid var(--bg);border-radius:6px;color:var(--fg);overflow:hidden;cursor:pointer;font-variant-numeric:tabular-nums}
+.dkhc b{font-size:12px;font-weight:750}.dkhc span{font-size:11px;font-weight:600}.dkhc small{font-size:10px;opacity:.8}
+.dkhc:hover{outline:2px solid var(--acc);outline-offset:-2px;z-index:1}
+.dkfoot{padding:12px 12px 14px;font-size:10.5px;line-height:1.4;color:var(--mut)}
+.lrow.dkm .rw{order:0}
+.empty .pill{margin-top:10px}
 </style>
 <div class="htip" id="htip" role="tooltip" hidden></div>
 <div class="bar" id="bar"><i class="dot"></i><span id="items" class="items"></span><i class="sep"></i><button class="go brow" id="barrow" data-a="barrow" hidden></button><button class="go" id="go" data-a="toggle" aria-label="Apri o chiudi il pannello">${ARROW}</button></div>
@@ -2037,10 +2255,12 @@ background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent) 
       <span class="evwb" id="evwb" data-cv="e" hidden></span>
       <div class="efil" id="efil" hidden></div>
       <div class="efil hubfil" id="hubfil" hidden></div>
+      <div class="efil dkfil" id="dkfil" hidden></div>
     </div>
     <div class="calbody" id="calbody"></div>
     <div class="calbody ewkb" id="ebody" hidden></div>
     <div class="calbody hubb" id="hubbody" hidden></div>
+    <div class="calbody dkb" id="dkbody" hidden></div>
     <div class="cfoot"><span id="calnote"></span></div>
     <div class="ctip" id="ctip" hidden></div>
   </section>
@@ -2052,7 +2272,7 @@ background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent) 
       </div></div>
       <div class="tbar" id="tbar"></div>
       <div class="nbellbox" id="nbellbox" hidden></div>
-      <div class="cact"><div class="clock" id="clockbox"><span id="clocktz">NY</span><b id="clock"></b></div>
+      <div class="cact"><div class="cviews" id="cviews"></div><div class="clock" id="clockbox"><span id="clocktz">NY</span><b id="clock"></b></div>
       <button class="icon sm maxb" id="maxbtn" data-a="maxchart" aria-label="Riempi lo schermo" title="Riempi lo schermo">${MAXICON}</button>
       <button class="close" data-a="close-chart" aria-label="Chiudi grafico">${XICON}</button></div>
     </div>
@@ -2127,7 +2347,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
 110z"/></g></g><path class="zc" d="M705 1400Q875 1545 1045 1400"/><path class="zc" d="M1485 1400Q1655 1545 1825 1400"/></svg><b class="bwm">owlook</b><i class="zent" aria-hidden="true">zen</i></button><span><button class="icon" id="layreset" data-a="layreset" aria-label="Ripristina posizione e dimensioni" title="Ripristina posizione e dimensioni del pannello" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></button><button class="icon nbtn" id="nbtn" data-a="nbell" aria-label="Notifiche" title="Notifiche delle aziende che segui" aria-expanded="false">${BELLHD}<i class="nbadge" id="nbadge" hidden></i></button><button class="icon" id="barbtn" data-a="bartog"></button><button class="icon sett" data-a="settings" aria-label="Impostazioni" title="Impostazioni">${GEAR}</button><button class="icon" data-a="hide" aria-label="Chiudi" title="Chiudi (lo riporti con la scorciatoia o cliccando l'icona dell'estensione)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span></div>
     <nav class="secbar" id="secbar" aria-label="Sezioni">
       <span class="sbg sbt" role="tablist" aria-label="Cosa vedi nel pannello"><button class="sb" data-a="tab" data-t="list" role="tab" aria-label="Liste" title="Liste">${SB_LIST}</button>
-<button class="sb" data-a="tab" data-t="pf" role="tab" aria-label="Portafoglio" title="Portafoglio">${SB_PF}</button></span>
+<button class="sb" data-a="tab" data-t="pf" role="tab" aria-label="Portafoglio" title="Portafoglio">${SB_PF}</button><button class="sb" id="dockbtn" data-a="tab" data-t="dock" role="tab" aria-label="Dock" title="Dock: azioni e cripto di tendenza, più scambiate, in rialzo e in ribasso">${SB_DOCK}</button></span>
       <span class="sbg sbp">
       <button class="sb calb" id="calbtn" data-a="cal" aria-label="Calendario macro USA" title="Calendario macro USA">${SB_MAC}<span class="leds" aria-hidden="true"><i class="led g"></i><i class="led r"></i></span><i class="sbdot" hidden></i></button><i class="sbsep" aria-hidden="true"><svg viewBox="0 0 1 13" preserveAspectRatio="none"><rect width="1" height="13" fill="currentColor" shape-rendering="crispEdges"/></svg></i>
       <button class="sb" id="ernbtn" data-a="calE" aria-label="Utili" title="Utili: calendario, stime e risultati">${SB_ERN}<i class="sbdot" hidden></i></button><i class="sbsep" aria-hidden="true"><svg viewBox="0 0 1 13" preserveAspectRatio="none"><rect width="1" height="13" fill="currentColor" shape-rendering="crispEdges"/></svg></i>
@@ -2185,7 +2405,6 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
       </div>
       <div class="sectp" data-sp="a" hidden>
       <div class="field"><span>Dimensione testo</span><div class="seg" id="fsseg"></div></div>
-      <div class="field"><span>Effetto trasparenza</span><div class="glr"><svg class="gi" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Nessuna"><title>Nessuna</title><rect x="1.5" y="1.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="5.5" y="5.5" width="9" height="9" rx="2.2" fill="currentColor"/></svg><input type="range" id="glassr" min="0" max="100" step="1" aria-label="Effetto trasparenza"><svg class="gi" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Tanta"><title>Tanta</title><rect x="1.5" y="1.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="5.5" y="5.5" width="9" height="9" rx="2.2" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.3"/></svg></div></div>
       <div class="field"><span>Tema</span><div class="seg" id="themes"></div></div>
       <div class="field"><span>Colori di rialzo e ribasso</span><div class="colrow" id="colrow"></div></div>
       <div class="field"><span>Titoli nella Lista e nel Portafoglio</span><div class="nmset" id="nmset"></div></div>
@@ -2262,7 +2481,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (y + h > innerHeight - 6) y = Math.round(r.top - h - 6);
     t.style.left = `${x}px`; t.style.top = `${y}px`;
   }
-  const hideHtip = () => { htipEl = null; const t = $("#htip"); if (t) t.hidden = true; };
+  const hideHtip = () => { htipEl = null; const t = $("#htip"); if (t && !t.hidden) t.hidden = true; }; // si chiama a ogni scorrimento
   // l'elemento sotto il mouse è stato nascosto o ridisegnato (pointerout non arriva): chiudo il fumetto
   const checkHtip = () => { if (htipEl && (isHidden() || !htipEl.isConnected || !htipEl.matches(":hover") || htipEl.closest("[hidden]"))) hideHtip(); };
   // ---------- Traduttore (inglese) ----------
@@ -2456,6 +2675,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
 
   // ---------- Disegno ----------
   const futTag = (s0) => (dsym(s0) !== s0 ? `<span class="fut" title="Wall Street chiusa: future ${esc(FUT[s0][1])} (${esc(FUT[s0][0])}). L'indice torna all'apertura (15:30 italiane).">FUT</span>` : "");
+  const hasNews = (s, ds) => !/^\^|=F$|=X$/.test(s) && !/^\^|=F$|=X$/.test(ds) && !IDX.test(ds) && !/^(INDEX|FUTURE|CURRENCY)$/.test((quotes[ds] || {}).qt || "");
   function drawBar() {
     // da 1 a 3 titoli una colonna, da 4 a 6 due colonne (FUT e orologio sotto al nome)
     // una colonna: tre titoli visibili, dal quarto al sesto si scorre; oppure tutti su una riga sola
@@ -2468,7 +2688,9 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
           const ds = dsym(it.s), q = quotes[ds], [c, t] = pct(q), k = esc(ds);
           const nm = esc(ds !== it.s ? FUT[it.s][1] : it.t || it.n), ht = L("Andamento storico", "Price history");
           // tasto dell'andamento storico accanto al nome (compare passando il mouse, come nelle liste)
-          const hb = `<button class="lc blc${ds === cur && mode === "l" ? " on" : ""}" data-a="line" data-s="${k}" aria-label="${ht} ${L("di", "of")} ${nm}" title="${ht}">${LINEICON}</button>`;
+          let hb = `<button class="lc blc${ds === cur && mode === "l" ? " on" : ""}" data-a="line" data-s="${k}" aria-label="${ht} ${L("di", "of")} ${nm}" title="${ht}">${LINEICON}</button>`;
+          // titoli con notizie (azioni, ETF, cripto; non indici, future e cambi): accanto anche il tasto delle notizie
+          if (hasNews(it.s, ds)) hb = `<span class="bbt">${hb}${newsBtn(ds, it.n).replace('class="lc nwc', 'class="lc nwc blc')}</span>`;
           return `<div class="bi${ds === cur ? " sel" : ""}${q === undefined ? " sk" : ""}" role="button" tabindex="0" data-a="chart" data-s="${k}" title="${L("Apri il grafico di", "Open the chart of")} ${nm}">${two ? `<b>${esc(it.n)}</b><span class="bt">${futTag(it.s)}${dlyTag(ds)}${hb}</span>` : `<span class="bnm"><b>${esc(it.n)}${futTag(it.s)}${dlyTag(ds)}</b>${hb}</span>`}<span class="bpx"><span data-k="${k}" data-f="p">${val(q)}</span>${curTag(ds)}</span><span data-k="${k}" data-f="c" class="${c}">${t}</span></div>`;
         }).join('<i class="sep"></i>')
       : "";
@@ -2556,7 +2778,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     // muove), oppure quella scelta trascinando la barra fra grafico e lista
     // margini interni e bordi veri del pannello (cambiano con lo stile): la colonna resta larga al pixel come nel pannello stretto
     const pcs = getComputedStyle(pn), pad = ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"].reduce((t, k) => t + (parseFloat(pcs[k]) || 0), 0);
-    const swList = PANEL ? Math.max(260, vw - 16 - 28) : Math.min(420, (L.w ? Math.min(L.w, vw - 16) : st.fs === "l" ? 340 : 326) - pad); // 326 (340 col testo grande): larghezza predefinita della lista
+    const swList = PANEL ? Math.max(260, vw - 16 - 28) : Math.min(420, (L.w ? Math.min(L.w, vw - 16) : 326) - pad); // 326: larghezza predefinita della lista
     pn.style.setProperty("--sw", `${wide && L.sw ? Math.round(Math.max(220, Math.min(L.sw, (w || pn.offsetWidth) - CMIN))) : swList}px`);
     const width = w || pn.offsetWidth;
     if (L.r != null) pn.style.right = `${Math.max(0, Math.min(L.r, vw - width - 4))}px`; else pn.style.right = "";
@@ -2637,8 +2859,17 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   root.addEventListener("pointermove", layMove, true);
   root.addEventListener("pointerup", layEnd, true);
   root.addEventListener("pointercancel", layEnd, true);
+  const tabOf = () => (st.tab === "pf" || st.tab === "dock" ? st.tab : "list");
   function drawLists() {
-    root.querySelectorAll('[data-a="tab"]').forEach((b) => { const on = b.dataset.t === (st.tab === "pf" ? "pf" : "list"); b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    root.querySelectorAll('[data-a="tab"]').forEach((b) => { const on = b.dataset.t === tabOf(); b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    root.querySelector(".lrow").classList.toggle("dkm", st.tab === "dock");
+    if (st.tab === "dock") { // Dock: azioni o cripto; la matita cambia l'ordine delle liste
+      root.querySelector(".lrow").classList.remove("pfm"); $("#pfwl").textContent = ""; $("#pfcards").hidden = true;
+      $("#lists").innerHTML = `<div class="lhd"><div class="lists" id="lchips">${["s", "c"].map((m) => `<button class="lchip${dkm() === m ? " on" : ""}" data-a="dkm" data-m="${m}">${DKM(m)}</button>`).join("")}</div></div>`;
+      $("#tbt").innerHTML = `<button class="rnd${dkEdit ? " on" : ""}" data-a="dkedit" aria-label="${dkEdit ? L("Fine modifica", "Done editing") : L("Ordina, mostra o nascondi le sezioni", "Reorder, show or hide the sections")}" title="${dkEdit ? L("Fine modifica", "Done editing") : L("Ordina, mostra o nascondi le sezioni", "Reorder, show or hide the sections")}">${dkEdit ? CHECKICON : PENICON}</button>`;
+      $("[data-a=resort]").dataset.tt = L("Aggiorna le liste", "Refresh the lists");
+      return;
+    }
     const fq = $("#fq");
     fq.setAttribute("aria-label", st.tab === "pf" ? "Cerca nel portafoglio o aggiungi un titolo" : "Cerca nella lista o aggiungi un ticker");
     $("#find").dataset.tt = st.tab === "pf" ? "Cerca nel portafoglio o aggiungi un titolo" : "Cerca nella lista o aggiungi un ticker";
@@ -2697,13 +2928,52 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     addEventListener("pointermove", mv, true); addEventListener("pointerup", up, true);
   });
   // nomi delle liste: con la rotella scorrono di lato
-  root.addEventListener("wheel", (e) => {
-    const it = e.composedPath()[0].closest && e.composedPath()[0].closest("#bar.row1>#items");
-    if (!it || it.scrollWidth <= it.clientWidth || !e.deltaY) return;
-    it.scrollLeft += e.deltaY; e.preventDefault();
+  // titoli in evidenza in colonna: la rotella scorre di un titolo per scatto, dolcemente (non tutta la pagina in un
+  // colpo); il touchpad scorre com'è, sempre con lo stesso movimento morbido
+  let bw = null, bwRaf = 0;
+  function bwGo(it, to) {
+    const max = Math.max(0, it.scrollHeight - it.clientHeight);
+    to = Math.max(0, Math.min(max, to));
+    if (!motionOK()) { it.scrollTop = to; return; }
+    // breve e uguale ogni volta (140 ms), a pixel interi: niente coda lenta né assestamenti finali
+    to = Math.round(to);
+    bw = { it, from: it.scrollTop, to, t0: performance.now() };
+    if (bwRaf) return; // già in movimento: riparte da dov'è verso la nuova meta
+    const step = (now) => {
+      const a = bw; if (!a) return;
+      const k = Math.min(1, (now - a.t0) / 140), e = 1 - Math.pow(1 - k, 3);
+      a.it.scrollTop = Math.round(a.from + (a.to - a.from) * e);
+      if (k < 1) bwRaf = requestAnimationFrame(step); else { bw = null; bwRaf = 0; }
+    };
+    bwRaf = requestAnimationFrame(step);
+  }
+  const biRow = (it) => { const x = it.querySelector(".bi"); return Math.round((x && x.getBoundingClientRect().height) || 23); };
+  // Ogni scatto della rotella = una riga intera. I movimenti piccoli (touchpad, rotelle "morbide" come la MX Master con lo
+  // scorrimento fluido) si sommano finché fanno una riga: la meta è sempre una riga intera e non torna mai indietro, quindi
+  // le righe non oscillano più.
+  let bwAcc = 0, bwAt = 0;
+  // ascoltatore sull'elemento stesso (non sulla radice): così Chrome sa che la rotella lì è gestita da noi e ci lascia
+  // fermare lo scorrimento suo. Sulla radice l'evento arrivava "non annullabile": scorreva Chrome, tutto in un colpo,
+  // e il nostro movimento si sommava al suo (le righe che oscillavano).
+  $("#items").addEventListener("wheel", (e) => {
+    const it = e.currentTarget;
+    if ($("#bar").classList.contains("row1")) { if (it.scrollWidth > it.clientWidth && e.deltaY) { it.scrollLeft += e.deltaY; e.preventDefault(); } return; }
+    if (!it || it.scrollHeight <= it.clientHeight + 2 || !e.deltaY) return;
+    e.preventDefault();
+    const row = biRow(it), now = performance.now(), px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
+    if (now - bwAt > 250 || Math.sign(px) !== Math.sign(bwAcc)) bwAcc = 0; // gesto nuovo o cambio di verso
+    bwAt = now;
+    let n = 0;
+    if (Math.abs(px) >= 50) { n = Math.sign(px); bwAcc = 0; } // scatto vero
+    else { bwAcc += px; while (Math.abs(bwAcc) >= 40) { n += Math.sign(bwAcc); bwAcc -= Math.sign(bwAcc) * 40; } }
+    if (!n) return;
+    const base = bw && bw.it === it ? bw.to : Math.round(it.scrollTop / row) * row;
+    const max = Math.max(0, it.scrollHeight - it.clientHeight), to = Math.max(0, Math.min(max, base + n * row));
+    if ((n > 0 && to < it.scrollTop) || (n < 0 && to > it.scrollTop)) return; // mai all'indietro
+    bwGo(it, to);
   }, { passive: false });
   root.addEventListener("scroll", (e) => { if (e.target && e.target.id === "items") barFade(); if (e.target && e.target.id === "lchips") lcEdge(); }, true);
-  root.addEventListener("wheel", (e) => {
+  $("#lists").addEventListener("wheel", (e) => { // sull'elemento: la rotella resta nostra (vedi i titoli in evidenza)
     const lc = e.composedPath()[0].closest && e.composedPath()[0].closest("#lchips");
     if (!lc || lEdit || lc.scrollWidth <= lc.clientWidth) return;
     lcGo(lc, (lcRaf && lcT != null ? lcT : lc.scrollLeft) + (e.deltaY || e.deltaX)); e.preventDefault();
@@ -2858,6 +3128,8 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   function drawList() {
     drawPformVis();
     if (st.tab === "pf") return drawPf();
+    if (st.tab === "dock") return drawDock();
+    $("#list").dataset.h = "";
     $("#thead").classList.remove("pthead", "ed");
     drawHead();
     let L = ordered();
@@ -3126,7 +3398,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     // in modifica l'ordine è quello che trascini: etichette ferme
     th.innerHTML = ed
       ? `<span></span><span class="th th-n">${T("Titolo")}</span><span class="th th-r">${T("Rendimento")}</span><span class="th th-b">${T(bc[1])}</span><span></span>`
-      : `<span class="pth1">${sb(PCOLS[0])}</span><span></span><span class="pthr">${sb(colDef("pf", "g"))}</span><span class="pthb">${sb(bc)}</span>`;
+      : `<span class="pth1">${sb(PCOLS[0])}</span><span class="pthr">${sb(colDef("pf", "g"))}</span><span class="pthb">${sb(bc)}</span>`;
     $(".side").classList.toggle("nmc", !nmCfg().sub);
     let R = pfOrdered();
     if (findQ) { const f = findQ.toLowerCase(); R = R.filter((x) => [x.n, x.s, x.t].some((v) => v && String(v).toLowerCase().includes(f))); }
@@ -3243,7 +3515,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const side = $(".side"), row = $("#list .prow");
     if (!row) { // portafoglio vuoto: colonne di larghezza fissa, le etichette non si sovrappongono
       const key = `empty|${pfEdit}`;
-      if (pwKey !== key) { pwKey = key; side.style.setProperty("--pgrid", pfEdit ? "9px minmax(0,1fr) 96px 13px" : "minmax(0,1fr) 20px 96px 96px"); }
+      if (pwKey !== key) { pwKey = key; side.style.setProperty("--pgrid", pfEdit ? "9px minmax(0,1fr) 96px 13px" : "minmax(0,1fr) 96px 96px"); }
       return;
     }
     const font = new Map(), f = (el) => font.get(el.className + el.tagName) || (font.set(el.className + el.tagName, fontOf(el)), font.get(el.className + el.tagName));
@@ -3264,7 +3536,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (key === pwKey) return;
     pwKey = key;
     // in modifica il rendimento si nasconde: il nome resta leggibile accanto a maniglia e ×
-    side.style.setProperty("--pgrid", pfEdit ? `9px minmax(0,1fr) ${bw}px 13px` : `minmax(0,1fr) 20px ${rwc}px ${bw}px`);
+    side.style.setProperty("--pgrid", pfEdit ? `9px minmax(0,1fr) ${bw}px 13px` : `minmax(0,1fr) ${rwc}px ${bw}px`);
     side.style.setProperty("--pgrid-arm", `9px minmax(0,1fr) ${bw}px auto`);
   }
   // modulo per aggiungere o correggere un titolo (lo ridisegno solo quando cambia, così non perdi ciò che scrivi)
@@ -3277,7 +3549,8 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const el = $("#pform"), f = pfForm;
     drawPformVis();
     if (!f || st.tab !== "pf") { el.innerHTML = ""; return; }
-    const head = `<div class="pfh"><span>${f.mode === "edit" ? L("Modifica l'acquisto", "Edit purchase") : L("Aggiungi al portafoglio", "Add to portfolio")}</span><button class="pill" data-a="pfcancel">${L("Annulla", "Cancel")}</button></div>`;
+    const chg = f.s && f.mode === "add" ? `<button class="pill pri pfchg" data-a="pfchg">${L("Cambia", "Change")}</button>` : "";
+    const head = `<div class="pfh"><span>${f.mode === "edit" ? L("Modifica l'acquisto", "Edit purchase") : L("Nuovo acquisto", "New purchase")}</span>${chg}<button class="pill" data-a="pfcancel">${L("Annulla", "Cancel")}</button></div>`;
     const btns = (ok) => (ok ? `<div class="pfbtn"><button class="pill pri" data-a="pfsave">${f.mode === "edit" ? L("Salva", "Save") : L("Aggiungi", "Add")}</button></div>` : "");
     if (!f.s) {
       el.innerHTML = `${head}<input id="pfq" placeholder="${L("Cerca il titolo (es. AAPL, ENI.MI)", "Search for a ticker (e.g. AAPL, ENI.MI)")}" autocomplete="off" spellcheck="false" aria-label="${L("Cerca il titolo da aggiungere", "Search for the ticker to add")}" value="${esc(f.qtext || "")}"><div id="pfres"></div>${btns(false)}`;
@@ -3293,12 +3566,11 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const today = dayKey(), d0 = f.mode === "edit" ? f.d0 || "" : today;
     const note = o ? L(`Hai già ${fqty(o.q)} a ${fmt(o.p)} ${esc(curSym(pc))}: è un nuovo acquisto, la quantità si somma e il prezzo diventa la media ponderata.`, `You already hold ${fqty(o.q)} at ${fmt(o.p)} ${esc(curSym(pc))}: this is a new purchase, quantities add up and the price becomes the weighted average.`)
       : lots.length > 1 ? L(`${lots.length} acquisti: salvando diventano uno solo, al prezzo medio.`, `${lots.length} purchases: saving merges them into one, at the average price.`) : "";
-    el.innerHTML = `${head}<div class="pft"><b>${esc(f.n)}</b><span>${esc(f.t && f.t !== f.n ? f.t + " · " : "")}${esc(f.s)}</span>${f.mode === "add" ? `<button class="pill pri pfchg" data-a="pfchg">${L("Cambia", "Change")}</button>` : ""}</div>
-      <div class="pfr"><div class="pfl"><span>${L("Quantità", "Quantity")}</span><input id="pfqty" inputmode="decimal" autocomplete="off" placeholder="${L("es. 10", "e.g. 10")}" value="${f.q0 != null ? esc(f.q0.toLocaleString(NLOC, { useGrouping: false, maximumFractionDigits: 6 })) : ""}"></div>
-      <div class="pfl" hidden><span>${L("Data di acquisto", "Purchase date")}</span><span class="dpk"><input id="pfdate" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="${dPh()}" aria-label="${L("Data di acquisto", "Purchase date")}" value="${esc(d0 ? dShow(d0) : "")}"><button class="dpb" data-a="dpk" aria-label="${L("Scegli il giorno", "Pick the day")}" title="${L("Scegli il giorno", "Pick the day")}">${CALSM}</button></span></div></div>
+    el.innerHTML = `${head}<div class="pft">${lgOpt(f.s, f.n)}<b>${esc(f.n)}</b><span>${esc(f.t && f.t !== f.n ? f.t + " · " : "")}${esc(f.s)}</span></div>
+      <div class="pfr pfr2"><div class="pfl"><span>${L("Quantità", "Quantity")}</span><input id="pfqty" inputmode="decimal" autocomplete="off" placeholder="${L("es. 10", "e.g. 10")}" value="${f.q0 != null ? esc(f.q0.toLocaleString(NLOC, { useGrouping: false, maximumFractionDigits: 6 })) : ""}"></div><div class="pfl"><span>${L("Prezzo di acquisto", "Purchase price")}</span><span class="pfin"><input id="pfpx" inputmode="decimal" autocomplete="off" value="${f.p0 != null ? esc(f.p0.toLocaleString(NLOC, { useGrouping: false, maximumFractionDigits: 6 })) : ""}"><em id="pfcy">${esc(curSym(pc))}</em></span></div></div>
+      <div class="pfr"><div class="pfl" hidden><span>${L("Data di acquisto", "Purchase date")}</span><span class="dpk"><input id="pfdate" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="${dPh()}" aria-label="${L("Data di acquisto", "Purchase date")}" value="${esc(d0 ? dShow(d0) : "")}"><button class="dpb" data-a="dpk" aria-label="${L("Scegli il giorno", "Pick the day")}" title="${L("Scegli il giorno", "Pick the day")}">${CALSM}</button></span></div></div>
       <div class="dpop" id="dpop" hidden></div>
-      <div class="pfr pfrp"><div class="pfpl"><span>${L("Prezzo di acquisto", "Purchase price")}</span><span class="pfin"><input id="pfpx" inputmode="decimal" autocomplete="off" value="${f.p0 != null ? esc(f.p0.toLocaleString(NLOC, { useGrouping: false, maximumFractionDigits: 6 })) : ""}"><em id="pfcy">${esc(curSym(pc))}</em></span></div>${btns(true)}</div>
-      <div class="pfcv" id="pfcv" hidden></div><p class="pfnote">${note}</p><p class="pfnote err" id="pfmsg"></p>`;
+      <div class="pfend"><div class="pfcv" id="pfcv" hidden></div>${btns(true)}</div><p class="pfnote">${note}</p><p class="pfnote err" id="pfmsg"></p>`;
     dpk = null;
     paintPf();
     if (focus !== false) { const q = $("#pfqty"); q.focus(); q.select(); }
@@ -3314,8 +3586,9 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (el.hidden) return;
     // controvalore nella valuta del portafoglio, al cambio di oggi
     const B = st.pfcur || "EUR", k = baseCur(c) === baseCur(B) ? unitK(c) / unitK(B) : fx(c, B);
-    const tot = k != null ? money(q * px * k, B) : `${fmt(q * px)} ${esc(curSym(c))}`;
-    const h = `<span>${L("Controvalore", "Total value")}</span><b>${tot}</b><em>${fqty(q)} × ${fmt(px)} ${esc(curSym(c))}${p > 0 ? "" : ` · ${L("al prezzo attuale", "at the current price")}`}</em>`;
+    // in grassetto il valore di oggi (quantità × prezzo attuale); sotto quantità × prezzo di acquisto = investimento iniziale
+    const now = live || px, val = k != null ? money(q * now * k, B) : `${fmt(q * now)} ${esc(curSym(c))}`;
+    const h = `<span>${L("Valore attuale", "Current value")}</span><b>${val}</b><em>${fqty(q)} × ${fmt(px)} ${esc(curSym(c))}${p > 0 ? ` = <i>${fmt(q * p)} ${esc(curSym(c))}</i>` : ` · ${L("al prezzo attuale", "at the current price")}`}</em>`;
     if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; }
   }
   function drawPfRes() {
@@ -3323,7 +3596,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (!r) return;
     const t = (pfForm && pfForm.qtext || "").trim();
     r.innerHTML = pfRes.length
-      ? pfRes.map((x, i) => `<button class="res" data-a="pfpick" data-i="${i}"><b>${esc(x.symbol)}</b><span>${esc(x.name)}</span><em>${esc(x.exch)}</em></button>`).join("")
+      ? pfRes.map((x, i) => `<button class="res" data-a="pfpick" data-i="${i}">${lgOpt(x.symbol, x.symbol)}<b>${esc(x.symbol)}</b><span>${esc(x.name)}</span><em>${esc(x.exch)}</em></button>`).join("")
       : t.length >= 2 && pfForm.qdone === t ? `<div class="empty">${L("Nessun titolo trovato", "No ticker found")}</div>` : "";
   }
   function pfOpen(f) {
@@ -3358,7 +3631,8 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   root.addEventListener("pointerdown", (e) => {
     const h = e.button === 0 && e.composedPath()[0].closest && e.composedPath()[0].closest(".ph");
     if (!h) return;
-    const row = h.closest(".row"), rows = [...$("#list").querySelectorAll(row.classList.contains("prow") ? ".prow" : ".row")], i = rows.indexOf(row);
+    const row = h.closest(".row, .dks"); if (!row) return;
+    const rows = [...$("#list").querySelectorAll(row.classList.contains("dks") ? ".dks" : row.classList.contains("prow") ? ".prow" : ".row")], i = rows.indexOf(row);
     e.preventDefault(); e.stopPropagation();
     const rects = rows.map((r) => r.getBoundingClientRect());
     const gap = rows.length > 1 ? rects[1].top - rects[0].bottom : 0;
@@ -3417,8 +3691,13 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     // si appoggia nel posto nuovo, poi salvo l'ordine
     d.row.classList.add("shift");
     d.row.style.transform = `translateY(${(d.j - d.i) * d.step}px)`;
-    const isPf = d.row.classList.contains("prow"), ord = d.rows.map((r) => (isPf ? r.dataset.ps : r.dataset.is)), [m] = ord.splice(d.i, 1);
+    const isDk = d.row.classList.contains("dks"), isPf = d.row.classList.contains("prow"), ord = d.rows.map((r) => (isDk ? r.dataset.dsk : isPf ? r.dataset.ps : r.dataset.is)), [m] = ord.splice(d.i, 1);
     ord.splice(d.j, 0, m);
+    if (isDk) { // Dock: nuovo ordine delle sottosezioni
+      st.dko = ord; persist();
+      setTimeout(() => { drawDock(); if (dk) drawDkTable(); }, 160);
+      return;
+    }
     if (isPf) {
       st.pf = ord.map((s) => st.pf.find((x) => x.s === s)).filter(Boolean).concat(st.pf.filter((x) => !ord.includes(x.s)));
       st.psort = "none"; pfOrder = null; // ordine scelto a mano
@@ -3436,13 +3715,13 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   // risultati online della casella "Cerca…": clic sulla riga apre il grafico (come nella lista), accanto al
   // ticker il tasto dell'altro grafico, "+ Aggiungi" lo mette in lista; la × in alto chiude la ricerca
   const fhd = (t) => `<div class="fhd"><span>${t}</span><button class="fx" data-a="findclose" aria-label="${L("Chiudi la ricerca", "Close search")}" title="${L("Chiudi la ricerca", "Close search")}">${XSM}</button></div>`;
-  const resRow = (x, a, dis, tt) => `<div class="res" role="button" tabindex="0" data-a="${MA[rowM()]}" data-s="${esc(x.symbol)}" data-rn="${esc(x.name || "")}" title="${esc(x.name || x.symbol)}"><b>${esc(x.symbol)}</b><span>${esc(x.name)}</span>${modeBtn(x.symbol, x.symbol)}${newsBtn(x.symbol, x.name || x.symbol)}<em>${esc(x.exch)}</em><button class="radd" data-a="${a}" data-sym="${esc(x.symbol)}"${dis ? " disabled" : ""} title="${esc(tt)}">${a === "addmenu" ? `${L("Aggiungi", "Add")}<i class="rdd">▾</i>` : `+ ${L("Aggiungi", "Add")}`}</button></div>`;
+  const resRow = (x, a, dis, tt) => `<div class="res" role="button" tabindex="0" data-a="${MA[rowM()]}" data-s="${esc(x.symbol)}" data-rn="${esc(x.name || "")}" title="${esc(x.name || x.symbol)}"><span class="rtk">${lgOpt(x.symbol, x.symbol)}<b>${esc(x.symbol)}</b></span><span class="rnm">${esc(x.name)}${x.exch ? `<em>${esc(x.exch)}</em>` : ""}</span>${modeBtn(x.symbol, x.symbol)}${newsBtn(x.symbol, x.name || x.symbol)}<button class="radd" data-a="${a}" data-sym="${esc(x.symbol)}"${dis ? " disabled" : ""} title="${esc(tt)}">${a === "addmenu" ? `${L("Aggiungi", "Add")}<i class="rdd">▾</i>` : `+ ${L("Aggiungi", "Add")}`}</button></div>`;
   // menu "Aggiungi ▾": le liste (✓ dove c'è già, piena se ha già il massimo) e "Crea una lista +"
-  function addMenu(sym) {
+  function addMenu(sym, src) {
     const ls = st.lists || [];
     return `<div class="fxl adm">${ls.map((l) => { const inL = (l.items || []).some((y) => y.s === sym), full = (l.items || []).length >= MAX;
-      return `<button data-a="addto" data-id="${esc(l.id)}" data-sym="${esc(sym)}"${inL || full ? " disabled" : ""} title="${inL ? L("Già in questa lista", "Already in this list") : full ? L(`Lista piena (${MAX} ticker)`, `List full (${MAX} tickers)`) : L(`Aggiungi a «${l.name}»`, `Add to “${l.name}”`)}"><span class="ck">${inL ? "✓" : ""}</span>${esc(l.name)}</button>`; }).join("")}`
-      + `<button data-a="addnew" data-sym="${esc(sym)}" class="admn">${L("Crea una lista", "Create a list")}<span class="adp">+</span></button></div>`;
+      return `<button data-a="addto" data-id="${esc(l.id)}" data-sym="${esc(sym)}"${src ? ` data-src="${src}"` : ""}${inL || full ? " disabled" : ""} title="${inL ? L("Già in questa lista", "Already in this list") : full ? L(`Lista piena (${MAX} ticker)`, `List full (${MAX} tickers)`) : L(`Aggiungi a «${l.name}»`, `Add to “${l.name}”`)}"><span class="ck">${inL ? "✓" : ""}</span>${esc(l.name)}</button>`; }).join("")}`
+      + `<button data-a="addnew" data-sym="${esc(sym)}"${src ? ` data-src="${src}"` : ""} class="admn">${L("Crea una lista", "Create a list")}<span class="adp">+</span></button></div>`;
   }
   function drawRes() {
     const el = $("#fres");
@@ -3480,7 +3759,13 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   function drawNmSet() {
     const c = nmCfg(), ex = { s: "AAPL", n: "AAPL", t: "Apple Inc." }; // esempio fisso: Apple
     const seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button data-a="nmset" data-nk="${k}" data-v="${v}" class="${String(c[k]) === String(v) ? "on" : ""}">${l}</button>`).join("")}</div>`;
-    $("#nmset").innerHTML = `<div class="nmpv" aria-hidden="true">${nameCell(ex.s, ex.n, ex.t, "")}</div>`
+    const box = $("#nmset"), tg = box.querySelector(".tgl"), on = c.lg !== "off";
+    if (tg) { // già disegnato: cambio solo l'anteprima e il colore dell'interruttore (che scorre), la riga non si muove
+      box.querySelector(".nmpv").innerHTML = nameCell(ex.s, ex.n, ex.t, "");
+      tg.classList.toggle("on", on); tg.setAttribute("aria-checked", String(on)); tg.dataset.v = on ? "off" : "l";
+      return;
+    }
+    box.innerHTML = `<div class="nmpv" aria-hidden="true">${nameCell(ex.s, ex.n, ex.t, "")}</div>`
       + `<label class="nmgrid nmsw"><span>${L("Logo", "Logo")}</span><button class="tgl${c.lg !== "off" ? " on" : ""}" role="switch" aria-checked="${c.lg !== "off"}" aria-label="${L("Logo", "Logo")}" data-a="nmset" data-nk="lg" data-v="${c.lg !== "off" ? "off" : "l"}"></button></label>`;
   }
   function drawSettings() {
@@ -3496,7 +3781,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     $("#futseg").innerHTML = [[true, "Sì"], [false, "No"]].map(([v, l]) => `<button data-a="futmode" data-v="${v}" class="${futOn() === v ? "on" : ""}">${l}</button>`).join("");
     $("#langlbl").textContent = L("Lingua", "Language");
     $("#nflbl").textContent = L("Formato dei numeri", "Number format");
-    $("#fsseg").innerHTML = [["s", "Compatto"], ["m", "Medio"], ["l", "Grande"]].map(([v, l]) => `<button data-a="fsset" data-v="${v}" class="${(st.fs || "m") === v ? "on" : ""}">${l}</button>`).join("");
+    $("#fsseg").innerHTML = [["s", "Compatto"], ["m", "Grande"]].map(([v, l]) => `<button data-a="fsset" data-v="${v}" class="${(st.fs || "m") === v ? "on" : ""}">${l}</button>`).join("");
     $("#nfseg").innerHTML = [["it", "1.234,56"], ["en", "1,234.56"]].map(([v, l]) => `<button data-a="nfset" data-v="${v}" class="${NLOC.startsWith(v) ? "on" : ""}">${l}</button>`).join("");
     $("#langseg").innerHTML = [["it", "IT", "Italiano"], ["en", "EN", "English"]].map(([v, l, t]) => `<button data-a="lang" data-v="${v}" class="${st.lang === v ? "on" : ""}" lang="${v}" title="${t}" aria-label="${t}">${l}</button>`).join("");
     drawNmSet();
@@ -3523,7 +3808,17 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   }
 
   const ivNow = () => st.ci;
+  // a sinistra dei comandi: le altre due viste dello stesso titolo (candele, andamento storico, notizie)
+  function drawCviews() {
+    const el = $("#cviews"); if (!el) return;
+    const v = newsOn ? "n" : mode === "l" ? "l" : "c";
+    if (el.dataset.v === v + st.lang) return;
+    const B = { c: [CANDLEICON, L("Grafico a candele", "Candlestick chart")], l: [LINEICON, L("Andamento storico", "Price history")], n: [NEWSICON, L("Notizie", "News")] };
+    el.dataset.v = v + st.lang;
+    el.innerHTML = ["c", "l", "n"].filter((k) => k !== v).map((k) => `<button class="tb cvb" data-a="cview" data-v="${k}" aria-label="${B[k][1]}" title="${B[k][1]}">${B[k][0]}</button>`).join("");
+  }
   function drawTools() {
+    drawCviews();
     const I = st.ind;
     $("#chart").classList.toggle("lmode", mode === "l");
     $("#tbar").innerHTML = mode === "l"
@@ -3637,10 +3932,19 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   const TPL_MAX = 20;
   const tplList = () => (Array.isArray(st.tpl) ? st.tpl.filter((t) => t && t.id && t.ind) : []);
   const clone = (v) => JSON.parse(JSON.stringify(v == null ? null : v));
+  // il grafico com'è adesso, nella stessa forma delle impostazioni salvate
+  const tplNow = () => { const I = st.ind; return { ci: st.ci, ind: clone({ fx: I.fx || [], ct: I.ct, vol: I.vol, ph: I.ph || {} }) }; };
+  // confronto nella stessa forma da tutte e due le parti (come al caricamento): indicatori con parametri, colori, spessori
+  // e valore sull'asse, tipo di grafico, volumi e intervallo. Le altezze dei riquadri si salvano ma non contano qui.
+  const tplKey = (ci, ind) => { const I = ind || {}; return JSON.stringify({ ci: ci || "", fx: mergeInd({ fx: Array.isArray(I.fx) ? I.fx : [], tv1: true }).fx, ct: I.ct || IND0.ct, vol: I.vol != null ? !!I.vol : !!IND0.vol }); };
+  const tplSame = (t) => tplKey(t.ci, t.ind) === tplKey(st.ci, st.ind);
+  let tplJust = null; // appena salvata: "Salvate ✓" per un attimo sulla sua riga
   function tplMenu() {
     const T0 = tplList(), ivl = (k) => ((IVS.find((x) => x[0] === k) || [])[1] || "");
+    // l'impostazione in uso, se l'hai cambiata (indicatori, colori, tipo, intervallo): "Salva modifiche" sulla sua riga
+    const upd = (t) => (t.id === tplJust ? `<span class="tplok">${L("Salvate", "Saved")} ✓</span>` : t.id === st.tplOn && !tplSame(t) ? `<button class="pill pri tplu" data-a="tplupd" data-id="${esc(t.id)}" title="${L(`Aggiorna «${t.n}» con il grafico com'è adesso`, `Update “${t.n}” with the chart as it is now`)}">${L("Salva modifiche", "Save changes")}</button>` : "");
     return `<div class="tplm"><div class="tplh">${L("Impostazioni del grafico", "Chart setups")}</div>`
-      + (T0.length ? T0.map((t) => `<div class="tplr"><button class="tpln" data-a="tplapply" data-id="${esc(t.id)}" title="${L("Applica", "Apply")}"><b>${esc(t.n)}</b><small>${(t.ind.fx || []).length} ${L("indicatori", "indicators")} · ${esc(ivl(t.ci))}</small></button><button class="x" data-a="tpldel" data-id="${esc(t.id)}" aria-label="${L("Elimina", "Delete")} ${esc(t.n)}" title="${L("Elimina", "Delete")}">${XSM}</button></div>`).join("")
+      + (T0.length ? T0.map((t) => `<div class="tplr${t.id === st.tplOn ? " on" : ""}"><button class="tpln" data-a="tplapply" data-id="${esc(t.id)}" title="${L("Applica", "Apply")}"><b>${esc(t.n)}</b><small>${(t.ind.fx || []).length} ${L("indicatori", "indicators")} · ${esc(ivl(t.ci))}</small></button>${upd(t)}<button class="x" data-a="tpldel" data-id="${esc(t.id)}" aria-label="${L("Elimina", "Delete")} ${esc(t.n)}" title="${L("Elimina", "Delete")}">${XSM}</button></div>`).join("")
         : `<p class="tple">${L("Nessuna impostazione salvata.", "No saved setups yet.")}</p>`)
       + `<div class="tpls"><input id="tplname" maxlength="30" autocomplete="off" spellcheck="false" placeholder="${L("Nome dell'impostazione", "Setup name")}" aria-label="${L("Nome dell'impostazione", "Setup name")}"><button class="pill pri" data-a="tplsave">${L("Salva", "Save")}</button></div>`
       + `</div>`;
@@ -3650,8 +3954,14 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const I = st.ind, rec = { id: Date.now().toString(36), n: n.slice(0, 30), ci: st.ci, ind: clone({ fx: I.fx || [], ct: I.ct, vol: I.vol, ph: I.ph || {} }) };
     const same = T0.findIndex((t) => t.n.toLowerCase() === rec.n.toLowerCase()); // stesso nome: la aggiorno
     if (same >= 0) { rec.id = T0[same].id; T0[same] = rec; } else T0.unshift(rec);
-    st.tpl = T0.slice(0, TPL_MAX); persist();
+    st.tpl = T0.slice(0, TPL_MAX); st.tplOn = rec.id; persist();
     $("#menu").innerHTML = tplMenu();
+  }
+  function tplUpd(id) { // "Salva modifiche": stessa impostazione, con indicatori, colori e intervallo di adesso
+    const T0 = tplList(), i = T0.findIndex((t) => t.id === id); if (i < 0) return;
+    T0[i] = { ...T0[i], ...tplNow() }; st.tpl = T0; st.tplOn = id; persist();
+    tplJust = id; $("#menu").innerHTML = tplMenu();
+    setTimeout(() => { tplJust = null; const m = $("#menu"); if (!m.hidden && m.querySelector(".tplm")) m.innerHTML = tplMenu(); }, 1600);
   }
   function tplApply(id) {
     const t = tplList().find((x) => x.id === id);
@@ -3660,6 +3970,10 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const ti = clone(t.ind) || {};
     st.ind = mergeInd({ ...st.ind, fx: Array.isArray(ti.fx) ? ti.fx : [], ct: ti.ct || st.ind.ct, vol: ti.vol != null ? ti.vol : st.ind.vol, ph: ti.ph || {}, tv1: true });
     if (ciCh) st.ci = t.ci;
+    st.tplOn = t.id;
+    // la salvo già nella forma di adesso: subito dopo averla applicata non risulta "cambiata"
+    const T0 = tplList(), i = T0.findIndex((x) => x.id === t.id);
+    if (i >= 0) { T0[i] = { ...T0[i], ci: st.ci, ind: clone({ fx: st.ind.fx || [], ct: st.ind.ct, vol: st.ind.vol, ph: st.ind.ph || {} }) }; st.tpl = T0; }
     persist(); closeMenu(); drawTools(); drawInd();
     if (mode !== "c") return openChart(cur, "c");
     rebuildChart();
@@ -3787,7 +4101,8 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     }
   }
   const slideIn = (el) => animIn(el);
-  const motionOK = () => typeof host.animate === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let quiet = 0; // pagina appena caricata: il widget si presenta già com'era, senza animazioni
+  const motionOK = () => Date.now() > quiet && typeof host.animate === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   function flushAfter() { const q = afterQ; afterQ = []; q.forEach((f) => { try { f(); } catch (_) {} }); }
   function setWide(w) {
     $("#panel").classList.toggle("wide", w);
@@ -3826,8 +4141,9 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     $("#panel").classList.remove("anim"); $("#pshade").hidden = true;
     flushAfter();
   }
-  // trasparenza: 0 = pannelli pieni, 100 = vetro molto trasparente (predefinita 40)
-  const glassT = () => (Number.isFinite(st.glass) ? Math.max(0, Math.min(100, st.glass)) : 40);
+  // Trasparenza tolta (1.89): la sfocatura dietro ai pannelli va ricalcolata a ogni cambiamento del contenuto (prezzi,
+  // mirino del grafico) e su schermi grandi faceva scendere il widget a 15-20 fotogrammi al secondo. Pannelli pieni.
+  const glassT = () => 0;
   // Luminosità della pagina dietro al pannello (solo colori di sfondo: le immagini contano come grigio medio).
   // Con tanto vetro, se è opposta al tema i testi grigi diventano più chiari (tema scuro) o più scuri (tema chiaro)
   // e prendono un leggero alone: restano leggibili senza cambiare l'aspetto del vetro.
@@ -3890,11 +4206,11 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   // dimensione del testo (Impostazioni › Generali): Compatto −1 px, Medio come sempre, Grande +1 px su tutti i caratteri del widget
   let fsCur = "m", cssBase = null;
   function applyFs() {
-    const want = st.fs === "s" || st.fs === "l" ? st.fs : "m";
+    const want = st.fs === "s" ? "s" : "m"; // "Grande" tolto: chi l'aveva scelto torna a Medio
     if (want === fsCur) return;
     const el = root.querySelector("style");
     if (cssBase == null) cssBase = el.textContent;
-    const d = want === "s" ? -1 : want === "l" ? 1 : 0;
+    const d = want === "s" ? -1 : 0;
     el.textContent = d ? cssBase.replace(/font-size:(\d+(?:\.\d+)?)px/g, (_, n) => `font-size:${+n + d}px`) : cssBase;
     host.dataset.fs = want;
     fsCur = want; lwKey = ""; pwKey = ""; ewtW = null;
@@ -3935,6 +4251,8 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     draw();
     if (!wideAnim) flushAfter();
     paint();
+    navRec();
+    if (st.tab === "dock") dkMarkSel(); // grafico aperto o chiuso: la riga della Dock si accende o si spegne
   }
 
   // ---------- Quotazioni ----------
@@ -4003,7 +4321,8 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   const subsList = () => {
     const S0 = [...items().map((x) => x.s), ...st.bar.filter(Boolean).map((x) => x.s)];
     const P = [...(st.pf || []).map((x) => x.s), ...(pfForm && pfForm.s ? [pfForm.s] : [])]; // il portafoglio non passa ai futures
-    return [...new Set([...S0, ...(futOn() ? S0.filter((s) => FUT[s]).map((s) => FUT[s][0]) : []), ...P, ...(cur ? [cur] : [])])];
+    let D = []; try { D = dkSubs(); } catch (_) {} // Dock: le righe in vista (a destra e nella tabella aperta)
+    return [...new Set([...S0, ...(futOn() ? S0.filter((s) => FUT[s]).map((s) => FUT[s][0]) : []), ...P, ...(cur ? [cur] : []), ...D])];
   };
   function onTick(m) {
     if (!(m.price > 0)) return;
@@ -4060,6 +4379,13 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
       el.textContent = t;
       return grew; // cambia la lunghezza: forse cambia la larghezza delle colonne
     }
+    if (f === "d") { // variazione di oggi in valuta (tabelle della Dock)
+      const v = trendV(q), d = v == null || !q || !(q.price > 0) ? null : q.price - q.price / (1 + v / 100);
+      const t = d == null ? "–" : `${d > 0 ? "+" : ""}${nfc({ minimumFractionDigits: 2, maximumFractionDigits: Math.abs(q.price) >= 1 ? 2 : 4 }).format(d)}`, c = d == null || Math.abs(d) < 1e-9 ? "" : d > 0 ? "up" : "dn";
+      if (el.textContent !== t) el.textContent = t;
+      if ((el.dataset.c || "") !== c) { el.classList.remove("up", "dn"); if (c) el.classList.add(c); el.dataset.c = c; }
+      return false;
+    }
     const [c, t] = f === "y" ? ypct(q) : f === "o" ? opct(q) : pct(q);
     if (el.textContent !== t) el.textContent = t;
     if ((el.dataset.c || "") !== c) {
@@ -4072,7 +4398,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   function paint() {
     if (listPartial && st.tab !== "pf" && !lEdit) { const f = sortField(); if (!f) listPartial = false; else if (items().every((x) => hasSortVal(x, f))) { listOrder = null; listPartial = false; drawList(); } }
     dirty.clear();
-    root.querySelectorAll("[data-k]").forEach(paintEl);
+    root.querySelectorAll("[data-k][data-f]").forEach(paintEl); // solo prezzi e variazioni (data-f): data-k da solo può voler dire altro
     paintDly(); paintPf(); if (st.tab !== "pf") listWidths(); fitBar(); checkHtip();
     dot();
   }
@@ -4085,7 +4411,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (!dirty.size) return;
     let grew = false, inPf = false;
     for (const sym of dirty) {
-      root.querySelectorAll(`[data-k="${CSS.escape(sym)}"]`).forEach((el) => { if (paintEl(el)) grew = true; });
+      root.querySelectorAll(`[data-k="${CSS.escape(sym)}"][data-f]`).forEach((el) => { if (paintEl(el)) grew = true; });
       if (!inPf && st.tab === "pf" && (st.pf || []).some((x) => x.s === sym)) inPf = true;
     }
     dirty.clear();
@@ -4172,13 +4498,9 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (!v) { if (cur) closeChart(); if (calOpen) closeCal(); if (maxed) { maxed = false; applyLay(); } return; }
     if (!v.max && maxed) { maxed = false; applyLay(); }
     syncMkt(); // Wall Street può aver aperto o chiuso mentre il widget era nascosto
-    if (v.cal) { if (v.max && !maxed) { maxed = true; applyLay(); } if (!calOpen || cur) openCal(v.max); return; }
+    if (v.cal) { if (v.max && !maxed) { maxed = true; applyLay(); } navShow(v.h ? { t: "h" } : v.d ? { t: "d", m: v.d[0], k: v.d[1] } : { t: st.calv === "e" ? "e" : "m" }); return; }
     if (!v.s) return;
-    // S&P 500, Dow e NASDAQ: indice o future a seconda di Wall Street aperta o chiusa
-    const all = [...items(), ...st.bar.filter(Boolean)].map((x) => x.s);
-    let s = v.s;
-    if (FUT[s]) s = dsym(s);
-    else if (!all.includes(s)) { const k = Object.keys(FUT).find((k) => FUT[k][0] === s && all.includes(k)); if (k) s = dsym(k); }
+    const s = liveSym(v.s);
     if (v.max && !maxed) { maxed = true; applyLay(); } // era a tutto schermo: riapre a tutto schermo
     if (cur !== s || mode !== (v.m || "c")) openChart(s, v.m || "c", true);
     if (!!v.n !== newsOn) setNews(!!v.n); // notizie aperte in un'altra scheda
@@ -4188,7 +4510,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   function setMax(v) {
     maxed = v;
     if (st.view && st.view.s) setView({ s: st.view.s, m: st.view.m, ...(v ? { max: 1 } : {}), ...(st.view.n ? { n: 1 } : {}) });
-    else if (st.view && st.view.cal) setView({ cal: 1, ...(v ? { max: 1 } : {}) });
+    else if (st.view && st.view.cal) { const { max, ...w } = st.view; setView({ ...w, ...(v ? { max: 1 } : {}) }); }
     layAnim(); applyLay();
   }
   // posizione e dimensioni del pannello cambiano con un movimento morbido (tutto schermo, ripristino…)
@@ -4198,6 +4520,117 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     pn.classList.add("barmv"); clearTimeout(barMvT); barMvT = setTimeout(() => pn.classList.remove("barmv"), 450);
   }
   const userCloseCal = () => { setView(null); closeCal(); };
+  // ---------- Indietro e avanti nel pannello di sinistra ----------
+  // Come nel browser: ogni schermata aperta a sinistra (candele, storico, notizie di un titolo, macro, utili, notizie di
+  // tutti i titoli, tabelle del Dock) entra in una cronologia. Indietro: tasto laterale del mouse o Ctrl+Z; avanti:
+  // l'altro tasto laterale o Ctrl+Y. Nessun tasto a schermo.
+  const NAV = []; let navI = -1, navT = 0, navLock = 0;
+  const navNow = () => (cur ? { t: "c", s: cur, m: mode, ...(newsOn ? { n: 1 } : {}) } : calOpen ? (hub ? { t: "h" } : dk ? { t: "d", m: dk.m, k: dk.k } : { t: st.calv === "e" ? "e" : "m" }) : null);
+  const navKey = (v) => JSON.stringify(v || null);
+  function navFlush() {
+    clearTimeout(navT); navT = 0;
+    const v = navNow();
+    if (v && navKey(v) !== navKey(NAV[navI])) {
+      if (Date.now() < navLock && navI >= 0) NAV[navI] = v; // appena tornato indietro: è la stessa voce
+      else { NAV.splice(navI + 1); NAV.push(v); if (NAV.length > 60) NAV.shift(); navI = NAV.length - 1; }
+    }
+    if (v && v.t !== "c") { // macro, utili, notizie e Dock: li ricordo per riaprirli uguali su un'altra pagina
+      const w = { cal: 1, ...(v.t === "h" ? { h: 1 } : v.t === "d" ? { d: [v.m, v.k] } : {}), ...(maxed ? { max: 1 } : {}) };
+      if (st.view && st.view.cal) setView(w);
+    }
+    navBtns();
+  }
+  // conta solo la schermata finale (es. grafico e subito dopo le sue notizie): una voce sola
+  function navRec() { clearTimeout(navT); navT = setTimeout(navFlush, 150); }
+  function navBtns() {}
+  // S&P 500, Dow e NASDAQ: indice o future a seconda di Wall Street aperta o chiusa
+  function liveSym(s) {
+    const all = [...items(), ...st.bar.filter(Boolean)].map((x) => x.s);
+    if (FUT[s]) return dsym(s);
+    if (!all.includes(s)) { const k = Object.keys(FUT).find((k) => FUT[k][0] === s && all.includes(k)); if (k) return dsym(k); }
+    return s;
+  }
+  function navShow(v) {
+    backCal = false;
+    if (v.t === "c") {
+      const s = liveSym(v.s);
+      if (cur !== s || mode !== v.m) openChart(s, v.m, true);
+      if (!!v.n !== newsOn) setNews(!!v.n);
+    } else if (v.t === "d") { if (!(dk && dk.m === v.m && dk.k === v.k && calOpen && !cur)) openDk(v.m, v.k); }
+    else if (v.t === "h") { if (!(hub && calOpen && !cur)) openSec("n"); }
+    else if (!(calOpen && !cur && !hub && !dk && st.calv === v.t)) openSec(v.t);
+  }
+  function navGo(d) {
+    if (navT) navFlush(); // la schermata appena aperta entra subito nella cronologia
+    const i = navI + d;
+    if (i < 0 || i >= NAV.length) return false;
+    navI = i; navLock = Date.now() + 450;
+    navShow(NAV[i]); navBtns();
+    return true;
+  }
+  // tasti laterali del mouse (MX Master e simili: pulsanti 4 e 5 = indietro e avanti): sopra il widget, con il pannello
+  // di sinistra aperto, valgono per il widget e la pagina non cambia
+  const overW = (e) => e.composedPath().includes(host);
+  const navSide = (e) => (e.button === 3 || e.button === 4) && !isHidden() && isOpen() && !!(cur || calOpen) && overW(e);
+  addEventListener("mousedown", (e) => { if (navSide(e)) e.preventDefault(); }, true);
+  addEventListener("pointerdown", (e) => { if (navSide(e)) e.preventDefault(); }, true);
+  addEventListener("mouseup", (e) => { if (!navSide(e)) return; e.preventDefault(); e.stopPropagation(); navGo(e.button === 3 ? -1 : 1); }, true);
+  addEventListener("auxclick", (e) => { if (navSide(e)) { e.preventDefault(); e.stopPropagation(); } }, true);
+  // ---------- Scorrimento ricordato ----------
+  // Fin dove hai scorso titoli in evidenza, liste e pannello di sinistra: uguale su ogni pagina e in ogni scheda, così
+  // aprendo un'altra pagina il widget si presenta identico. Il calendario macro no: si apre sempre sul prossimo dato.
+  // Ogni posizione vale solo per quello che mostrava (la stessa lista, lo stesso titolo, la stessa tabella).
+  const SCRE = { items: "#items", sbody: "#sbody", ebody: "#ebody", hubbody: "#hubbody", dkbody: "#dkbody", nview: "#nview .nvl" };
+  const scrCtx = (k) => (k === "sbody" ? `${st.tab}:${st.tab === "list" ? st.cl : ""}` : k === "nview" ? (newsOn && cur) || "" : k === "dkbody" ? (dk ? dk.m + dk.k + (st.dkv || "") : "") : k === "ebody" ? String(eMon || "") : "");
+  let SCR = {}, scrT = 0, scrPend = null, scrIv = 0, scrMine = 0;
+  root.addEventListener("scroll", (e) => {
+    const el = e.target, k = el && el.matches && Object.keys(SCRE).find((x) => el.matches(SCRE[x]));
+    if (!k || el.hidden || !el.offsetHeight) return;
+    if (scrPend && scrPend[k] && performance.now() - scrMine > 80) delete scrPend[k]; // scorri tu: niente ripristino
+    SCR[k] = { c: scrCtx(k), y: Math.round(el.scrollTop), x: Math.round(el.scrollLeft) };
+    clearTimeout(scrT); scrT = setTimeout(() => { try { chrome.storage.local.set({ scr: SCR }); } catch (_) {} }, 350);
+  }, true);
+  // i contenuti arrivano un po' alla volta (notizie, tabelle, utili): riprovo finché c'è abbastanza da scorrere
+  function scrApply(o) {
+    scrPend = { ...o }; clearInterval(scrIv);
+    const end = Date.now() + 5000;
+    const step = () => {
+      for (const k of Object.keys(scrPend)) {
+        const v = scrPend[k], el = $(SCRE[k]);
+        if (!v) { delete scrPend[k]; continue; }
+        if (!el || el.hidden || !el.offsetHeight || v.c !== scrCtx(k)) continue; // non ancora aperto o disegnato
+        const my = el.scrollHeight - el.clientHeight, mx = el.scrollWidth - el.clientWidth;
+        if (my + 1 < (v.y || 0) || mx + 1 < (v.x || 0)) continue; // non ancora tutto
+        scrMine = performance.now();
+        if (Math.abs(el.scrollTop - v.y) > 1) el.scrollTop = v.y;
+        if (v.x && Math.abs(el.scrollLeft - v.x) > 1) el.scrollLeft = v.x;
+        if (k === "ebody") eGoToday = false;
+        delete scrPend[k];
+      }
+      if (!Object.keys(scrPend).length || Date.now() > end) { clearInterval(scrIv); scrPend = null; }
+    };
+    step(); if (scrPend) scrIv = setInterval(step, 120);
+  }
+  async function scrLoad() {
+    try { const o = await chrome.storage.local.get("scr"); SCR = (o && o.scr) || {}; } catch (_) { SCR = {}; }
+    scrApply(SCR);
+  }
+  // tornando su una scheda già aperta: le posizioni scelte nel frattempo in un'altra
+  document.addEventListener("visibilitychange", () => { if (document.hidden) return; scrLoad(); if (st.tab === "dock" || dk) dkLoadAll(false); });
+  // Ctrl+Z indietro, Ctrl+Y (o Ctrl+Maiusc+Z) avanti: mentre usi il widget (mouse sopra o tasto premuto nel widget),
+  // mai dentro un campo di testo, dove annullano la scrittura come sempre
+  let overHost = false;
+  host.addEventListener("pointerenter", () => { overHost = true; });
+  host.addEventListener("pointerleave", () => { overHost = false; });
+  addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.altKey || isHidden() || !isOpen() || !(cur || calOpen)) return;
+    const k = (e.key || "").toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    const d = e.key === "BrowserBack" ? -1 : e.key === "BrowserForward" ? 1 : mod && k === "z" ? (e.shiftKey ? 1 : -1) : mod && k === "y" && !e.shiftKey ? 1 : 0;
+    if (!d || !(overHost || document.activeElement === host)) return;
+    const t = e.composedPath()[0];
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ""))) return;
+    e.preventDefault(); e.stopPropagation(); navGo(d);
+  }, true);
   // ---------- Notizie del titolo aperto (feed RSS di Yahoo Finance, vedi background.js) ----------
   let nFilt = "", newsBack = null, newsOn = false, newsItems = null, newsSym = null, newsReq = 0, NNEW = {};
   chrome.storage.local.get("nnew").then((o) => { NNEW = (o && o.nnew) || {}; if (Object.keys(NNEW).length) draw(); }, () => {});
@@ -4248,12 +4681,13 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (!newsOn) ct.style.minHeight = "";
     $("#chart").classList.toggle("nmode", newsOn);
     $("#nview").hidden = !newsOn; $("#nbellbox").hidden = !newsOn;
-    root.querySelectorAll(".row .lc.nwc").forEach((x) => { const o = newsOn && x.dataset.s === cur; x.classList.toggle("on", o); x.setAttribute("aria-pressed", String(o)); });
-    root.querySelectorAll(".row .lc:not(.nwc)").forEach((x) => x.classList.toggle("on", !newsOn && x.dataset.s === cur && x.dataset.a === MA[mode])); // con le notizie aperte il tasto del grafico si spegne
+    root.querySelectorAll(".row .lc.nwc, .dkr .lc.nwc, .dktr .lc.nwc").forEach((x) => { const o = newsOn && x.dataset.s === cur; x.classList.toggle("on", o); x.setAttribute("aria-pressed", String(o)); });
+    root.querySelectorAll(".row .lc:not(.nwc), .dkr .lc:not(.nwc), .dktr .lc:not(.nwc)").forEach((x) => x.classList.toggle("on", !newsOn && x.dataset.s === cur && x.dataset.a === MA[mode])); // con le notizie aperte il tasto del grafico si spegne
     closeMenu();
     if (cur) setView({ s: cur, m: mode, ...(maxed ? { max: 1 } : {}), ...(newsOn ? { n: 1 } : {}) });
     if (newsOn) { loadNews(false); requestAnimationFrame(alignBell); }
     if (!wideAnim) slideIn(newsOn ? $("#nview") : root.querySelector("#chart>.cwrap"));
+    drawCviews(); navRec();
   }
   async function loadNews(fresh) {
     const s = cur, my = ++newsReq;
@@ -4290,7 +4724,9 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     }
     const disc = `<div class="nvd note"><span class="nt1">${L("Owlook mostra solo le notizie rilevanti", "Owlook shows only relevant news")}</span><button class="ninfo" data-a="noteinfo" aria-expanded="${newsInfo}" aria-label="${L("Quali notizie", "Which news")}" data-tt="${L("Quali notizie", "Which news")}">i</button><div class="nfull"${newsInfo ? "" : " hidden"}>${L("Owlook mostra solo le notizie rilevanti: agenzie e testate principali (Reuters, AP, Bloomberg, Wall Street Journal, CNBC…), comunicati ufficiali delle aziende e moduli 8-K depositati alla SEC (solo società USA). Classifiche, consigli d'acquisto e articoli d'opinione sono esclusi. Grado e tag sono assegnati automaticamente.",
       "Owlook shows only relevant news: major agencies and outlets (Reuters, AP, Bloomberg, Wall Street Journal, CNBC…), official company press releases and Form 8-K filings with the SEC (US companies only). Rankings, buy tips and opinion pieces are left out. Importance and tag are assigned automatically.")}</div></div>`;
-    v.innerHTML = head + body + disc;
+    const ol = v.querySelector(".nvl"), oy = ol && v.dataset.ns === `${s}|${nFilt}` ? ol.scrollTop : 0; // ridisegnando resta dov'era
+    v.innerHTML = head + body + disc; v.dataset.ns = `${s}|${nFilt}`;
+    if (oy) { const nl = v.querySelector(".nvl"); if (nl) nl.scrollTop = oy; }
   }
   async function openChart(sym, m = "c", keepNews = false) {
     const wasVis = !$("#chart").hidden && cur && cur !== sym;
@@ -4334,7 +4770,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   }
 
   // ---------- Calendario economico USA (date dai siti ufficiali, vedi calendar.js) ----------
-  let calOpen = false, calData = null, calT = null, calDays = 45, calLoading = false, calBadgeT = null, calRows = [], fcData = null, tipRow = null, calScY = null, calPtr = null;
+  let calOpen = false, calData = null, calT = null, calDays = 45, calLoading = false, calBadgeT = null, calRows = [], fcData = null, tipRow = null, calScY = null, calPtr = null, calSmooth = 0;
   let LTIME, ETIME, DAYF;
   const calFmts = () => {
     LTIME = new Intl.DateTimeFormat(LOC, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
@@ -4369,10 +4805,11 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     // ridisegno ogni secondo (conto alla rovescia, poi il dato appena c'è), altrimenti ogni 30 secondi
     clearInterval(calT); let calN = 0; calT = setInterval(() => { calN++; if (calHot() || calN % 30 === 0) drawCal(false); }, 1000);
     if (st.calv === "e") { eGoToday = true; drawEarn(); loadEarn(false); }
+    if (dk) { drawDkTable(); dkLoad(dk.m, dk.k, false); dkTick(); }
     // utili: il service worker decide se riscaricare (ogni 10 minuti nelle ore dei report)
     clearInterval(eT); eT = setInterval(() => { if (calOpen && st.calv === "e" && !document.hidden) loadEarn(false); }, 60000);
   }
-  function closeCal() { calOpen = false; hub = false; maxed = false; clearInterval(calT); clearInterval(eT); apply(); }
+  function closeCal() { calOpen = false; hub = false; dk = null; maxed = false; clearInterval(calT); clearInterval(eT); apply(); if (st.tab === "dock") drawDock(); }
   const until = (ms) => { if (ms < 60000) return ms < 1000 ? L("adesso", "now") : L(`tra ${Math.ceil(ms / 1000)} s`, `in ${Math.ceil(ms / 1000)} s`); const m = Math.round(ms / 60000); return m < 60 ? L(`tra ${m} min`, `in ${m} min`) : m < 1440 ? L(`tra ${Math.floor(m / 60)} h ${pad2(m % 60)} min`, `in ${Math.floor(m / 60)} h ${pad2(m % 60)} min`) : L(`tra ${Math.floor(m / 1440)} g ${Math.floor((m % 1440) / 60)} h`, `in ${Math.floor(m / 1440)} d ${Math.floor((m % 1440) / 60)} h`); };
   // vicino a un'uscita importante: dal minuto prima finché il valore pubblicato non è arrivato (al massimo 10 minuti)
   const calHot = () => { const now = Date.now(); return calRows.some((e) => e.t - now < 61000 && now - e.t < 10 * 60000 && (e.t > now || (EVMET[e.k] && !(ACT[`${e.k}:${e.t}`] || {}).fresh))); };
@@ -4384,6 +4821,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const EV = (calRows = calData.ev.filter((e) => e.imp >= min && e.t >= from && e.t <= to));
     for (const e of EV) if (e.t <= now && now - e.t < 36 * 3600000) ensureActual(e, fcData && fcData.items.filter((x) => FC_RE[e.k] && FC_RE[e.k].test(x.title) && Math.abs(x.t - e.t) < 3 * 3600000));
     const next = EV.find((e) => e.t > now);
+    const nxd = next && dkey(next.t), isNx = (e) => !!next && e.t > now && dkey(e.t) === nxd; // tutte le uscite del giorno del prossimo dato, in evidenza
     const today = dkey(now), tomorrow = dkey(now + 864e5);
     let h = "", day = null;
     for (const e of EV) {
@@ -4392,12 +4830,12 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
         day = k;
         h += `<div class="cday${k === today ? " today" : ""}" data-day="${k}">${k === today ? "Oggi · " : k === tomorrow ? "Domani · " : ""}${DAYF.format(new Date(e.t))}</div>`;
       }
-      const past = e.t <= now, url = past ? e.rel || e.page : e.page;
+      const past = e.t <= now, AU = past && (ACT[`${e.k}:${e.t}`] || {}).url, url = past ? AU || e.rel || e.page : e.page; // il comunicato letto, se c'è
       const lbl = past && e.rel ? "Comunicato ↗" : "Calendario ↗";
       const tip = past && e.rel ? "Apri il comunicato sul sito ufficiale" : "Apri il calendario ufficiale (il link al comunicato compare all'ora di pubblicazione)";
-      const cd = e === next ? until(e.t - now) : "";
+      const cd = isNx(e) ? until(e.t - now) : "";
       const todayPub = past && k === today; // uscito oggi: resta in evidenza
-      h += `<div class="cev${past ? " past" : ""}${past && k !== today ? " old" : ""}${todayPub ? " tpub" : ""}${e === next ? " next" : ""}" data-i="${EV.indexOf(e)}"><span class="ctime"><b>${LTIME.format(new Date(e.t))}</b><span>${ETIME.format(new Date(e.t))} ET</span></span>`
+      h += `<div class="cev${past ? " past" : ""}${past && k !== today ? " old" : ""}${todayPub ? " tpub" : ""}${isNx(e) ? " next" : ""}" data-i="${EV.indexOf(e)}"><span class="ctime"><b>${LTIME.format(new Date(e.t))}</b><span>${ETIME.format(new Date(e.t))} ET</span></span>`
         + `<span class="cname"><b>${esc(e.n)}</b><span>${esc(e.src)}${e.est ? ' · <i title="Data calcolata dal calendario abituale: verifica sul sito">≈ data calcolata</i>' : ""}</span>${cd ? `<em class="ccd">${CLOCK}${cd}</em>` : ""}</span>`
         + `<a class="clink${past && e.rel ? " rel" : ""}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${tip}">${lbl}</a>${evVals(e)}</div>`;
     }
@@ -4426,7 +4864,11 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
       const day = body.querySelector(`.cday[data-day="${today}"]`);
       body.scrollTop = 0; // le intestazioni fisse (sticky) danno la posizione giusta solo a lista in cima
       const top0 = body.getBoundingClientRect().top - body.scrollTop, at = (el) => el.getBoundingClientRect().top - top0;
-      body.scrollTop = nx ? Math.max(0, nd && nd.nextElementSibling === nx ? at(nd) : at(nx) - (nd ? nd.offsetHeight : 0)) : day ? Math.max(0, at(day)) : 0;
+      const pub = day && body.querySelector(".cev.tpub"); // oggi è uscito qualcosa: in cima oggi, con i valori pubblicati
+      const ty = pub ? Math.max(0, at(day)) : nx ? Math.max(0, nd && nd.nextElementSibling === nx ? at(nd) : at(nx) - (nd ? nd.offsetHeight : 0)) : day ? Math.max(0, at(day)) : 0;
+      // ricaricato col tasto dopo aver scorso: torna al prossimo dato scorrendo, non di colpo
+      if (Date.now() < calSmooth && motionOK() && Math.abs(ty - y) > 2) { body.scrollTop = y; body.scrollTo({ top: ty, behavior: "smooth" }); }
+      else body.scrollTop = ty;
     } else body.scrollTop = y;
     calScY = body.scrollTop; // gli spostamenti fatti qui non chiudono il riquadro (vedi l'evento scroll)
     if (keepTip) { const el = root.elementFromPoint(calPtr.x, calPtr.y), r = el && el.closest && el.closest(".cev.old"); if (r && body.contains(r)) cvShow(r); else hideTip(); } // arrivati i valori: aggiorno il riquadro aperto
@@ -4476,7 +4918,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const fri = addD(mon, 4), m1 = dU(mon, { month: "short" }), m2 = dU(fri, { month: "short" });
     return m1 === m2 ? `${+mon.slice(8)} – ${+fri.slice(8)} ${m2}` : `${+mon.slice(8)} ${m1} – ${+fri.slice(8)} ${m2}`;
   }
-  const eNum = (v, dg = 2) => v.toLocaleString(NLOC, { minimumFractionDigits: dg, maximumFractionDigits: dg });
+  const eNum = (v, dg = 2) => nfc({ minimumFractionDigits: dg, maximumFractionDigits: dg }).format(v);
   const eUsd = (v) => (v == null ? "—" : st.lang === "en" ? `${v < 0 ? "−" : ""}$${eNum(Math.abs(v))}` : `${v < 0 ? "−" : ""}${eNum(Math.abs(v))} $`);
   const eCapS = (c) => (!c ? "—" : st.lang === "en"
     ? c >= 1e12 ? `${eNum(c / 1e12)}T` : c >= 1e9 ? `${eNum(c / 1e9, c >= 1e10 ? 0 : 1)}B` : `${eNum(c / 1e6, 0)}M`
@@ -4533,12 +4975,12 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (!ewtW || ewtW.k !== st.lang) { const el = $("#ewt"), f = fontOf(el); let m = 0; for (let k = -60; k <= 60; k++) m = Math.max(m, tw(weekLabel(addD(eMon, k * 7)), f)); if (m > 0) ewtW = { k: st.lang, w: Math.ceil(m) + 10 }; }
     if (ewtW) $("#ewt").style.width = `${ewtW.w}px`;
     const cv = eCapV(), sv = eSessV();
-    const capL = [L("Tutte", "All"), "0,5", "10", "50", L("100 mld", "100 $B")].map((x, i) => (i === 1 && NLOC.startsWith("en") ? "0.5" : x));
+    const capL = [L("Tutte", "All"), "0,5", "10", "50", "100"].map((x, i) => (i ? `${i === 1 && NLOC.startsWith("en") ? "0.5" : x}<small class="cu">$B</small>` : x)); // miliardi di dollari su ogni tasto
     const capT = [L("Tutte le capitalizzazioni", "Any market cap"), ...["0,5", "10", "50", "100"].map((x) => L(`Capitalizzazione da ${x} mld $`, `Market cap from $${x.replace(",", ".")}B`))];
     const ev = st.eview === "r" ? "r" : "w";
     const evw = `<span class="tabs evw">${[["w", CALSM, L("Calendario degli utili", "Earnings calendar")], ["r", ERESICON, L("Stime e risultati", "Estimates and results")]].map(([v, l, t]) => `<button class="tab ti${ev === v ? " on" : ""}" data-a="eview" data-v="${v}" title="${t}" aria-label="${t}">${l}</button>`).join("")}</span>`;
     // Calendario / Stime: a destra, prima di Tutti / sole / luna (nel riquadro dei filtri)
-    const efh = `<div class="efr"><span class="tabs ecaps" title="${L("Capitalizzazione minima", "Minimum market cap")}">${ECAPS.map((v, i) => (i ? `<button class="tab${cv === v && !st.emine ? " on" : ""}" data-a="ecap" data-v="${v}" title="${capT[i]}">${capL[i]}</button>` : "")).join("")}</span>`
+    const efh = `<div class="efr"><span class="eclab" title="Market cap"><span class="ecl1">Market c</span><span class="ecl2">C</span>ap:</span><span class="tabs ecaps" title="${L("Capitalizzazione minima", "Minimum market cap")}">${ECAPS.map((v, i) => (i ? `<button class="tab${cv === v && !st.emine ? " on" : ""}" data-a="ecap" data-v="${v}" title="${capT[i]}">${capL[i]}</button>` : "")).join("")}</span>`
       + (false ? `<label class="find efind">${SEARCH}<input id="eq" placeholder="${L("Titolo o azienda", "Ticker or company")}" autocomplete="off" spellcheck="false" aria-label="${L("Cerca un titolo negli utili", "Search earnings for a ticker")}"><button data-a="efindx" aria-label="${L("Chiudi la ricerca", "Close search")}">${XSM}</button></label>`
         : "")
       + `<span class="efs">${evw}<span class="tabs esv">${[["all", L("Tutti", "All"), ""], ["b", ESUN, L("Prima dell'apertura", "Before the open")], ["a", EMOON, L("Dopo la chiusura", "After the close")]].map(([v, l, t]) => `<button class="tab${sv === v ? " on" : ""}" data-a="esess" data-v="${v}"${t ? ` title="${t}" aria-label="${t}"` : ""}>${l}</button>`).join("")}</span>`
@@ -4637,8 +5079,14 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   const SPK = new Map(), spQ = [], spBusy = new Set();
   let spIO = null, spT = null, spN = 0;
   const spDay = (r) => (r.d === nyDay() ? r.d : null); // solo chi pubblica oggi: la seduta di oggi, in diretta
-  function spSvg(v) {
-    if (!v || !v.p || v.p.length < 2) return "";
+  function spStub(s) {
+    const q = quotes[s], v = trendV(q); if (v == null) return "";
+    const W = 64, H = 26, by = 13, off = Math.max(2.5, Math.min(1, Math.abs(v) / 3) * 10), y = v >= 0 ? by - off : by + off, c = v > 0 ? "var(--up)" : v < 0 ? "var(--dn)" : "var(--mut)";
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><line x1="3" x2="${W}" y1="${by}" y2="${by}" stroke="var(--mut)" stroke-width="1" stroke-dasharray="1.5 2.5" opacity=".7"/>`
+      + `<line x1="3" x2="3" y1="${by}" y2="${y.toFixed(1)}" stroke="${c}" stroke-width="1.4" stroke-linecap="round"/><circle cx="3" cy="${y.toFixed(1)}" r="2.2" fill="${c}"/></svg>`;
+  }
+  function spSvg(v, s) {
+    if (!v || !v.p || v.p.length < 2) return s ? spStub(s) : "";
     const W = 64, H = 26, N = Math.max(78, v.p[v.p.length - 1][0] + 1), ys = v.p.map((x) => x[1]), base = v.pc || v.p[0][1];
     let lo = Math.min(base, ...ys), hi = Math.max(base, ...ys); if (hi - lo < base * 0.002) { lo -= base * 0.001; hi += base * 0.001; }
     const X = (i) => ((i / (N - 1)) * W).toFixed(1), Y = (y) => (2 + (1 - (y - lo) / (hi - lo)) * (H - 4)).toFixed(1), by = Y(base), id = `sp${++spN}`;
@@ -4654,7 +5102,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const k = `${r.s}|${d}`, tt = L(`Andamento della seduta del ${dU(d, { day: "numeric", month: "short" })} rispetto alla chiusura precedente (tratteggiata)`, `${dU(d, { month: "short", day: "numeric" })} session vs. the previous close (dashed)`);
     return `<span class="espk" data-sk="${esc(k)}" data-tt="${esc(tt)}">${spSvg(SPK.get(k))}</span>`;
   }
-  function spPaint(k) { const h = spSvg(SPK.get(k)); root.querySelectorAll(`.espk[data-sk="${CSS.escape(k)}"]`).forEach((el) => { el.innerHTML = h; }); }
+  function spPaint(k) { const v = SPK.get(k), h = spSvg(v); root.querySelectorAll(`.espk[data-sk="${CSS.escape(k)}"]`).forEach((el) => { el.innerHTML = el.closest(".dktr") ? spSvg(v, k.split("|")[0]) : h; }); }
   function spPump() {
     while (spBusy.size < 4 && spQ.length) {
       const k = spQ.shift(); if (spBusy.has(k)) continue;
@@ -4715,11 +5163,12 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (calOpen && st.calv === "e" && mon === eMon) drawEarn();
   }
   function applyCalv() {
-    const n = hub, e = !n && st.calv === "e";
-    $("#calbody").hidden = e || n; $("#ebody").hidden = !e; $("#efil").hidden = !e; $("#ewk").hidden = !e;
+    const n = hub, g = !!dk && !n, e = !n && !g && st.calv === "e";
+    $("#calbody").hidden = e || n || g; $("#ebody").hidden = !e; $("#efil").hidden = !e; $("#ewk").hidden = !e;
     $("#hubbody").hidden = !n; $("#hubfil").hidden = !n;
-    $("#cal").classList.toggle("hubon", n);
-    const tt = root.querySelector("#cal .ctitle b"); if (tt) tt.textContent = n ? L("Notizie dei tuoi titoli", "News for your tickers") : L("Calendario USA", "US calendar");
+    $("#dkbody").hidden = !g; $("#dkfil").hidden = !g;
+    $("#cal").classList.toggle("hubon", n); $("#cal").classList.toggle("dkon", g);
+    const tt = root.querySelector("#cal .ctitle b"); if (tt) tt.textContent = n ? L("Notizie dei tuoi titoli", "News for your tickers") : g ? `${DKM(dk.m)} – ${DKL(dk.k)}` : e ? L("Utili – Calendario USA", "Earnings – US calendar") : L("Calendario USA", "US calendar");
     { const ct = root.querySelector("#cal .ctitle"); let sb = ct && ct.querySelector(".hsub"); // sottotitolo accanto, non in grassetto
       if (ct && n && !sb) { sb = document.createElement("span"); sb.className = "hsub"; tt.after(sb); }
       if (sb) { sb.hidden = !n; sb.textContent = `• ${L("Titoli in liste e portafoglio", "Tickers in lists and portfolio")}`; }
@@ -4732,6 +5181,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     root.querySelectorAll("#cal [data-cv]").forEach((x) => { x.hidden = x.dataset.cv !== (e ? "e" : "m"); });
     root.querySelectorAll('#cal [data-a="calv"]').forEach((x) => { x.classList.toggle("on", x.dataset.v === (e ? "e" : "m")); x.setAttribute("aria-selected", x.dataset.v === (e ? "e" : "m")); });
     if (e) hideTip();
+    navRec();
   }
   function setCalv(v) {
     if (st.calv === v) return;
@@ -4740,13 +5190,13 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   }
   // ---------- Barra delle sezioni ----------
   // Liste e Portafoglio: cosa vedi nel pannello. Macro, Utili e Notizie: il riquadro che si apre accanto.
-  let hub = false, hubTag = "", hubLvl = 0, HUB = {}, hubBusy = 0, hubAt = 0, hubSort = null, hubSrch = false, hubSym = "", hubGx = false, hubInfo = false;
+  let hub = false, hubTg = new Set(), hubLs = new Set(), hubPf = false, hubX0 = {}, hubLvl = 0, HUB = {}, hubBusy = 0, hubAt = 0, hubSort = null, hubSrch = false, hubSym = "", hubGx = "", hubInfo = false;
   const HUBINFO = () => L("Owlook mostra solo le notizie rilevanti: agenzie e testate principali (Reuters, AP, Bloomberg, Wall Street Journal, CNBC…), comunicati ufficiali delle aziende e moduli 8-K depositati alla SEC (solo società USA). Classifiche, consigli d'acquisto e articoli d'opinione sono esclusi. Grado e tag sono assegnati automaticamente.", "Owlook shows only relevant news: major agencies and outlets (Reuters, AP, Bloomberg, Wall Street Journal, CNBC…), official company press releases and Form 8-K filings with the SEC (US companies only). Rankings, buy tips and opinion pieces are left out. Importance and tag are assigned automatically."); // hubLvl: 0 tutte, 1-3 solo quel grado
   function syncSec() {
     const sb = $("#secbar"); if (!sb) return;
-    const view = calOpen && !cur ? (hub ? "n" : st.calv === "e" ? "e" : "m") : "";
+    const view = calOpen && !cur ? (hub ? "n" : dk ? "d" : st.calv === "e" ? "e" : "m") : "";
     sb.querySelectorAll(".sb").forEach((b) => {
-      const a = b.dataset.a, on = a === "tab" ? b.dataset.t === (st.tab === "pf" ? "pf" : "list") : a === "cal" ? view === "m" : a === "calE" ? view === "e" : view === "n";
+      const a = b.dataset.a, on = a === "tab" ? b.dataset.t === tabOf() : a === "cal" ? view === "m" : a === "calE" ? view === "e" : view === "n";
       b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on));
     });
     requestAnimationFrame(snapSep); sepLater();
@@ -4760,8 +5210,8 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   addEventListener("resize", sepLater);
   function openSec(v) {
     const open = calOpen && !cur;
-    if (open && (v === "n" ? hub : !hub && st.calv === v)) return userCloseCal(); // ricliccando si chiude
-    hub = v === "n";
+    if (open && (v === "n" ? hub : !hub && !dk && st.calv === v)) return userCloseCal(); // ricliccando si chiude
+    hub = v === "n"; dk = null;
     if (!hub && st.calv !== v) { st.calv = v; persist(); }
     if (!open) openCal();
     else {
@@ -4769,7 +5219,236 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
       if (!hub) { if (v === "e") { eGoToday = true; drawEarn(); loadEarn(false); } else drawCal(true); }
     }
     if (hub) { drawHub(); loadHub(false); }
-    syncSec();
+    syncSec(); if (st.tab === "dock") drawDock();
+  }
+  // ---------- Dock: liste di mercato di Yahoo Finance ----------
+  // Nel pannello di destra (scheda "dock"): Azioni e Cripto, ciascuna con quattro liste una sopra l'altra (le prime 5
+  // righe), nell'ordine scelto con la matita. Il nome di una lista apre a sinistra la tabella completa (25 righe, come
+  // Yahoo Finance) o la mappa di calore. Dati dal service worker (dock.js), aggiornati ogni minuto mentre li guardi.
+  const DKK = ["tr", "ma", "ga", "lo"];
+  const DKL = (k) => ({ tr: L("Di tendenza", "Trending"), ma: L("Più scambiati", "Most active"), ga: L("Maggiori rialzi", "Top gainers"), lo: L("Maggiori ribassi", "Top losers") })[k];
+  const DKM = (m) => (m === "c" ? L("Cripto", "Crypto") : L("Azioni", "Stocks"));
+  const DK = {}; // "s:tr" -> { at, rows, err, fb }
+  let dk = null, dkEdit = false, dkT = null, dkSort = null, dkBusy = new Set(); // dk: tabella aperta a sinistra { m, k }
+  const dkm = () => (st.dkm === "c" ? "c" : "s");
+  const dko = () => { const o = Array.isArray(st.dko) ? st.dko.filter((k) => DKK.includes(k)) : []; return [...o, ...DKK.filter((k) => !o.includes(k))]; };
+  const dkh = () => (Array.isArray(st.dkh) ? st.dkh.filter((k) => DKK.includes(k)) : []); // sottosezioni nascoste con la matita
+  // un disegno solo per fotogramma, anche se le liste arrivano una dopo l'altra
+  let dkRaf = 0;
+  const dkDraw = () => { if (!dkRaf) dkRaf = requestAnimationFrame(() => { dkRaf = 0; drawDock(); drawDkTable(); }); };
+  // prezzo e variazione come nelle liste (stessi numeri, valuta e colori), aggiornati dal pittore dei prezzi
+  const dkPrice = (s) => { const q = quotes[s]; return `<span class="lp${q === undefined ? " sk" : ""}"><span class="lpr"><span class="pr" data-k="${esc(s)}" data-f="p"></span>${curTag(s)}</span><small class="ch" data-k="${esc(s)}" data-f="c"></small></span>`; };
+  // ultime liste viste: aprendo la Dock compaiono subito, poi si aggiornano
+  let dkSaveT = 0;
+  const dkSave = () => { clearTimeout(dkSaveT); dkSaveT = setTimeout(() => { try { chrome.storage.local.set({ dkc: DK }); } catch (_) {} }, 1500); };
+  chrome.storage.local.get("dkc").then((o) => { const c = o && o.dkc; if (c && typeof c === "object") for (const [k, v] of Object.entries(c)) if (!DK[k] && v && Array.isArray(v.rows)) DK[k] = v; if (st.tab === "dock") dkDraw(); }).catch(() => {});
+  const dkNum = (x, d = 2) => (x == null || !isFinite(x) ? "–" : nfc({ minimumFractionDigits: d, maximumFractionDigits: d }).format(Number(x)));
+  const dkPx = (x) => (x == null ? "–" : dkNum(x, Math.abs(x) >= 1 ? 2 : Math.abs(x) >= 0.01 ? 4 : 6));
+  const dkCmp = (x) => (x == null || !isFinite(x) ? "–" : nfc({ notation: "compact", maximumFractionDigits: 2 }).format(x));
+  const dkSg = (x, d = 2, suf = "") => { if (x == null || !isFinite(x)) return "–"; const v = +Number(x).toFixed(d); return `${v > 0 ? "+" : ""}${dkNum(v || 0, d)}${suf}`; };
+  const dkUD = (x) => (x == null || Math.abs(x) < 5e-3 ? "" : x > 0 ? "up" : "dn");
+  async function dkLoad(m, k, force) {
+    const key = `${m}:${k}`;
+    if (dkBusy.has(key)) return;
+    const c = DK[key];
+    if (c && !force && Date.now() - c.at < 55000) return;
+    dkBusy.add(key);
+    try { const r = await chrome.runtime.sendMessage({ type: "dock", m, k, force: !!force }); if (r && Array.isArray(r.rows) && (r.rows.length || !c)) { DK[key] = { ...r, at: Date.now() }; dkSave(); } }
+    catch (_) {} finally { dkBusy.delete(key); }
+    if (DK[key]) dkSeed(DK[key].rows);
+    if ((st.tab === "dock" && dkm() === m) || (dk && dk.m === m && dk.k === k && calOpen && !cur)) { dkDraw(); pushSubs(); }
+  }
+  // titoli della Dock da tenere aggiornati: le prime righe delle sezioni a destra e la tabella aperta a sinistra
+  function dkSubs() {
+    const out = [];
+    if (st.tab === "dock") { const m = dkm(), H = dkh(); for (const k of dko()) if (!H.includes(k)) { const c = DK[`${m}:${k}`]; if (c) out.push(...c.rows.slice(0, 5).map((x) => x.s)); } }
+    if (dk && calOpen && !cur) { const c = DK[`${dk.m}:${dk.k}`]; if (c) out.push(...c.rows.map((x) => x.s)); }
+    return out;
+  }
+  // finché lo streaming o il prezzo aggiornato non arrivano, il valore della lista di Yahoo (non resta vuoto)
+  function dkSeed(rows) { for (const x of rows || []) if (quotes[x.s] === undefined && x.p > 0) quotes[x.s] = { price: x.p, change: x.pc, cur: x.cur, qt: x.qt, dir: 0 }; }
+  function dkLoadAll(force) { const m = dkm(), H = dkh(); for (const k of dko()) if (!H.includes(k)) dkLoad(m, k, force); if (dk) dkLoad(dk.m, dk.k, force); }
+  // passando sopra il tasto della Dock le liste partono già: al clic sono pronte
+  let dkPre = 0;
+  root.addEventListener("pointerover", (e) => { const t = e.target; if (st.tab === "dock" || Date.now() - dkPre < 30000 || !t.closest || !t.closest("#dockbtn")) return; dkPre = Date.now(); dkLoadAll(false); }, true);
+  function dkTick() { // ogni minuto, solo se la Dock o la tabella sono in vista
+    clearInterval(dkT);
+    dkT = setInterval(() => { if (document.hidden || isHidden() || !isOpen()) return; if (st.tab === "dock" || (dk && calOpen && !cur)) dkLoadAll(false); }, 60000);
+  }
+  const lgOpt = (s, n) => (nmCfg().lg === "off" ? "" : logoTag(s, n)); // logo solo se attivo nelle impostazioni
+  // riga della Dock (pannello di destra), bassa: logo, ticker, tasti, prezzo e variazione, "+" per metterlo in una lista.
+  // Il nome dell'azienda compare passando il mouse.
+  let dkHtml = "";
+  const PLUS = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>';
+  const dkSym = (s) => String(s).replace(/-USD$/, "").replace(/(?<=[A-Z])\d{4,}$/, "");
+  function dkRowR(x) {
+    const nm = x.n || x.s;
+    return `<div class="dkr${nmCfg().lg === "off" ? " nolg" : ""}" role="button" tabindex="0" data-a="dkgo" data-s="${esc(x.s)}" data-n="${esc(nm)}" >${lgOpt(x.s, nm)}`
+      + `<span class="dkt"><b title="${esc(x.s)}">${esc(dkSym(x.s))}</b>${x.n && x.n !== x.s ? `<small>${esc(x.n)}</small>` : ""}</span>${modeBtn(x.s, nm)}${newsBtn(x.s, nm)}${dkPrice(x.s)}`
+      + `<button class="dkplus" data-a="dkplus" data-s="${esc(x.s)}" aria-label="${L(`Aggiungi ${x.s} a una lista`, `Add ${x.s} to a list`)}" title="${L("Aggiungi a una lista", "Add to a list")}">${PLUS}</button></div>`;
+  }
+  function drawDock() {
+    if (st.tab !== "dock") return;
+    const m = dkm(), O = dko(), H = dkh(), el = $("#list");
+    $("#thead").innerHTML = ""; $("#thead").classList.remove("pthead", "ed");
+    // con la matita: si trascinano per l'ordine (come le righe delle liste) e si accendono o spengono
+    const secs = O.filter((k) => dkEdit || !H.includes(k)).map((k) => {
+      if (dkEdit) {
+        const off = H.includes(k), t = off ? L(`Mostra «${DKL(k)}»`, `Show “${DKL(k)}”`) : L(`Nascondi «${DKL(k)}»`, `Hide “${DKL(k)}”`);
+        return `<section class="dks ed${off ? " off" : ""}" data-dsk="${k}"><div class="dkh"><span class="ph" aria-label="${L("Trascina per spostare", "Drag to move")} ${esc(DKL(k))}" title="${L("Trascina per spostare", "Drag to move")}">${GRIP}</span><span class="dkl">${DKL(k)}</span><button class="tgl sm${off ? "" : " on"}" role="switch" aria-checked="${!off}" data-a="dkvis" data-lk="${k}" aria-label="${t}" title="${t}"></button></div></section>`;
+      }
+      const c = DK[`${m}:${k}`], rows = c ? c.rows.slice(0, 5) : null;
+      return `<section class="dks"><div class="dkh"><button class="dkl" data-a="dkopen" data-m="${m}" data-lk="${k}" title="${L("Apri la tabella completa", "Open the full table")}">${DKL(k)}${CHEV}</button></div>`
+        + (!rows ? [0, 1, 2].map(() => '<div class="dkr sk"><span class="lg"></span><b class="dkt">&nbsp;</b><span class="lp sk"><span class="lpr"><span class="pr">&nbsp;</span></span></span><span></span></div>').join("")
+          : rows.length ? rows.map(dkRowR).join("") : `<div class="dknone">${c.err ? L("Dati non raggiungibili, riprovo tra poco.", "Data unavailable, retrying shortly.") : L("Nessun titolo.", "No tickers.")}</div>`)
+        + "</section>";
+    });
+    const html = `<div class="dock${dkEdit ? " ed" : ""}">${secs.join("") || `<div class="dknone">${L("Hai nascosto tutte le sezioni: riaccendile con la matita.", "You hid every section: turn them back on with the pencil.")}</div>`}</div>`;
+    if (dkHtml !== html || !el.querySelector(".dock")) { dkHtml = html; el.innerHTML = html; el.querySelectorAll("[data-k][data-f]").forEach(paintEl); }
+    dkMarkOn(); dkMarkSel();
+  }
+  // la riga del titolo aperto nel grafico: evidenziata senza ridisegnare (i tasti restano quelli sotto il mouse)
+  function dkMarkSel() { root.querySelectorAll("#list .dkr[data-s]").forEach((r) => r.classList.toggle("sel", r.dataset.s === cur)); }
+  // la lista aperta a sinistra: nome acceso, senza ridisegnare le righe
+  function dkMarkOn() {
+    const on = dk && calOpen && !cur ? dk : null;
+    root.querySelectorAll("#list .dkl[data-lk]").forEach((b) => b.classList.toggle("on", !!on && on.m === b.dataset.m && on.k === b.dataset.lk));
+  }
+  // ---- tabella o mappa a sinistra ----
+  // colonne: [chiave, etichetta, larghezza]; il ticker resta fermo a sinistra (stretto: logo e sigla), poi i due tasti
+  const DKCOLS = (m) => [
+    ["s", L("Ticker", "Symbol"), 96], ["bt", "", 48], ["sp", L("Grafico di oggi", "Today's chart"), 64], ["p", L("Prezzo", "Price"), 78], ["ch", L("Var.", "Change"), 66], ["pc", L("Var. %", "Change %"), 70],
+    ["v", "Volume", 68], m === "c" ? ["v24", L("Vol. 24 h", "Vol. 24h"), 74] : ["av", L("Vol. medio 3M", "Avg Vol (3M)"), 86], ["mc", "Market cap", 80],
+    m === "c" ? ["sup", L("Offerta circ.", "Circ. supply"), 86] : ["pe", L("P/E (TTM)", "P/E (TTM)"), 64], ["w52", L("Var. 52 sett.", "52 Wk Change %"), 96], ["rg", L("Range 52 sett.", "52 Wk Range"), 124],
+  ];
+  const DKFIX = ["s", "bt"]; // sempre visibili
+  const dkHid = () => new Set(Array.isArray(st.dkcol) ? st.dkcol : []); // colonne nascoste con la matita
+  const dkCols = (m) => { const H = dkHid(); return DKCOLS(m).filter(([k]) => DKFIX.includes(k) || !H.has(k)); };
+  // matita della tabella: quali colonne vedere
+  function dkColMenu(m) {
+    const H = dkHid();
+    return `<div class="fxl adm dkcm"><div class="dkcmh">${L("Colonne", "Columns")}</div>${DKCOLS(m).filter(([k]) => !DKFIX.includes(k)).map(([k, l]) => { const on = !H.has(k);
+      return `<button role="menuitemcheckbox" aria-checked="${on}" data-a="dkcol" data-c="${k}"><span class="ck">${on ? "✓" : ""}</span>${esc(l)}</button>`; }).join("")}</div>`;
+  }
+  const dkLive = (x) => { const q = quotes[x.s], v = trendV(q); return q && q.price > 0 && v != null ? { p: q.price, pc: v, ch: q.price - q.price / (1 + v / 100) } : null; };
+  const dkVal = (x, c) => (c === "s" ? x.s : (c === "p" || c === "pc" || c === "ch") && dkLive(x) ? dkLive(x)[c] : c === "rg" ? (x.hi > x.lo ? (x.p - x.lo) / (x.hi - x.lo) : null) : x[c]);
+  function dkRows(c) {
+    let R = (c && c.rows) || [];
+    if (dkSort) { const { c: k, d } = dkSort; R = R.slice().sort((a, b) => { const A = dkVal(a, k), B = dkVal(b, k); if (A == null && B == null) return 0; if (A == null) return 1; if (B == null) return -1; return (A < B ? -1 : A > B ? 1 : 0) * d; }); }
+    return R;
+  }
+  function dkCell(x, c, m) {
+    switch (c) {
+      case "s": { const nm = x.n || x.s; return `<span class="dkt0" title="${esc(nm === x.s ? nm : `${x.s} · ${nm}`)}">${lgOpt(x.s, nm)}<b>${esc(dkSym(x.s))}</b></span>`; }
+      case "bt": { const nm = x.n || x.s; return `<span class="dkbt">${modeBtn(x.s, nm)}${newsBtn(x.s, nm)}</span>`; }
+      case "sp": { const k = `${x.s}|${nyDay()}`; return `<span class="espk" data-sk="${esc(k)}">${spSvg(SPK.get(k), x.s)}</span>`; }
+      case "p": return `<b class="pr" data-k="${esc(x.s)}" data-f="p"></b>`;
+      case "ch": return `<span data-k="${esc(x.s)}" data-f="d"></span>`;
+      case "pc": return `<span class="dkpc" data-k="${esc(x.s)}" data-f="c"></span>`;
+      case "w52": return `<span class="${dkUD(x[c])}">${dkSg(x[c], 2, "%")}</span>`;
+      case "pe": return x.pe == null ? "–" : dkNum(x.pe, 2);
+      case "rg": {
+        if (!(x.hi > x.lo) || x.p == null) return "–";
+        const f = Math.max(0, Math.min(1, (x.p - x.lo) / (x.hi - x.lo)));
+        return `<span class="dkrg" title="${L("Minimo e massimo delle ultime 52 settimane", "52-week low and high")}"><i style="left:${(f * 100).toFixed(1)}%"></i><s></s><small>${dkPx(x.lo)}</small><small>${dkPx(x.hi)}</small></span>`;
+      }
+      default: return dkCmp(x[c]);
+    }
+  }
+  function dkTableHtml(c, m) {
+    // colonna ferma larga quanto serve al ticker più lungo (logo compreso), non di più
+    const C = dkCols(m), R = dkRows(c), tl = Math.max(4, ...R.map((x) => dkSym(x.s).length));
+    const sw = Math.min(150, (nmCfg().lg === "off" ? 16 : 45) + Math.ceil(tl * 9.2));
+    const cols = C.map((x) => `${x[0] === "s" ? sw : x[2]}px`).join(" ");
+    const head = `<div class="dkth">${C.map(([k, l]) => (k === "sp" || k === "bt" ? `<span class="dkc-${k}"></span>` : `<button class="th dkc-${k}${dkSort && dkSort.c === k ? " on" : ""}" data-a="dksort" data-c="${k}" title="${L("Ordina per", "Sort by")} ${esc(l)}">${esc(l)}<i>${dkSort && dkSort.c === k ? (dkSort.d > 0 ? "▲" : "▼") : "↕"}</i></button>`)).join("")}</div>`;
+    const rows = R.map((x) => { const nm = x.n || x.s; // il nome dell'azienda: passando il mouse sulla riga
+      return `<div class="dktr${x.s === cur ? " sel" : ""}" role="button" tabindex="0" data-a="dkgo" data-tab="1" data-s="${esc(x.s)}" data-n="${esc(nm)}">${C.map(([k]) => `<span class="dkc-${k}">${dkCell(x, k, m)}</span>`).join("")}</div>`; }).join("");
+    return `<div class="dktab" style="--dkcols:${cols}">${head}${rows}</div>`;
+  }
+  // mappa di calore: rettangoli grandi quanto la capitalizzazione (in proporzione), colore dalla variazione di oggi
+  function squarify(items, x, y, w, h) {
+    const out = [], tot = items.reduce((s, a) => s + a.w, 0); if (!tot || w <= 0 || h <= 0) return out;
+    const A = items.map((a) => ({ ...a, a: (a.w / tot) * w * h }));
+    let rest = A.slice(), X = x, Y = y, W = w, H = h;
+    const worst = (row, side) => { const s = row.reduce((t, r) => t + r.a, 0), mx = Math.max(...row.map((r) => r.a)), mn = Math.min(...row.map((r) => r.a)); return Math.max((side * side * mx) / (s * s), (s * s) / (side * side * mn)); };
+    while (rest.length) {
+      const side = Math.min(W, H); let row = [rest[0]], i = 1;
+      while (i < rest.length && worst([...row, rest[i]], side) <= worst(row, side)) { row.push(rest[i]); i++; }
+      rest = rest.slice(i);
+      const s = row.reduce((t, r) => t + r.a, 0);
+      if (W >= H) { const cw = s / H; let yy = Y; for (const r of row) { const rh = r.a / cw; out.push({ ...r, x: X, y: yy, w: cw, h: rh }); yy += rh; } X += cw; W -= cw; }
+      else { const ch = s / W; let xx = X; for (const r of row) { const rw = r.a / ch; out.push({ ...r, x: xx, y: Y, w: rw, h: ch }); xx += rw; } Y += ch; H -= ch; }
+    }
+    return out;
+  }
+  function dkHeatHtml(c, W, H) {
+    const R = ((c && c.rows) || []).filter((x) => x.p != null);
+    if (!R.length || W < 50 || H < 50) return "";
+    const mcs = R.map((x) => x.mc).filter((v) => v > 0), med = mcs.length ? mcs.sort((a, b) => a - b)[Math.floor(mcs.length / 2)] : 1;
+    const items = R.map((q) => ({ q, w: Math.sqrt(q.mc > 0 ? q.mc : med) })).sort((a, b) => b.w - a.w); // radice: i più piccoli restano leggibili
+    const tiles = squarify(items, 0, 0, W, H);
+    const col = (pc) => { const v = Math.max(-1, Math.min(1, (pc || 0) / 5)), k = Math.round(Math.abs(v) * 70) + 12; return pc == null ? "var(--row2)" : `color-mix(in srgb, ${v >= 0 ? "var(--up)" : "var(--dn)"} ${k}%, var(--bg))`; };
+    // legenda orizzontale: da -5% (rosso pieno) a +5% (verde pieno), grigio-scuro attorno allo zero
+    const leg = `<div class="dkleg" aria-label="${L("Legenda dei colori: variazione di oggi", "Color legend: today's change")}">`
+      + [-5, -3, -1, 0, 1, 3, 5].map((v) => `<span style="background:${col(v)}">${v > 0 ? "+" : ""}${v}%</span>`).join("") + "</div>";
+    return leg + `<div class="dkheat" style="height:${H}px">${tiles.map((t) => { const x = t.q, big = t.w > 74 && t.h > 46, mid = t.w > 44 && t.h > 30;
+      return `<button class="dkhc" data-a="dkgo" data-tab="1" data-s="${esc(x.s)}" data-n="${esc(x.n || x.s)}" style="left:${t.x.toFixed(1)}px;top:${t.y.toFixed(1)}px;width:${t.w.toFixed(1)}px;height:${t.h.toFixed(1)}px;background:${col(x.pc)}" title="${esc(`${x.s} · ${x.n || ""}\n${dkPx(x.p)} ${dkSg(x.pc, 2, "%")}${x.mc ? `\nMarket cap ${dkCmp(x.mc)}` : ""}`)}">${mid ? `<b>${esc(x.s)}</b><span>${dkSg(x.pc, 2, "%")}</span>${big ? `<small>${dkPx(x.p)}</small>` : ""}` : ""}</button>`; }).join("")}</div>`;
+  }
+  let dkIO = null, dkTabH = "", dkSbOn = false, dkRO = null, dkROT = 0;
+  function dkWatchSize(body) {
+    if (dkRO) return;
+    let w0 = 0, h0 = 0;
+    dkRO = new ResizeObserver(() => {
+      const w = body.clientWidth, h = body.clientHeight; if (Math.abs(w - w0) < 2 && Math.abs(h - h0) < 2) return; w0 = w; h0 = h;
+      clearTimeout(dkROT); dkROT = setTimeout(() => { if (st.dkv === "h" && dk && calOpen && !cur) drawDkTable(); }, 60);
+    });
+    dkRO.observe(body);
+  }
+  // barra di scorrimento orizzontale della tabella: sottile; passandoci sopra si ingrandisce, uscendo dal suo contorno
+  // (quello grande) torna sottile
+  function dkSbWatch(body) {
+    if (dkSbOn) return; dkSbOn = true;
+    const set = (v) => { if (body.classList.contains("hsb") !== v) body.classList.toggle("hsb", v); };
+    body.addEventListener("pointermove", (e) => {
+      const r = body.getBoundingClientRect(), h = body.offsetHeight - body.clientHeight; // altezza della barra
+      set(h > 0 && body.scrollWidth > body.clientWidth && e.clientY >= r.bottom - h - 1 && e.clientY <= r.bottom);
+    }, { passive: true });
+    body.addEventListener("pointerleave", () => set(false));
+  }
+  function drawDkTable() {
+    if (!dk || !calOpen || cur) return;
+    const body = $("#dkbody"), fil = $("#dkfil"); if (!body || !fil) return;
+    dkSbWatch(body); dkWatchSize(body);
+    const m = dk.m, k = dk.k, c = DK[`${m}:${k}`], v = st.dkv === "h" ? "h" : "t";
+    const head = `<div class="dkfh"><div class="seg dkms">${["s", "c"].map((x) => `<button data-a="dkm2" data-m="${x}" class="${x === m ? "on" : ""}">${DKM(x)}</button>`).join("")}</div>`
+      + `<span class="dkfr"><div class="seg dkvs">${[["t", L("Tabella", "Table")], ["h", "Heatmap"]].map(([x, l]) => `<button data-a="dkview" data-v="${x}" class="${x === v ? "on" : ""}">${l}</button>`).join("")}</div>`
+      + `<button class="icon sm dkpen" data-a="dkcols" aria-label="${L("Scegli le colonne", "Choose the columns")}" title="${L("Scegli le colonne della tabella", "Choose the table columns")}">${PENICON}</button></span></div>`
+      + `<div class="dkchips">${dko().map((x) => `<button class="lchip${x === k ? " on" : ""}" data-a="dkopen" data-m="${m}" data-lk="${x}">${DKL(x)}</button>`).join("")}</div>`;
+    if (fil.dataset.h !== head) { fil.dataset.h = head; fil.innerHTML = head; }
+    let html;
+    if (!c) html = `<div class="dknone">${L("Carico", "Loading")}…</div>`;
+    else if (!c.rows.length) html = `<div class="dknone">${c.err ? `${L("Dati non raggiungibili", "Data unavailable")}: ${esc(c.err)}. ${L("Riprovo tra un minuto.", "Retrying in a minute.")}` : L("Nessun titolo.", "No tickers.")}</div>`;
+    else if (v === "h") html = dkHeatHtml(c, Math.max(0, body.clientWidth - 24), Math.max(220, body.clientHeight - 84)); // fino in fondo al pannello
+    else html = dkTableHtml(c, m);
+    const note = c && c.rows.length ? `<div class="dkfoot">${c.fb ? `${L("Yahoo ora non segnala criptovalute di tendenza: qui le più scambiate.", "Yahoo flags no trending crypto right now: the most active instead.")} ` : ""}${L("Fonte: Yahoo Finance (dati non ufficiali, possibili ritardi). Aggiornato alle", "Source: Yahoo Finance (unofficial data, possible delays). Updated at")} ${new Date(c.at).toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" })}.</div>` : "";
+    html += note;
+    if (dkTabH !== html || !body.firstChild) { dkTabH = html; body.innerHTML = html; body.querySelectorAll("[data-k][data-f]").forEach(paintEl); } // confronto in memoria: con i loghi la pagina è lunga
+    // mini grafici: solo le righe visibili
+    if (v === "t") {
+      if (!dkIO) dkIO = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) spWant(e.target.dataset.sk); }, { root: body, rootMargin: "120px 0px" });
+      dkIO.disconnect(); body.querySelectorAll(".espk[data-sk]").forEach((el) => dkIO.observe(el));
+    }
+  }
+  // apre a sinistra la tabella di una lista
+  function openDk(m, k) {
+    const same = dk && dk.m === m && dk.k === k && calOpen && !cur;
+    if (same) return userCloseCal(); // ricliccando si chiude
+    if (!dk || dk.m !== m || dk.k !== k) dkSort = null;
+    dk = { m, k }; hub = false;
+    if (!(calOpen && !cur)) openCal(); else { applyCalv(); fadeIn($("#dkbody")); }
+    $("#dkbody").scrollTop = 0;
+    drawDkTable(); dkLoad(m, k, false); dkTick();
+    syncSec(); dkMarkOn();
   }
   // ---------- Notizie di tutti i titoli (liste e portafoglio) ----------
   // il titolo in qualsiasi lista (item() guarda solo la lista aperta) e il nome dell'azienda
@@ -4813,26 +5492,39 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const on = !!(st.nsub && st.nsub[x]), t = on ? L(`Segui ${nm}: avvisi attivi. Clic per smettere`, `Following ${nm}: alerts on. Click to stop`) : L(`Segui ${nm}: ricevi una notifica quando esce una notizia`, `Follow ${nm}: get a notification for new stories`);
     return `<button class="hbell${on ? " on" : ""}" data-a="hubsub" data-s="${esc(x)}" aria-pressed="${on}" title="${t}" aria-label="${t}">${BELLHD}</button>`;
   }
-  // ricerca tra le notizie: suggerisce i ticker/aziende che hanno notizie; × fuori dalla barra annulla
+  // ricerca tra le notizie (come quella del pannello di destra): prima i tuoi titoli, poi gli altri trovati su Yahoo
+  // Finance; scegliendone uno vedi solo le sue notizie (di un titolo che non hai le chiedo in quel momento)
   function hubHits(q) {
     q = q.trim().toLowerCase(); if (!q) return [];
-    return Object.keys(HUB).filter((x) => HUB[x] && HUB[x].length).map((x) => { const it = anyItem(x); return { x, n: it.n || x, f: coName(x) }; })
+    return hubSyms().map((x) => x.s).map((x) => { const it = anyItem(x); return { x, n: it.n || x, f: coName(x) }; })
       .filter((o) => [o.x, o.n, o.f].some((v) => String(v).toLowerCase().includes(q)))
       .sort((a, b) => { const p = (o) => (o.n.toLowerCase().startsWith(q) || o.x.toLowerCase().startsWith(q) ? 0 : 1); return p(a) - p(b) || (a.n < b.n ? -1 : 1); }).slice(0, 8);
+  }
+  let hubYq = "", hubY = [], hubYT = 0;
+  function hubYahoo(q) { // altri titoli: dopo una breve pausa nella scrittura, come la ricerca a destra
+    clearTimeout(hubYT);
+    if (!q.trim()) { hubYq = ""; hubY = []; return; }
+    hubYT = setTimeout(async () => {
+      const r = await search(q.trim()), inp = $("#hubq");
+      if (!inp || inp.value.trim() !== q.trim()) return;
+      const mine = new Set(hubSyms().map((x) => x.s));
+      hubYq = q.trim(); hubY = (r || []).filter((x) => x.symbol && !mine.has(x.symbol) && !/^\^|=F$|=X$/.test(x.symbol)).slice(0, 6);
+      drawHubSug();
+    }, 220);
   }
   function drawHubSr() {
     const el = $("#hubsr"); if (!el) return;
     el.hidden = !hubSrch;
     if (!hubSrch) { el.innerHTML = ""; return; }
     if (!el.querySelector("#hubq")) {
-      el.innerHTML = `<label class="find"><span class="hsi">${SEARCH}</span><input id="hubq" placeholder="${L("Cerca ticker o azienda…", "Search ticker or company…")}" autocomplete="off" spellcheck="false" aria-label="${L("Cerca ticker o azienda tra le notizie", "Search ticker or company in the news")}"></label><button class="icon sm hsx" data-a="hubx" title="${L("Annulla la ricerca", "Cancel search")}" aria-label="${L("Annulla la ricerca", "Cancel search")}">${XSM}</button><div class="hsug" id="hubsug" hidden></div>`;
+      el.innerHTML = `<label class="find hfind">${SEARCH}<input id="hubq" placeholder="${L("Cerca…", "Search…")}" autocomplete="off" spellcheck="false" aria-label="${L("Cerca un ticker o un'azienda tra le notizie", "Search a ticker or company in the news")}"><button data-a="hubx" aria-label="${L("Annulla la ricerca", "Cancel search")}" title="${L("Annulla", "Cancel")}">${XSM}</button></label><div class="hsug" id="hubsug" hidden></div>`;
       const inp = $("#hubq");
-      if (hubSym) inp.value = (item(hubSym).n || hubSym);
-      inp.addEventListener("input", () => { if (hubSym) { hubSym = ""; drawHub(); } drawHubSug(); });
+      if (hubSym) inp.value = (anyItem(hubSym).n || (hubX0[hubSym] || {}).n || hubSym);
+      inp.addEventListener("input", () => { if (hubSym) { hubSym = ""; drawHub(); } drawHubSug(); hubYahoo(inp.value); });
       inp.addEventListener("focus", drawHubSug);
       inp.addEventListener("keydown", (ev) => {
         if (ev.key === "Escape") { ev.preventDefault(); hubX(); }
-        if (ev.key === "Enter") { ev.preventDefault(); const h = hubHits(inp.value); if (h.length) hubPick(h[0].x); }
+        if (ev.key === "Enter") { ev.preventDefault(); const h = hubHits(inp.value); if (h.length) hubPick(h[0].x); else if (hubY.length) hubPick(hubY[0].symbol, hubY[0].name); }
         ev.stopPropagation();
       });
       setTimeout(() => inp.focus(), 0);
@@ -4842,49 +5534,63 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const inp = $("#hubq"), g = $("#hubsug"); if (!inp || !g) return;
     const q = inp.value.trim();
     if (!q || hubSym) { g.hidden = true; g.innerHTML = ""; return; }
-    const h = hubHits(q);
+    const h = hubHits(q), y = hubYq && q.toLowerCase().startsWith(hubYq.toLowerCase().slice(0, 1)) ? hubY : [];
+    const cnt = (x) => (Array.isArray(HUB[x]) ? `<small>${HUB[x].length}</small>` : "");
     g.hidden = false;
-    g.innerHTML = h.length ? h.map((o) => `<button class="hsg" data-a="hubpick" data-s="${esc(o.x)}">${logoTag(o.x, o.n)}<b>${esc(o.n)}</b>${o.f && o.f !== o.n ? `<span>${esc(o.f)}</span>` : ""}<small>${HUB[o.x].length}</small></button>`).join("")
-      : `<div class="hsno">${L("Nessun risultato", "No results")}</div>`;
+    g.innerHTML = (h.length ? `<div class="hsgh">${L("I tuoi titoli", "Your tickers")}</div>` + h.map((o) => `<button class="hsg" data-a="hubpick" data-s="${esc(o.x)}">${logoTag(o.x, o.n)}<b>${esc(o.n)}</b>${o.f && o.f !== o.n ? `<span>${esc(o.f)}</span>` : ""}${cnt(o.x)}</button>`).join("") : "")
+      + (y.length ? `<div class="hsgh">${L("Altri titoli", "Other tickers")}</div>` + y.map((o) => `<button class="hsg" data-a="hubpick" data-s="${esc(o.symbol)}" data-n="${esc(o.name)}">${logoTag(o.symbol, o.symbol)}<b>${esc(o.symbol)}</b><span>${esc(o.name)}</span><small>${esc(o.exch)}</small></button>`).join("") : "")
+      || `<div class="hsno">${hubYT && !hubYq ? L("Cerco…", "Searching…") : L("Nessun risultato", "No results")}</div>`;
   }
-  function hubPick(x) { hubSym = x; const inp = $("#hubq"); if (inp) { inp.value = item(x).n || x; inp.blur(); } drawHubSug(); $("#hubbody").scrollTop = 0; drawHub(); }
+  async function hubPick(x, nm) {
+    hubSym = x; const inp = $("#hubq");
+    const mine = hubSyms().some((o) => o.s === x);
+    if (!mine) { EXN[x] = nm || x; hubX0[x] = { n: x, f: nm || "" }; }
+    if (inp) { inp.value = anyItem(x).n && mine ? anyItem(x).n : x; inp.blur(); }
+    drawHubSug(); $("#hubbody").scrollTop = 0; drawHub();
+    if (!mine && !Array.isArray(HUB[x])) { // titolo che non hai: chiedo le sue notizie adesso
+      let r = null;
+      try { r = await chrome.runtime.sendMessage({ type: "news", s: x, fresh: false, n: nm || "" }); } catch (_) {}
+      HUB[x] = Array.isArray(r) ? r : [];
+      if (calOpen && hub) drawHub();
+    }
+  }
   function hubX() { hubSym = ""; hubSrch = false; drawHub(); }
   // menu del grado: si chiude cliccando altrove o con Esc
-  root.addEventListener("click", (e) => { if (hubGx && !e.composedPath().some((n) => n.classList && n.classList.contains("hgw"))) { hubGx = false; drawHub(); } }, true);
-  root.addEventListener("keydown", (e) => { if (hubGx && e.key === "Escape") { hubGx = false; drawHub(); } }, true);
-  // categorie: si scorrono con la rotella o trascinando, e una sfumatura indica che ce ne sono altre
-  function nflEdge() { const n = $("#hubnfl"); if (!n) return; const m = n.scrollWidth - n.clientWidth; n.classList.toggle("ml", n.scrollLeft > 2); n.classList.toggle("mr", m > 2 && n.scrollLeft < m - 2); }
-  function nflScroll() {
-    const ef = $("#hubefr"); if (!ef || ef.dataset.w) return; ef.dataset.w = 1;
-    ef.addEventListener("wheel", (ev) => { const n = ev.target.closest && ev.target.closest("#hubnfl"); if (!n || n.scrollWidth <= n.clientWidth) return; ev.preventDefault(); n.scrollLeft += Math.abs(ev.deltaX) > Math.abs(ev.deltaY) ? ev.deltaX : ev.deltaY; nflEdge(); }, { passive: false });
-    ef.addEventListener("scroll", nflEdge, { capture: true, passive: true });
-    let dr = null;
-    ef.addEventListener("pointerdown", (ev) => { const n = ev.target.closest && ev.target.closest("#hubnfl"); if (n && ev.button === 0) dr = { n, x: ev.clientX, l: n.scrollLeft, m: false }; });
-    ef.addEventListener("pointermove", (ev) => { if (!dr) return; const d = ev.clientX - dr.x; if (Math.abs(d) > 4) dr.m = true; if (dr.m) dr.n.scrollLeft = dr.l - d; });
-    const end = () => { if (dr && dr.m) { const n = dr.n; n.dataset.dragged = 1; setTimeout(() => delete n.dataset.dragged, 0); } dr = null; };
-    ef.addEventListener("pointerup", end); ef.addEventListener("pointerleave", end);
-    addEventListener("resize", nflEdge);
-  }
+  root.addEventListener("click", (e) => { if (hubGx && !e.composedPath().some((n) => n.classList && n.classList.contains("hgw"))) { hubGx = ""; drawHub(); } }, true);
+  root.addEventListener("keydown", (e) => { if (hubGx && e.key === "Escape") { hubGx = ""; drawHub(); } }, true);
+  let hubBH = null, hubHov = null; // ultimo contenuto disegnato delle notizie; riga che era sotto il mouse
   function drawHub() {
     const body = $("#hubbody"), fil = $("#hubfil"); if (!body || !fil) return;
     const all = [], mine = hubSyms(), on = new Set(mine.map((x) => x.s));
-    for (const [s, items] of Object.entries(HUB)) if (on.has(s)) for (const n of items) all.push({ ...n, s }); // solo i titoli che hai ancora
+    if (hubSym && !on.has(hubSym) && !hubX0[hubSym]) hubSym = "";
+    for (const [s, items] of Object.entries(HUB)) if (on.has(s) || s === hubSym) for (const n of items) all.push({ ...n, s }); // solo i titoli che hai ancora (e quello cercato)
     all.sort((a, b) => (b.t || 0) - (a.t || 0));
-    const tags = Object.keys(NTAG).filter((k) => all.some((n) => tg(n.tag) === k));
-    if (hubTag && !tags.includes(hubTag)) hubTag = "";
-    if (hubSym && !HUB[hubSym]) hubSym = "";
-    // filtri: Tutto e un tasto per grado (uno, due, tre pallini), categorie che scorrono, lente per cercare un ticker
-    const gd = (v) => NDOTS(v);
-    const any = hubLvl || hubTag || hubSym;
-    const fh = `<button class="lchip hall${any ? "" : " on"}" data-a="huball" title="${L("Tutte le notizie: azzera i filtri", "All news: clear the filters")}" aria-pressed="${!any}">${L("Tutte", "All")}</button><span class="hgw"><button class="lchip hgx${hubLvl ? " on" : ""}" data-a="hubgx" aria-haspopup="true" aria-expanded="${hubGx}" title="${hubLvl ? L("Filtra per grado", "Filter by importance") : L("Filtra per grado: ora tutti i gradi", "Filter by importance: all levels now")}">${NDOTS(hubLvl)}<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
-      + `<span class="hgm" role="menu"${hubGx ? "" : " hidden"}>${[[0, L("Tutti i gradi", "All levels"), ""], [1, L("Bassa", "Low"), L("Bassa", "Low")], [2, L("Media", "Medium"), L("Media", "Medium")], [3, L("Alta", "High"), L("Alta", "High")]].map(([v, tip, t]) => `<button role="menuitemradio" aria-checked="${hubLvl === v}" class="${hubLvl === v ? "on" : ""}" data-a="hublvl" data-v="${v}" title="${tip}" aria-label="${tip}">${NDOTS(v)}${t}</button>`).join("")}</span></span>`
-      + `<span class="nfl" id="hubnfl">${tags.map((k) => [k, ntagL(k)]).map(([k, l]) => `<button class="lchip${hubTag === k ? " on" : ""}" data-a="hubtag" data-v="${k}">${l}</button>`).join("")}</span>`
-      + `<button class="icon sm hsq${hubSrch || hubSym ? " on" : ""}" data-a="hubsrch" title="${L("Cerca un ticker o un'azienda tra le notizie", "Search a ticker or company in the news")}" aria-label="${L("Cerca tra le notizie", "Search the news")}" aria-expanded="${hubSrch}">${SEARCH}</button>`;
-    if (!fil.querySelector("#hubefr")) { fil.innerHTML = `<div class="efr" id="hubefr"></div><div class="hsr" id="hubsr" hidden></div>`; fil.dataset.h = ""; nflScroll(); }
-    if (fil.dataset.h !== fh) { const ef = $("#hubefr"), x = ef.querySelector(".nfl"), sl = x ? x.scrollLeft : 0; fil.dataset.h = fh; ef.innerHTML = fh; const y = ef.querySelector(".nfl"); if (y) y.scrollLeft = sl; nflEdge(); }
+    // liste e portafoglio scelti: solo le notizie dei loro titoli (più liste insieme: tutti i loro titoli)
+    for (const id of [...hubLs]) if (!st.lists.some((l) => l.id === id)) hubLs.delete(id);
+    if (hubPf && !(st.pf || []).length) hubPf = false;
+    const inSel = hubLs.size || hubPf ? new Set([...st.lists.filter((l) => hubLs.has(l.id)).flatMap((l) => (l.items || []).map((x) => x.s)), ...(hubPf ? (st.pf || []).map((x) => x.s) : [])]) : null;
+    const DD = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    const CK = (on) => `<i class="hck" aria-hidden="true">${on ? CHECKICON : ""}</i>`;
+    const cnt = (n) => (n ? `<b class="hcnt">${n}</b>` : "");
+    // tendina: si apre sotto il tasto; nei tag e nelle liste se ne scelgono più d'uno (ricliccando si tolgono)
+    const menu = (id, cls, tip, label, on, items) => `<span class="hgw"><button class="lchip hgx ${cls}${on ? " on" : ""}" data-a="hubgx" data-m="${id}" aria-haspopup="true" aria-expanded="${hubGx === id}" title="${tip}">${label}${DD}</button><span class="hgm" role="menu"${hubGx === id ? "" : " hidden"}>${items}</span></span>`;
+    const any = hubLvl || hubTg.size || hubSym || hubLs.size || hubPf;
+    const fh = `<button class="lchip hall${any ? "" : " on"}" data-a="huball" title="${L("Tutte le notizie: azzera i filtri", "All news: clear the filters")}" aria-pressed="${!any}">${L("Tutte", "All")}</button>`
+      + menu("g", "", hubLvl ? L("Filtra per grado", "Filter by importance") : L("Filtra per grado: ora tutti i gradi", "Filter by importance: all levels now"), NDOTS(hubLvl), !!hubLvl,
+        [[0, L("Tutti i gradi", "All levels"), ""], [1, L("Bassa", "Low"), L("Bassa", "Low")], [2, L("Media", "Medium"), L("Media", "Medium")], [3, L("Alta", "High"), L("Alta", "High")]].map(([v, tip, t]) => `<button role="menuitemradio" aria-checked="${hubLvl === v}" class="${hubLvl === v ? "on" : ""}" data-a="hublvl" data-v="${v}" title="${tip}" aria-label="${tip}">${NDOTS(v)}${t}</button>`).join(""))
+      + menu("t", "hdd", L("Filtra per tag: puoi sceglierne più d'uno", "Filter by tag: you can pick more than one"), `Tags${cnt(hubTg.size)}`, hubTg.size > 0,
+        `<button role="menuitemcheckbox" aria-checked="${!hubTg.size}" class="${hubTg.size ? "" : "on"}" data-a="hubtg" data-v="">${CK(!hubTg.size)}${L("Tutti i tag", "All tags")}</button>`
+        + Object.keys(NTAG).map((k) => `<button role="menuitemcheckbox" aria-checked="${hubTg.has(k)}" class="${hubTg.has(k) ? "on" : ""}" data-a="hubtg" data-v="${k}">${CK(hubTg.has(k))}${ntagL(k)}</button>`).join(""))
+      + (st.lists.length ? menu("l", "hdd", L("Solo le notizie dei titoli delle liste scelte: puoi sceglierne più d'una", "Only news for the tickers in the chosen lists: you can pick more than one"), `${L("Liste", "Lists")}${cnt(hubLs.size)}`, hubLs.size > 0,
+        `<button role="menuitemcheckbox" aria-checked="${!hubLs.size}" class="${hubLs.size ? "" : "on"}" data-a="hubls" data-v="">${CK(!hubLs.size)}${L("Tutte le liste", "All lists")}</button>`
+        + st.lists.map((l) => `<button role="menuitemcheckbox" aria-checked="${hubLs.has(l.id)}" class="${hubLs.has(l.id) ? "on" : ""}" data-a="hubls" data-v="${esc(l.id)}">${CK(hubLs.has(l.id))}<span>${esc(l.name || "")}</span></button>`).join("")) : "")
+      + ((st.pf || []).length ? `<button class="lchip hpf${hubPf ? " on" : ""}" data-a="hubpf" aria-pressed="${hubPf}" title="${L("Solo le notizie dei titoli in portafoglio", "Only news for the tickers in your portfolio")}">${L("Portafoglio", "Portfolio")}</button>` : "")
+      + `<i class="hsp"></i><button class="icon sm hsq${hubSrch || hubSym ? " on" : ""}" data-a="hubsrch" title="${L("Cerca un ticker o un'azienda tra le notizie", "Search a ticker or company in the news")}" aria-label="${L("Cerca tra le notizie", "Search the news")}" aria-expanded="${hubSrch}">${SEARCH}</button>`;
+    if (!fil.querySelector("#hubefr")) { fil.innerHTML = `<div class="efr" id="hubefr"></div><div class="hsr" id="hubsr" hidden></div>`; fil.dataset.h = ""; }
+    if (fil.dataset.h !== fh) { fil.dataset.h = fh; $("#hubefr").innerHTML = fh; }
     drawHubSr();
     const name = (s) => { const it = anyItem(s); return it.n || s; };
-    const shown = all.filter((n) => (!hubTag || tg(n.tag) === hubTag) && (!hubLvl || (n.lvl || 1) === hubLvl) && (!hubSym || n.s === hubSym));
+    const shown = all.filter((n) => (!hubTg.size || hubTg.has(tg(n.tag))) && (!hubLvl || (n.lvl || 1) === hubLvl) && (hubSym ? n.s === hubSym : !inSel || inSel.has(n.s)));
     // ordine: dalla più recente; oppure per ticker (A-Z, Z-A) o per grado (dal più alto, dal più basso), a parità la più recente
     if (hubSort) {
       const d = hubSort[1] === "d" ? -1 : 1, k = hubSort[0] === "s" ? (n) => name(n.s).toLowerCase() : (n) => n.lvl || 1;
@@ -4895,22 +5601,42 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
       return `<button class="th${on ? " on" : ""}" data-a="hubsort" data-v="${v}" title="${tip}" aria-label="${tip}">${l}<i>${on ? (up ? "▲" : "▼") : "↕"}</i></button>`; };
     const hc = `<div class="hnc">${sb("s", "Ticker", L("Ordina per ticker: A-Z, Z-A, dalla più recente", "Sort by ticker: A-Z, Z-A, newest first"))}<span></span><span></span>${sb("l", L("Grado", "Importance"), L("Ordina per grado: dal più alto, dal più basso, dalla più recente", "Sort by importance: highest, lowest, newest first"))}<span class="hnt">Tag</span></div>`;
     { const old = fil.querySelector(".hnc"); if (!old) fil.insertAdjacentHTML("beforeend", hc); else if (fil.dataset.hc !== hc) old.outerHTML = hc; fil.dataset.hc = hc; }
-    body.innerHTML = !all.length ? `<div class="empty">${hubBusy ? L("Carico le notizie dei tuoi titoli…", "Loading news for your tickers…") : L("Nessuna notizia recente.", "No recent news.")}</div>`
+    const bh = hubSym && !Array.isArray(HUB[hubSym]) ? `<div class="empty">${L(`Carico le notizie di ${esc(hubSym)}…`, `Loading news for ${esc(hubSym)}…`)}</div>`
+      : hubSym && !HUB[hubSym].length ? `<div class="empty">${L(`Nessuna notizia recente su ${esc(hubSym)}.`, `No recent news about ${esc(hubSym)}.`)}</div>`
+      : !all.length ? `<div class="empty">${hubBusy ? L("Carico le notizie dei tuoi titoli…", "Loading news for your tickers…") : L("Nessuna notizia recente.", "No recent news.")}</div>`
       : !shown.length ? `<div class="empty">${L("Nessuna notizia con questi filtri.", "No news with these filters.")}</div>`
-      : shown.map((n) => `<a class="hn" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer" title="${L("Apri in una nuova scheda", "Open in a new tab")}"><span class="hs">${logoTag(n.s, name(n.s))}<b>${esc(name(n.s))}</b></span><span class="hbc">${hubBell(n.s, name(n.s))}</span><span class="nx"><span class="nt">${esc(L(n.titleIt || n.title, n.title))}</span><span class="nm2">${nsrc(n)}${n.t ? `, ${ago(n.t)}` : ""}</span></span>${NDOTS(n.lvl || 1)}<span class="ntag">${ntagL(n.tag)}</span></a>`).join("")
+      : shown.map((n) => `<a class="hn" data-hn="${esc(n.s + " " + n.link)}" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer" title="${L("Apri in una nuova scheda", "Open in a new tab")}"><span class="hs">${logoTag(n.s, name(n.s))}<b>${esc(name(n.s))}</b></span><span class="hbc">${hubBell(n.s, name(n.s))}</span><span class="nx"><span class="nt">${esc(L(n.titleIt || n.title, n.title))}</span><span class="nm2">${nsrc(n)}${n.t ? `, ${ago(n.t)}` : ""}</span></span>${NDOTS(n.lvl || 1)}<span class="ntag">${ntagL(n.tag)}</span></a>`).join("")
         + (hubBusy ? `<div class="empty">${L("Ne arrivano altre…", "More on the way…")}</div>` : "")
         + (more ? `<div class="empty">${L(`Altre ${more} notizie più vecchie: usa i filtri o la ricerca per vederle.`, `${more} older stories: use the filters or search to see them.`)}</div>` : "")
         + (() => { // titoli senza notizie: lo dico, così si vede che ci sono tutti
-          if (hubBusy || hubSym || hubTag || hubLvl) return "";
+          if (hubBusy || hubSym || hubTg.size || hubLvl) return "";
+          const mine = hubSyms().filter((x) => !inSel || inSel.has(x.s));
           const none = mine.filter((x) => Array.isArray(HUB[x.s]) && !HUB[x.s].length).map((x) => esc(name(x.s)));
           const fail = mine.filter((x) => !Array.isArray(HUB[x.s])).map((x) => esc(name(x.s)));
           return (none.length ? `<div class="empty hnone">${L("Nessuna notizia recente per", "No recent news for")} ${none.join(", ")}.</div>` : "")
             + (fail.length ? `<div class="empty hnone">${L("Notizie non raggiungibili per", "News unavailable for")} ${fail.join(", ")}: ${L("riprova con ⟳.", "try again with ⟳.")}</div>` : "");
         })();
+    // mentre arrivano le notizie ridisegno spesso: solo se cambia qualcosa, e la riga sotto il mouse resta evidenziata
+    // (senza, per un istante la riga nuova non risulta "sotto il mouse" e la campanella lampeggia)
+    if (hubBH !== bh) {
+      const hv = body.querySelector(".hn:hover, .hn.hov"), k = hv && hv.dataset.hn, kb = !!(hv && hv.querySelector(".hbell:hover, .hbell.hov"));
+      hubBH = bh; body.innerHTML = bh; hubHov = null;
+      const nr = k && body.querySelector(`.hn[data-hn="${CSS.escape(k)}"]`), b = nr && kb && nr.querySelector(".hbell");
+      if (nr) { nr.classList.add("hov"); if (b) b.classList.add("hov"); hubHov = { r: nr, b }; }
+      if (!body.dataset.hov) { // tolgo l'evidenza appena il mouse esce dalla riga (o dalla campanella)
+        body.dataset.hov = 1;
+        body.addEventListener("pointermove", (ev) => { const h = hubHov; if (!h) return; if (h.b && !h.b.contains(ev.target)) h.b.classList.remove("hov"); if (!h.r.contains(ev.target)) { h.r.classList.remove("hov"); hubHov = null; } }, { passive: true });
+        body.addEventListener("pointerleave", () => { const h = hubHov; if (h) { h.r.classList.remove("hov"); if (h.b) h.b.classList.remove("hov"); hubHov = null; } });
+      }
+    }
     fil.style.setProperty("--sbw", `${Math.max(0, body.offsetWidth - body.clientWidth)}px`); // le etichette restano sopra le colonne anche con la barra di scorrimento
   }
   // ---------- Notifiche: notizie delle aziende che segui (tasto con la campanella) ----------
-  let NLOG = [], NLOGSEEN = 0, npop = false, npFol = null; // npFol: elenco dei ticker seguiti aperto (quelli mostrati)
+  let NLOG = [], NLOGSEEN = 0, npop = false, npFol = null, npTg = null; // npTg: ticker di cui stai scegliendo i tag
+  // tag per cui ricevi gli avvisi di un ticker (di solito tutti); nessuno = avvisi spenti
+  const ntagsOf = (x) => (st.ntags && Array.isArray(st.ntags[x]) ? st.ntags[x].filter((k) => NTAG[k]) : Object.keys(NTAG));
+  // riaccendendo gli avvisi di un ticker senza tag: tornano tutti
+  function subTags(x, on) { if (on && st.ntags && Array.isArray(st.ntags[x]) && !st.ntags[x].length) { st.ntags = { ...st.ntags }; delete st.ntags[x]; } } // npFol: elenco dei ticker seguiti aperto (quelli mostrati)
   function drawNbadge() {
     const n = NLOG.filter((x) => (x.at || 0) > NLOGSEEN).length, b = $("#nbadge"); if (!b) return;
     b.hidden = !n; b.textContent = n > 9 ? "9+" : String(n);
@@ -4919,10 +5645,19 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const el = $("#npop"); if (!el) return;
     const name = (s) => { const it = anyItem(s); return it.n || s; };
     const fol = Object.keys(st.nsub || {}).length;
-    if (npFol) { // ticker seguiti: logo, ticker e campanella per accendere o spegnere gli avvisi (chi spegni resta finché non chiudi l'elenco)
+    el.classList.toggle("fol", !!npFol);
+    if (npFol) { // ticker seguiti: logo, ticker, tag scelti e campanella (chi spegni resta finché non chiudi l'elenco)
+      const DD = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      const all = Object.keys(NTAG);
       el.innerHTML = `<div class="nph"><button class="icon sm npbk" data-a="npfol" aria-label="${L("Indietro", "Back")}">${CHEVL}</button><b>${L("Ticker seguiti", "Followed tickers")}</b><span></span><button class="icon sm" data-a="nbell" aria-label="${L("Chiudi", "Close")}">${XSM}</button></div>`
-        + (npFol.length ? `<div class="npl">${npFol.map((x) => { const on = !!(st.nsub && st.nsub[x]), nm = name(x), t = on ? L(`Avvisi attivi su ${nm}: clic per spegnerli`, `Alerts on for ${nm}: click to turn them off`) : L(`Avvisi spenti su ${nm}: clic per riaccenderli`, `Alerts off for ${nm}: click to turn them back on`);
-          return `<div class="nfr${on ? "" : " off"}"><span class="hs">${logoTag(x, nm)}<b>${esc(nm)}</b></span><button class="nfb${on ? " on" : ""}" data-a="npsub" data-s="${esc(x)}" aria-pressed="${on}" title="${t}" aria-label="${t}">${on ? BELLHD : BELLOFF}</button></div>`; }).join("")}</div>`
+        + (npFol.length ? `<div class="npl">${npFol.map((x) => {
+          const on = !!(st.nsub && st.nsub[x]), nm = name(x), t = on ? L(`Avvisi attivi su ${nm}: clic per spegnerli`, `Alerts on for ${nm}: click to turn them off`) : L(`Avvisi spenti su ${nm}: clic per riaccenderli`, `Alerts off for ${nm}: click to turn them back on`);
+          const tg = ntagsOf(x), op = npTg === x;
+          const lb = !on || !tg.length ? L("Nessun tag", "No tags") : tg.length === all.length ? L("Tutti i tag", "All tags") : tg.length === 1 ? ntagL(tg[0]) : `${tg.length} tag`;
+          const tt = L(`Avvisi su ${nm} solo per le notizie con questi tag`, `Alerts for ${nm} only for news with these tags`);
+          return `<div class="nfr${on ? "" : " off"}"><span class="hs">${logoTag(x, nm)}<b>${esc(nm)}</b></span><button class="nftg${op ? " open" : ""}" data-a="nptg" data-s="${esc(x)}" aria-expanded="${op}" title="${tt}">${lb}${DD}</button><button class="nfb${on ? " on" : ""}" data-a="npsub" data-s="${esc(x)}" aria-pressed="${on}" title="${t}" aria-label="${t}">${on ? BELLHD : BELLOFF}</button></div>`
+            + (op ? `<div class="nftl">${all.map((k) => { const y = on && tg.includes(k); return `<button class="nfc${y ? " on" : ""}" data-a="nptgv" data-s="${esc(x)}" data-v="${k}" aria-pressed="${y}">${ntagL(k)}</button>`; }).join("")}</div>` : "");
+        }).join("")}</div>`
           : `<div class="empty">${L("Non segui ancora nessun ticker. Apri le notizie di un titolo e premi «Avvisami».", "You don't follow any ticker yet. Open a ticker's news and press “Notify me”.")}</div>`);
       return;
     }
@@ -4995,14 +5730,15 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   // chiede al service worker il valore pubblicato (lui rispetta i limiti delle fonti e tiene i dati in memoria)
   function ensureActual(e, items) {
     const key = `${e.k}:${e.t}`;
-    if (!EVMET[e.k] || e.t > Date.now() || (ACT[key] && ACT[key].fresh) || actPend[key]) return;
-    if (ACT[key] && Date.now() - ACT[key].seen < (Date.now() - e.t < 10 * 60000 ? 2500 : 30000)) return; // appena uscito: chiedo spesso
+    if (!EVMET[e.k] || e.t > Date.now() || (ACT[key] && ACT[key].fresh && !ACT[key].part) || actPend[key]) return;
+    // appena uscito: chiedo spesso; part: valori dal comunicato, il resto arriva più tardi (ogni minuto)
+    if (ACT[key] && Date.now() - ACT[key].seen < (ACT[key].part ? 60000 : Date.now() - e.t < 10 * 60000 ? 2500 : 30000)) return;
     const g = (items || []).find((x) => actKey(x.title) === "gdp");
     actPend[key] = true;
     chrome.runtime.sendMessage({ type: "actual", k: e.k, t: e.t, prev: g ? { gdp: g.p } : null }).then((r) => {
-      const was = ACT[key] && ACT[key].fresh;
+      const was = ACT[key] && ACT[key].fresh, wv = was ? JSON.stringify(ACT[key].vals) : "";
       ACT[key] = { ...(r || {}), seen: Date.now() };
-      if (calOpen && st.calv !== "e" && ACT[key].fresh && !was) drawCal(false); // il dato è arrivato: lo mostro subito
+      if (calOpen && st.calv !== "e" && ACT[key].fresh && (!was || JSON.stringify(ACT[key].vals) !== wv)) drawCal(false); // il dato è arrivato (o completato): lo mostro subito
     }, () => {}).finally(() => { delete actPend[key]; });
   }
   const fcName = (t) => { if (st.lang === "en") return t; for (const [re, it] of FC_IT) if (re.test(t)) return t.replace(re, it); return t; };
@@ -5255,7 +5991,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   const candle = (b) => (lineish() ? { time: b.time, value: b.close } : { time: b.time, open: b.open, high: b.high, low: b.low, close: b.close });
   const volPt = (b) => ({ time: b.time, value: b.volume, color: mode === "l" ? VOLGREY() : (b.close >= b.open ? cUp() : cDn()) + "66" });
   // asse e etichette del grafico con il formato della lingua (5.973,59 / 5,973.59)
-  const numFmt = (d) => (v) => v.toLocaleString(NLOC, { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" });
+  const numFmt = (d) => (v) => nfd(d).format(v);
   const pf = () => {
     const p = bars.length ? bars[bars.length - 1].close : 100, d = dec(p);
     return { type: "custom", minMove: 1 / 10 ** d, formatter: numFmt(d) };
@@ -5419,16 +6155,18 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     const box = $("#plegs"), vt = $("#voltag");
     let ps, w = 0;
     try { ps = chart.panes(); w = chart.priceScale("right").width(); } catch (_) { box.hidden = vt.hidden = true; return; }
+    // ogni 400 ms: scrivo solo quello che cambia (ogni scrittura costa un ricalcolo della pagina)
+    const set = (el, k, v) => { if (el.style[k] !== v) el.style[k] = v; }, hid = (el, v) => { if (el.hidden !== v) el.hidden = v; };
     const h0 = ps[0].getHeight();
-    box.hidden = !bars.length;
+    hid(box, !bars.length);
     let top = h0 + 1;
     paneIds.forEach((id, i) => {
       const el = box.querySelector(`[data-fx="${id}"]`);
-      if (el) el.style.top = `${top + 4}px`;
+      if (el) set(el, "top", `${top + 4}px`);
       top += (ps[i + 1] ? ps[i + 1].getHeight() : 0) + 1;
     });
-    vt.style.top = `${h0 - 20}px`; vt.style.width = `${w - 4}px`;
-    vt.hidden = mode === "l" || !bars.length || !hasVol;
+    set(vt, "top", `${h0 - 20}px`); set(vt, "width", `${w - 4}px`);
+    hid(vt, mode === "l" || !bars.length || !hasVol);
     tagSoon();
   }
   // riflesso: bianco tanto più intenso quanto il punto è vicino al massimo del tratto visibile
@@ -5457,6 +6195,13 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (S.v) S.v.setData(bars.map(volPt));
     for (const x of fxList()) { const sr = S.fx && S.fx[x.id]; if (sr) sr.forEach((z, j) => z.setData(bars.map((_, i) => fxPt(x, j, i)))); }
     legend(hov);
+  }
+  // Ogni ridisegno del grafico ricalcola gli indicatori e ridipinge tutte le tele: con molti tick al secondo
+  // (titoli attivi in streaming) il grafico si ridisegnava a ogni tick, anche a tutto schermo.
+  let updT = 0, updAt = 0;
+  function updLastSoon() {
+    if (updT) return;
+    updT = setTimeout(() => { updT = 0; updAt = Date.now(); if (chart && S.c && bars.length) updLast(); }, Math.max(0, 250 - (Date.now() - updAt)));
   }
   function updLast() {
     const n = bars.length - 1, b = bars[n];
@@ -5493,16 +6238,17 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   function legend(i) {
     const main = $("#lg-main"), vt = $("#voltag");
     if (!main) return;
-    if (!bars.length) { main.innerHTML = ""; vt.hidden = true; return; }
+    const mainClr = () => { if (main.firstChild) main.innerHTML = ""; main.dataset.h = ""; };
+    if (!bars.length) { mainClr(); if (!vt.hidden) vt.hidden = true; return; }
     const tt = $("#htt");
-    if (mode !== "l" || i == null || !hovPt) tt.hidden = true;
+    if ((mode !== "l" || i == null || !hovPt) && !tt.hidden) tt.hidden = true; // solo se cambia: ogni modifica sveglia gli osservatori della pagina
     // andamento storico: il prezzo grande in alto segue il punto indicato, poi torna a quello attuale
     const cpEl = $("#c-price");
     if (mode === "l" && i != null && hovPt && i < bars.length) {
       if (cpEl.dataset.k) { cpEl.dataset.hk = cpEl.dataset.k; delete cpEl.dataset.k; }
       cpEl.textContent = fmt(bars[i].close);
     } else if (cpEl.dataset.hk) { cpEl.dataset.k = cpEl.dataset.hk; delete cpEl.dataset.hk; paintEl(cpEl); }
-    if (mode === "l" && (i == null || !hovPt)) { main.innerHTML = ""; return; } // andamento storico: i valori solo indicando un punto
+    if (mode === "l" && (i == null || !hovPt)) { mainClr(); return; } // andamento storico: i valori solo indicando un punto
     const hv = i != null && i < bars.length; // il puntatore è sul grafico
     if (i == null || i >= bars.length) i = bars.length - 1;
     const b = bars[i], I = st.ind, f = (v) => fmt(v);
@@ -5510,31 +6256,32 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
       // andamento: data, prezzo e variazione rispetto all'inizio del periodo
       const p0 = bars[baseIdx()].close, cp = p0 ? ((b.close - p0) / p0) * 100 : 0;
       const rowL = (l, v) => `<div class="lgr"><i>${l}</i><b>${v}</b></div>`;
-      const per = ivSec >= 2e6 ? cap1(new Intl.DateTimeFormat(LOC, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(b.time * 1000))) : ivSec >= 6e5 ? `${L("Sett.", "Wk")} ${dfmt.format(new Date(b.time * 1000))}` : dfmt.format(new Date(b.time * 1000));
-      main.innerHTML = "";
+      const per = ivSec >= 2e6 ? cap1(dfc({ month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(b.time * 1000))) : ivSec >= 6e5 ? `${L("Sett.", "Wk")} ${dfmt.format(new Date(b.time * 1000))}` : dfmt.format(new Date(b.time * 1000));
+      mainClr();
       // valori in un riquadro accanto al mouse
       // riquadro quadrato di misura fissa: data, variazione dall'inizio, poi i valori
       const h = `<div class="lgst"><div class="lgd">${per}</div><div class="lgp"><b style="color:var(${cp >= 0 ? "--up" : "--dn"})">${cp >= 0 ? "+" : ""}${num2(cp)}%</b></div>`
         + rowL(L("Chiusura", "Close"), f(b.close)) + rowL(L("Apertura", "Open"), f(b.open)) + rowL(L("Massimo", "High"), f(b.high)) + rowL(L("Minimo", "Low"), f(b.low))
         + (hasVol ? rowL(L("Volume", "Volume"), compact.format(b.volume || 0)) : "") + "</div>";
       if (tt.dataset.h !== h) { tt.dataset.h = h; tt.innerHTML = h; }
-      tt.hidden = false;
+      if (tt.hidden) tt.hidden = false;
       placeHtt();
       return;
     }
     const c = b.close >= b.open ? cUp() : cDn();
     let h = `<i>${L("A", "O")} <b style="color:${c}">${f(b.open)}</b></i><i>${L("Max", "H")} <b style="color:${c}">${f(b.high)}</b></i><i>${L("Min", "L")} <b style="color:${c}">${f(b.low)}</b></i><i>C <b style="color:${c}">${f(b.close)}</b></i>`;
     const ref = i > 0 ? bars[i - 1].close : b.open, cp = ref ? ((b.close - ref) / ref) * 100 : 0;
-    main.innerHTML = h + `<i><b style="color:var(${cp >= 0 ? "--up" : "--dn"})">${cp >= 0 ? "+" : ""}${num2(cp)}%</b></i>`;
+    h += `<i><b style="color:var(${cp >= 0 ? "--up" : "--dn"})">${cp >= 0 ? "+" : ""}${num2(cp)}%</b></i>`;
+    if (main.dataset.h !== h) { main.dataset.h = h; main.innerHTML = h; }
     for (const r of root.querySelectorAll("[data-fx]")) {
       const x = fxFind(r.dataset.fx), d = fxDef(x), a = IND[r.dataset.fx];
       if (!d) continue;
-      r.querySelectorAll(".iv").forEach((el) => { el.textContent = a && hv ? fxVal(d, a[+el.dataset.j][i]) : ""; }); // solo indicando un punto
+      r.querySelectorAll(".iv").forEach((el) => { const v = a && hv ? fxVal(d, a[+el.dataset.j][i]) : ""; if (el.textContent !== v) el.textContent = v; }); // solo indicando un punto
     }
     // volume della candela in fondo alla colonna dei prezzi, col colore della candela
-    vt.hidden = !hasVol; // indici e cambi: Yahoo non fornisce volumi
-    vt.textContent = compact.format(b.volume || 0);
-    vt.style.background = c; vt.style.color = onCol(c);
+    if (vt.hidden !== !hasVol) vt.hidden = !hasVol; // indici e cambi: Yahoo non fornisce volumi
+    const vtx = compact.format(b.volume || 0); if (vt.textContent !== vtx) vt.textContent = vtx;
+    if (vt.dataset.c !== c) { vt.dataset.c = c; vt.style.background = c; vt.style.color = onCol(c); }
   }
 
   async function load(keep) {
@@ -5720,7 +6467,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     try { const d = sr.dataByIndex(Infinity, LightweightCharts.MismatchDirection.NearestLeft); return d ? (d.close != null ? d.close : d.value) : null; } catch (_) { return null; }
   }
   // valori del mirino: prezzo sull'asse a destra (del riquadro in cui si trova il mouse) e data sull'asse in basso
-  const XT_MON = () => new Intl.DateTimeFormat(LOC, { month: "short", timeZone: "UTC" });
+  const XT_MON = () => dfc({ month: "short", timeZone: "UTC" });
   function crossTags(pr) {
     const box = $("#xtags"); if (!box) return;
     if (!pr || !pr.point || !chart || !S.c) { if (box.firstChild) box.innerHTML = ""; return; }
@@ -5752,7 +6499,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     tagRaf = 0;
     const box = $("#ptags");
     if (!box) return;
-    if (!chart || !S.c || !bars.length) { box.innerHTML = ""; return; }
+    if (!chart || !S.c || !bars.length) { box.innerHTML = ""; box.dataset.h = ""; return; }
     let ps, w = 0;
     try { ps = chart.panes(); w = chart.priceScale("right").width(); } catch (_) { return; }
     const tops = [], hs = [];
@@ -5792,7 +6539,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
         if (arr[i].y < lo + arr[i].h / 2 && i === 0) arr[i].y = lo + arr[i].h / 2;
       }
     }
-    box.innerHTML = tags.map((t) => t.html.replace("@Y@", Math.round(t.y))).join("");
+    { const h = tags.map((t) => t.html.replace("@Y@", Math.round(t.y))).join(""); if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; } } // solo se cambia (si richiama spesso)
   }
   // Vista iniziale. Candele intraday: la seduta più recente (almeno MIN_BARS candele, le
   // precedenti restano scorrendo a sinistra). Candele giornaliere o più lunghe: le ultime 120.
@@ -5904,6 +6651,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
       b = { time: lastB.time + Math.floor((t - lastB.time) / ivSec) * ivSec, open: o, high: Math.max(o, p), low: Math.min(o, p), close: p, volume: 0, est: !seen };
       if (pendVol && pendVol.t === b.time) b.volume = pendVol.v; // volume già scambiato in questa candela prima dell'apertura del grafico
       pendVol = null;
+      if (updT) { clearTimeout(updT); updT = 0; updLast(); } // prima chiudo la candela precedente con gli ultimi tick
       bars.push(b);
       idx.set(b.time, bars.length - 1);
       if (b.est) schedule(true);
@@ -5914,7 +6662,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (dv > 0) { let tot = 0; for (let i = Math.max(0, bars.length - 31); i < bars.length - 1; i++) tot += bars[i].volume || 0; if (tot > 0 && dv > tot) dv = 0; }
     b.volume += dv;
     if (m.live) liveBar = b.time;
-    updLast();
+    if (b !== lastB) updLast(); else updLastSoon(); // candela nuova subito; altrimenti al massimo 4 volte al secondo
   }
 
   // Tastiera sul grafico (dopo averlo cliccato)
@@ -5945,7 +6693,8 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   });
   document.addEventListener("click", (e) => { if (e.target !== host) { closeMenu(); closeColor(); if (pfArm) { pfArm = null; drawList(); } } }, true);
   function toggleWidget() {
-    if (st.hidden) { st.hidden = false; st.open = true; save(); } // nascosto: lo riapro col pannello
+    // nascosto: lo riapro com'era (solo i titoli in evidenza se avevi chiuso il pannello; il pannello se non c'è altro)
+    if (st.hidden) { st.hidden = false; st.open = st.open || st.barOff || !st.bar.some(Boolean); save(); }
     // visibile (anche solo la barra dei titoli in evidenza, col pannello chiuso): lo nascondo subito
     else hideWidget();
   }
@@ -6349,7 +7098,9 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   new MutationObserver((ms) => {
     for (const m of ms) {
       const t = m.target;
-      if (m.type === "attributes") return segSoon(); // anche un contenitore che ricompare (classi del pannello)
+      // classi o "hidden" che toccano un selettore (o un contenitore che ne ha dentro, es. il pannello che ricompare);
+      // non quelli del grafico (mirino, legenda), che cambiano a ogni movimento del mouse
+      if (m.type === "attributes") { if (t.nodeType === 1 && (t.matches(SEGQ) || t.closest(SEGQ) || t.querySelector(SEGQ))) return segSoon(); continue; }
       if (t.nodeType === 1 && t.closest(SEGQ)) return segSoon();
       if (m.type === "childList") for (const n of m.addedNodes) if (n.nodeType === 1 && (n.matches(SEGQ) || n.querySelector(SEGQ))) return segSoon();
     }
@@ -6414,16 +7165,20 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     }
     if (e.target.closest(".ph")) return; // la maniglia serve solo a trascinare
     if (a === "resort") { // riordina e aggiorna: prezzi, notizie aperte e avvisi delle notizie
+      if (st.tab === "dock") { for (const k of dko()) DK[`${dkm()}:${k}`] && (DK[`${dkm()}:${k}`].at = 0); dkLoadAll(true); }
       listOrder = null; pfOrder = null; drawList(); fullAt = 0; refresh();
       if (newsOn && cur) loadNews(true);
       if (st.nsub && Object.keys(st.nsub).length) chrome.runtime.sendMessage({ type: "newscheck" }).catch(() => {});
       return;
     }
     if (a === "tab") {
-      const t = b.dataset.t === "pf" ? "pf" : "list";
-      if (st.tab === t) return;
-      st.tab = t; pfEdit = false; lEdit = false; pfArm = null; pfForm = null; renderPform();
-      closeFind(); persist(); drawLists(); drawList(); pushSubs(); fadeIn($("#list")); return paint();
+      const t = b.dataset.t === "pf" ? "pf" : b.dataset.t === "dock" ? "dock" : "list";
+      if (st.tab === t) { if (t === "dock" && dk && calOpen && !cur) userCloseCal(); return; } // Dock ricliccata: chiude la sua tabella
+      st.tab = t; pfEdit = false; lEdit = false; dkEdit = false; pfArm = null; pfForm = null; renderPform();
+      $("#list").dataset.h = "";
+      closeFind(); persist(); drawLists(); drawList(); pushSubs(); fadeIn($("#list")); syncSec();
+      if (t === "dock") { dkLoadAll(false); dkTick(); }
+      return paint();
     }
     if (a === "dpk") { // calendario della data di acquisto
       if (dpk) dpk = null;
@@ -6471,6 +7226,16 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (a === "impok") return applyImport();
     if (a === "impno") { impData = null; $("#impmsg").innerHTML = ""; return; }
     { const rr = b.closest(".res[data-rn]"); if (rr && rr.dataset.rn && (a === "chart" || a === "line" || a === "news")) EXN[rr.dataset.s] = rr.dataset.rn; } // titolo trovato con la ricerca: il nome per l'intestazione
+    { const sr = b.closest(".dkr[data-n], .dktr[data-n]"); // righe della Dock e della tabella: tasti dell'andamento (o delle candele) e delle notizie
+      if (sr && b !== sr && (a === "chart" || a === "line" || a === "news")) {
+        const sy = b.dataset.s, back = !!sr.dataset.tab; EXN[sy] = sr.dataset.n; e.stopPropagation();
+        // lo stesso tasto già aperto: si chiude (dalla tabella si torna alla tabella)
+        const open = cur === sy && (a === "news" ? newsOn : !newsOn && mode === (a === "line" ? "l" : "c"));
+        if (open) { if (back) backCal = true; return userCloseChart(); }
+        if (a === "news") { newsBack = null; openChart(sy, rowM(), true); setNews(true); } else openChart(sy, a === "line" ? "l" : "c");
+        if (back) backCal = true; // dalla tabella: chiudendo il grafico si torna alla tabella
+        return;
+      } }
     if (a === "chart") return cur === b.dataset.s && mode === "c" && !newsOn ? userCloseChart() : openChart(b.dataset.s, "c");
     if (a === "close-chart") return userCloseChart();
     if (a === "slotsfold") { // la sezione si apre e si chiude scorrendo in altezza
@@ -6492,6 +7257,11 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     }
     if (a === "maxchart") return setMax(!maxed);
     if (a === "newsback") return setNews(false);
+    if (a === "cview") { // testata: passa alle candele, all'andamento storico o alle notizie dello stesso titolo
+      if (!cur) return;
+      if (b.dataset.v === "n") { newsBack = { s: cur, m: mode }; return setNews(true); }
+      return openChart(cur, b.dataset.v === "l" ? "l" : "c");
+    }
     if (a === "newsretry") return loadNews(true);
     if (a === "nfilt") { nFilt = b.dataset.v || ""; return drawNews(); }
     if (a === "news") { // icona delle notizie nella riga: apre (o richiude) le notizie del titolo
@@ -6513,9 +7283,9 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
       const on = !st.nsub[cur];
       if (!on) { delete st.nsub[cur]; chrome.runtime.sendMessage({ type: "newsread", s: cur }).catch(() => {}); }
       else st.nsub[cur] = Date.now();
-      persist(); nbellFlip(b, on); drawNews(); draw(); if (npop) drawNpop(); return;
+      subTags(cur, on); persist(); nbellFlip(b, on); drawNews(); draw(); if (npop) drawNpop(); return;
     }
-    if (a !== "csel" && a !== "ivmenu" && a !== "rgmenu" && a !== "fxmenu" && a !== "ctmenu" && a !== "addmenu" && a !== "tplmenu" && !b.closest("#menu")) closeMenu();
+    if (a !== "csel" && a !== "ivmenu" && a !== "rgmenu" && a !== "fxmenu" && a !== "ctmenu" && a !== "addmenu" && a !== "tplmenu" && a !== "dkcols" && a !== "dkplus" && !b.closest("#menu")) closeMenu();
     // ricliccando lo stesso ticker (o il pulsante dell'analisi storica) il grafico si richiude
     if (a === "line") return cur === b.dataset.s && mode === "l" && !newsOn ? userCloseChart() : openChart(b.dataset.s, "l");
     if (a === "rgmenu") { // grafico stretto: i periodi in un menu
@@ -6531,7 +7301,8 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (a === "csopt") return cselPick(+b.dataset.i);
     if (a === "tplmenu") { if (!$("#menu").hidden) return closeMenu(); openMenu(b, tplMenu()); return $("#tplname").focus(); }
     if (a === "tplsave") return tplSave();
-    if (a === "tpldel") { st.tpl = tplList().filter((t) => t.id !== b.dataset.id); persist(); $("#menu").innerHTML = tplMenu(); return; }
+    if (a === "tplupd") return tplUpd(b.dataset.id);
+    if (a === "tpldel") { st.tpl = tplList().filter((t) => t.id !== b.dataset.id); if (st.tplOn === b.dataset.id) st.tplOn = null; persist(); $("#menu").innerHTML = tplMenu(); return; }
     if (a === "tplapply") return tplApply(b.dataset.id);
     if (a === "ivpick") { st.ci = b.dataset.v; closeMenu(); persist(); drawTools(); return load(false); }
     if (a === "fxmenu") {
@@ -6568,47 +7339,90 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
       return apply();
     }
     if (a === "cal" || a === "calE" || a === "hub") { if (npop) toggleNpop(false); return openSec(a === "cal" ? "m" : a === "calE" ? "e" : "n"); }
+    // Dock: riga (grafico scelto nelle impostazioni), nome della lista (tabella a sinistra), ordine, azioni o cripto, tabella o mappa
+    if (a === "dkgo") { const sy = b.dataset.s; if (b.dataset.n) EXN[sy] = b.dataset.n; const back = !!b.dataset.tab; if (cur === sy && !newsOn && mode === rowM()) return userCloseChart(); openChart(sy, rowM()); if (back) backCal = true; return; }
+    if (a === "dkopen") return openDk(b.dataset.m === "c" ? "c" : "s", b.dataset.lk);
+    if (a === "dkcols") { if (!$("#menu").hidden && menuAnchor === b) return closeMenu(); return dk && openMenu(b, dkColMenu(dk.m)); }
+    if (a === "dkcol") { // colonna accesa o spenta; il menu resta aperto
+      const H = dkHid(), c = b.dataset.c; if (H.has(c)) H.delete(c); else H.add(c);
+      st.dkcol = [...H]; persist(); if (dk) { $("#menu").innerHTML = dkColMenu(dk.m); drawDkTable(); }
+      return;
+    }
+    if (a === "dkvis") { // matita: sottosezione accesa o spenta (l'interruttore scorre, poi ridisegno)
+      const k = b.dataset.lk, H = new Set(dkh()), on = H.has(k);
+      if (on) H.delete(k); else H.add(k);
+      st.dkh = [...H]; persist();
+      b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); b.closest(".dks").classList.toggle("off", !on);
+      if (on) dkLoad(dkm(), k, false);
+      if (dk) drawDkTable();
+      return;
+    }
+    if (a === "dkplus") { // "+": in quale lista metterlo
+      if (!$("#menu").hidden && menuAnchor === b) return closeMenu();
+      return openMenu(b, addMenu(b.dataset.s, "dk"));
+    }
+    if (a === "dkm") { st.dkm = b.dataset.m === "c" ? "c" : "s"; persist(); drawLists(); drawDock(); fadeIn($("#list")); return dkLoadAll(false); }
+    if (a === "dkm2") { const m = b.dataset.m === "c" ? "c" : "s"; if (!dk || dk.m === m) return; dk = { m, k: dk.k }; dkSort = null; applyCalv(); drawDkTable(); return dkLoad(m, dk.k, false); }
+    if (a === "dkview") { st.dkv = b.dataset.v === "h" ? "h" : "t"; persist(); fadeIn($("#dkbody")); return drawDkTable(); }
+    if (a === "dksort") { const c = b.dataset.c; dkSort = !dkSort || dkSort.c !== c ? { c, d: c === "s" ? 1 : -1 } : dkSort.d === (c === "s" ? 1 : -1) ? { c, d: -dkSort.d } : null; return drawDkTable(); }
+    if (a === "dkedit") { dkEdit = !dkEdit; drawLists(); return drawDock(); }
     if (a === "nbell") return toggleNpop();
     if (a === "barpg") { // titoli in evidenza: clic sulla barra di scorrimento, i successivi (in fondo si torna in cima)
       const it = $("#items"), end = it.scrollTop + it.clientHeight >= it.scrollHeight - 2;
-      it.scrollTo({ top: end ? 0 : it.scrollTop + it.clientHeight, behavior: "smooth" }); return;
+      bwGo(it, end ? 0 : it.scrollTop + biRow(it)); return; // un titolo alla volta
     }
     if (a === "npfol") { // apre o chiude l'elenco dei ticker seguiti; chiudendolo spariscono quelli spenti
       const name = (x) => { const it = item(x); return (it.n || x).toLowerCase(); };
-      npFol = npFol ? null : Object.keys(st.nsub || {}).sort((x, y) => (name(x) < name(y) ? -1 : 1));
+      npFol = npFol ? null : Object.keys(st.nsub || {}).sort((x, y) => (name(x) < name(y) ? -1 : 1)); npTg = null;
       drawNpop(); return;
+    }
+    if (a === "nptg") { npTg = npTg === b.dataset.s ? null : b.dataset.s; return drawNpop(); }
+    if (a === "nptgv") { // un tag acceso o spento per un ticker; spenti tutti, si spegne anche la campanella
+      const x = b.dataset.s, v = b.dataset.v; if (!x || !NTAG[v]) return;
+      const was = !!(st.nsub && st.nsub[x]), set = new Set(was ? ntagsOf(x) : []);
+      if (set.has(v)) set.delete(v); else set.add(v);
+      st.ntags = { ...(st.ntags || {}) }; st.nsub = { ...(st.nsub || {}) };
+      if (set.size === Object.keys(NTAG).length) delete st.ntags[x]; else st.ntags[x] = [...set];
+      const on = set.size > 0;
+      if (on && !was) st.nsub[x] = Date.now();
+      if (!on && was) { delete st.nsub[x]; chrome.runtime.sendMessage({ type: "newsread", s: x }).catch(() => {}); }
+      persist(); drawNpop(); draw(); if (calOpen && hub) drawHub();
+      if (on !== was && newsOn && cur === x) { const nb = root.querySelector("#nbellbox .nbell"); if (nb) nbellFlip(nb, on); }
+      return;
     }
     if (a === "npsub") { // avvisi di un ticker accesi o spenti dall'elenco (come «Avvisami» nelle sue notizie)
       const x = b.dataset.s; if (!x) return;
       st.nsub = { ...(st.nsub || {}) };
       const on = !st.nsub[x];
       if (on) st.nsub[x] = Date.now(); else { delete st.nsub[x]; chrome.runtime.sendMessage({ type: "newsread", s: x }).catch(() => {}); }
-      persist(); drawNpop(); draw();
+      subTags(x, on); persist(); drawNpop(); draw(); if (calOpen && hub) drawHub();
       if (newsOn && cur === x) { const nb = root.querySelector("#nbellbox .nbell"); if (nb) nbellFlip(nb, on); }
       const nb2 = root.querySelector(`#npop .nfb[data-s="${CSS.escape(x)}"]`);
       if (nb2 && on && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const ic = nb2.querySelector("svg"); if (ic) ic.animate([0, 18, -14, 10, -6, 3, 0].map((d) => ({ transform: `rotate(${d}deg)` })), { duration: 700, easing: "ease-out" }); }
       return;
     }
-    if (a === "hubtag") { if (b.closest("[data-dragged]")) return; { const v = b.dataset.v || ""; hubTag = hubTag === v ? "" : v; } drawHub(); const c = root.querySelector(`#hubnfl [data-v="${hubTag}"]`); if (c) c.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); return; }
+    if (a === "hubtg") { const v = b.dataset.v || ""; if (!v) hubTg.clear(); else if (hubTg.has(v)) hubTg.delete(v); else hubTg.add(v); $("#hubbody").scrollTop = 0; return drawHub(); } // la tendina resta aperta: se ne scelgono più d'uno
+    if (a === "hubls") { const v = b.dataset.v || ""; if (!v) hubLs.clear(); else if (hubLs.has(v)) hubLs.delete(v); else hubLs.add(v); $("#hubbody").scrollTop = 0; return drawHub(); }
+    if (a === "hubpf") { hubPf = !hubPf; $("#hubbody").scrollTop = 0; return drawHub(); }
     if (a === "hubsort") { // tre clic: crescente/decrescente, l'altro verso, di nuovo dalla più recente
       const v = b.dataset.v, f = v === "s" ? ["a", "d"] : ["d", "a"];
       hubSort = !hubSort || hubSort[0] !== v ? v + f[0] : hubSort[1] === f[0] ? v + f[1] : null;
       $("#hubbody").scrollTop = 0; return drawHub();
     }
-    if (a === "hublvl") { hubLvl = +b.dataset.v || 0; hubGx = false; return drawHub(); }
-    if (a === "hubgx") { hubGx = !hubGx; return drawHub(); }
+    if (a === "hublvl") { hubLvl = +b.dataset.v || 0; hubGx = ""; return drawHub(); }
+    if (a === "hubgx") { const m = b.dataset.m || "g"; hubGx = hubGx === m ? "" : m; return drawHub(); }
     if (a === "hubinfo") { hubInfo = !hubInfo; b.setAttribute("aria-expanded", String(hubInfo)); const x = $("#hubinfo"); if (x) { x.textContent = HUBINFO(); x.hidden = !hubInfo; } return; }
-    if (a === "huball") { hubGx = false; hubLvl = 0; hubTag = ""; hubSym = ""; hubSrch = false; $("#hubbody").scrollTop = 0; return drawHub(); }
+    if (a === "huball") { hubGx = ""; hubLvl = 0; hubTg.clear(); hubLs.clear(); hubPf = false; hubSym = ""; hubSrch = false; $("#hubbody").scrollTop = 0; return drawHub(); }
     if (a === "hubsrch") { if (hubSrch) return hubX(); hubSrch = true; return drawHub(); }
     if (a === "hubx") return hubX();
-    if (a === "hubpick") return hubPick(b.dataset.s);
+    if (a === "hubpick") return hubPick(b.dataset.s, b.dataset.n);
     if (a === "hubsub") { // segui o smetti di seguire il ticker dalla riga della notizia (senza aprirla)
       e.preventDefault(); e.stopPropagation();
       const x = b.dataset.s; if (!x) return;
       st.nsub = { ...(st.nsub || {}) };
       const on = !st.nsub[x];
       if (on) st.nsub[x] = Date.now(); else { delete st.nsub[x]; chrome.runtime.sendMessage({ type: "newsread", s: x }).catch(() => {}); }
-      persist(); drawHub(); draw(); if (npop) drawNpop();
+      subTags(x, on); persist(); drawHub(); draw(); if (npop) drawNpop();
       if (newsOn && cur === x) { const nb = root.querySelector("#nbellbox .nbell"); if (nb) nbellFlip(nb, on); }
       if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) root.querySelectorAll(`#hubbody .hbell[data-s="${CSS.escape(x)}"] svg`).forEach((ic) => ic.animate([0, 18, -14, 10, -6, 3, 0].map((d) => ({ transform: `rotate(${d}deg)` })), { duration: 700, easing: "ease-out" }));
       return;
@@ -6618,8 +7432,9 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (a === "efindx") { eFind = false; eQ = ""; return drawEarn(); }
     if (a === "calrefresh") {
       if (hub) { loadHub(true); return drawHub(); } // notizie: le richiedo tutte
+      if (dk) { dkLoad(dk.m, dk.k, true); return drawDkTable(); }
       eAnch = true;
-      if (st.calv !== "e") return loadCal(true);
+      if (st.calv !== "e") { calSmooth = Date.now() + 3000; drawCal(true); return loadCal(true); }
       // utili: torno alla settimana e al giorno di oggi
       const td = nyDay(), wd = new Date(ymdU(td)).getUTCDay();
       eMon = monOf(td); eAll = false; eDf = "all"; eOpen = wd >= 1 && wd <= 5 ? td : null;
@@ -6642,7 +7457,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (a === "eview") { st.eview = b.dataset.v === "r" ? "r" : "w"; persist(); drawEarn(); $("#ebody").scrollTop = 0; if (st.eview === "r") eScroll(nyDay()); return fadeIn($("#ebody")); }
     if (a === "esort") { eSort = eSort === "d" ? "a" : eSort === "a" ? null : "d"; return drawEarn(); } // tre clic: dalla più alta, dalla più bassa, ordine solito
     if (a === "eresall") { eOpen = b.dataset.d; drawEarn(); return eScroll(b.dataset.d); }
-    if (a === "calv") { hub = false; applyCalv(); syncSec(); return setCalv(b.dataset.v === "e" ? "e" : "m"); }
+    if (a === "calv") { hub = false; dk = null; applyCalv(); syncSec(); return setCalv(b.dataset.v === "e" ? "e" : "m"); }
     if (a === "ewk") { eMon = addD(eMon || monOf(nyDay()), 7 * (+b.dataset.d || 0)); eOpen = null; eAll = false; drawEarn(); $("#ebody").scrollTop = 0; return loadEarn(false); }
     if (a === "ecap") { st.ecap = +b.dataset.v || 0; persist(); return drawEarn(); }
     if (a === "esess") { st.esess = b.dataset.v; persist(); return drawEarn(); }
@@ -6657,7 +7472,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     if (a === "lang") { if (st.lang !== b.dataset.v) setLang(b.dataset.v); return; }
     if (a === "updnow") { chrome.runtime.sendMessage({ type: "updnow" }).catch(() => {}); return; }
     if (a === "updx") { UPDX = UPD ? UPD.v : ""; chrome.storage.local.set({ updx: UPDX }).catch(() => {}); return drawUpd(); }
-    if (a === "fsset") { st.fs = b.dataset.v; persist(); apply(); drawSettings(); return; }
+    if (a === "fsset") { st.fs = b.dataset.v === "s" ? "s" : "m"; persist(); apply(); drawSettings(); return; }
     if (a === "nfset") { st.nf = b.dataset.v === "en" ? "en" : "it"; setLang(st.lang); return; } // formato dei numeri, indipendente dalla lingua
     if (a === "settings") { // si apre sempre su "Generali", dalla cima
       drawSettings(); showSect("g"); $("#settings").hidden = false;
@@ -6725,6 +7540,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
       const k = b.dataset.nk, v = b.dataset.v, c = nmCfg();
       if (k === "lg") c.lg = v; else if (k === "top") c.top = v === "cn" ? "cn" : "tk"; else if (k === "sub") c.sub = v === "true";
       st.nm = c; drawSettings(); chartLogo();
+      if (k === "lg") { dkHtml = ""; if (dk && calOpen && !cur) drawDkTable(); if (calOpen && hub && !cur) drawHub(); if (calOpen && !cur && !hub && !dk && st.calv === "e") drawEarn(); drawRes(); }
     }
     else if (a === "toggle") { setOpen(!isOpen()); if (!isOpen() && cur) closeChart(); }
     else if (a === "hide") return hideWidget();
@@ -6749,6 +7565,24 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     }
     else if (a === "rm") { setItems(items().filter((x) => x.s !== b.dataset.s)); }
     else if (a === "addmenu") { e.stopPropagation(); if (!$("#menu").hidden && menuAnchor === b) return closeMenu(); return openMenu(b, addMenu(b.dataset.sym)); }
+    else if ((a === "addto" || a === "addnew") && b.dataset.src === "dk") { // dalla Dock: resto nella Dock
+      const sy = b.dataset.sym; let x = null;
+      for (const c of Object.values(DK)) { x = (c.rows || []).find((y) => y.s === sy); if (x) break; }
+      if (!x) return;
+      const it = { s: x.s, n: niceName(x.s, x.n, x.qt === "CRYPTOCURRENCY" ? "CRYPTOCURRENCY" : x.qt), t: x.n };
+      closeMenu();
+      if (a === "addnew") { // nuova lista: passo alle Liste, dove si scrive il nome
+        st.tab = "list"; dkEdit = false; $("#list").dataset.h = ""; lEdit = false; edit = { mode: "new", add: it };
+        persist(); drawLists(); drawList(); pushSubs(); syncSec(); setTimeout(() => { const n = $("#lname"); if (n) n.focus(); }, 30); return;
+      }
+      const l = st.lists.find((y) => y.id === b.dataset.id); if (!l || (l.items || []).length >= MAX || (l.items || []).some((y) => y.s === x.s)) return;
+      l.items = [...(l.items || []), it]; st.lists = [...st.lists];
+      setTimeout(() => { // un attimo di ✓ sul "+" (dopo il ridisegno)
+        const pb = [...root.querySelectorAll(`.dkplus[data-s="${CSS.escape(sy)}"]`)];
+        pb.forEach((x) => { x.classList.add("ok"); x.innerHTML = CHECKICON; });
+        setTimeout(() => pb.forEach((x) => { x.classList.remove("ok"); x.innerHTML = PLUS; }), 1400);
+      }, 30);
+    }
     else if (a === "addto" || a === "addnew") {
       const x = results.find((y) => y.symbol === b.dataset.sym); if (!x) return;
       const it = { s: x.symbol, n: niceName(x.symbol, x.name, x.type), t: x.name };
@@ -6856,6 +7690,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
       if (r && !$("#list .row")) r.click();
       return;
     }
+    if ((e.key === "Enter" || e.key === " ") && t.classList && t.classList.contains("sgr")) { e.preventDefault(); return t.click(); }
     if ((e.key === "Enter" || e.key === " ") && t.classList && t.classList.contains("row")) { e.preventDefault(); cur === t.dataset.s && mode === "c" ? userCloseChart() : openChart(t.dataset.s); }
     else if (e.key === "Escape") {
       if (cp) closeColor();
@@ -6878,12 +7713,18 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
   function openFind() { const f = $("#find"); f.classList.add("open"); $("#fq").focus(); }
   function shutFind() { closeFind(); $("#find").classList.remove("open"); }
   // un clic fuori dalla casella (e fuori dai risultati da aggiungere) la richiude, anche se c'è del testo
+  // Clic su una riga della lista filtrata: la richiudo dopo il clic, non alla pressione. Prima, la lista tornava
+  // completa sotto il mouse e il clic finiva su un'altra riga (spesso quella del grafico già aperto, che si chiudeva).
+  let findPend = 0;
   root.addEventListener("pointerdown", (e) => {
     const f = $("#find"); if (!f || !f.classList.contains("open")) return;
     const path = e.composedPath();
     if (path.some((n) => n === f || (n.id && (n.id === "fres" || n.id === "pform" || n.id === "menu")) || (n.dataset && n.dataset.a === "findopen"))) return;
+    if (path.some((n) => n.id === "list")) { findPend = Date.now(); return; }
     shutFind();
   }, true);
+  root.addEventListener("click", () => { if (findPend) { findPend = 0; setTimeout(shutFind, 0); } }); // dopo il gestore dei clic (registrato prima)
+  root.addEventListener("pointerup", () => { if (findPend) setTimeout(() => { if (findPend && Date.now() - findPend > 300) { findPend = 0; shutFind(); } }, 350); }); // trascinamento senza clic
   $("#fq").addEventListener("blur", () => setTimeout(() => { const f = $("#find"); if (!$("#fq").value && root.activeElement !== $("#fq")) f.classList.remove("open"); }, 150));
   $("#fq").addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); shutFind(); } });
   function closeFind() {
@@ -7081,7 +7922,9 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     // versioni precedenti: un solo prezzo, senza valuta né data di acquisto
     if (st.pf.some((x) => !Array.isArray(x.lots))) { st.pf = st.pf.map((x) => (Array.isArray(x.lots) ? x : withLots({ ...x, pc: x.pc || x.c || curGuess(x.s) }, [{ q: x.q, p: x.p, d: x.d || null }]))); persist(); }
     if (!st.fxh || typeof st.fxh !== "object") st.fxh = {};
-    if (st.tab !== "pf") st.tab = "list";
+    if (st.tab !== "pf" && st.tab !== "dock") st.tab = "list";
+    if (st.fs === "l") { st.fs = "m"; persist(); } // dimensione "Grande" tolta
+    if (st.lists.some((l) => l && (l.id === "sgi" || l.id === "sgo"))) { st.lists = st.lists.filter((l) => !(l && (l.id === "sgi" || l.id === "sgo"))); if (!st.lists.some((l) => l.id === st.cl)) st.cl = st.lists[0] ? st.lists[0].id : ""; persist(); } // liste della vecchia sezione Segnali
     if ("list" in v) { persist(); try { chrome.storage.local.remove("list"); } catch (_) {} }
     // correggo i nomi generati dal simbolo; nella barra uso lo stesso nome che il ticker ha nelle liste
     const before = JSON.stringify([st.lists, st.bar]);
@@ -7094,7 +7937,7 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     NLOG = Array.isArray(v.nlog) ? v.nlog : []; NLOGSEEN = v.nlogseen || 0; drawNbadge();
     if (/^o/.test(st.sort || "")) st.sort = "none"; // colonna "% Apert." tolta
     if (v.pfbv !== 2) { st.pfb = "p"; persist(); chrome.storage.local.set({ pfbv: 2 }).catch(() => {}); } // 1.87: nel portafoglio prima il prezzo
-    wasVis = !isHidden() && isOpen(); // pagina appena caricata: nessun ripristino automatico
+    wasVis = !isHidden() && isOpen(); // pagina appena caricata: sotto riapro quello che era aperto
     setLang(st.lang === "en" || st.lang === "it" ? st.lang : /^it\b/i.test(navigator.language || "") ? "it" : "en", true);
     // Mostro subito l'ultimo valore registrato (anche da altre schede), poi aggiorno
     try {
@@ -7104,5 +7947,9 @@ m-2170 -3643 c1159 -98 2246 -605 3112 -1452 280 -275 288 -275 548 -19 733
     apply();
     drawRes();
     loop();
+    // da una pagina all'altra il widget resta identico: pannello di sinistra, scorrimento di liste e riquadri
+    if (!isHidden() && isOpen() && st.view) { quiet = Date.now() + 900; restoreView(); }
+    scrLoad();
+    if (st.tab === "dock" || dk) { dkLoadAll(false); dkTick(); }
   });
 })();

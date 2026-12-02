@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.89.0 beta
+
+- New Dock section (flash icon, next to Lists and Portfolio): Trending, Most active, Top gainers and Top losers for stocks and crypto, with live prices, a + to add a ticker to a list and, with the pencil, sections to drag into order or hide. Clicking a section title opens the full table (25 tickers, like Yahoo Finance) on the left, as a table with columns to choose or as a heatmap with a colour legend. The Signals section is gone.
+- The view stays the same from one page to the next: left panel, scroll position of lists, featured tickers, news, earnings and Dock tables. With the right panel closed and only the featured tickers open, the widget reopens that way.
+- Back and forward between the screens of the left panel: Ctrl+Z / Ctrl+Y or the mouse side buttons.
+- Chart, price history and news: the two other views of the same ticker are next to the clock.
+- News section: Tags and Lists menus (several at once), a Portfolio button, a search like the one on the right that also finds tickers you don't follow; bells styled like the row buttons. Followed tickers: a compact box where you choose, for each ticker, which tags send an alert.
+- Chart setups: "Save changes" on the setup in use when you change it; the setup in use is highlighted in violet. The hidden value of an indicator on the price axis is no longer lost.
+- Portfolio: compact add form (current value in bold, quantity × price = initial investment, logo in the search), history and news buttons side by side.
+- Featured tickers: news button for stocks; the wheel scrolls one row at a time, smoothly, without the browser's own jump.
+- Zen mode: hovering the top bar shows every button again; the glow is centred on the owl.
+- Earnings: "$B" on the market cap buttons. Macro: column titles centred, ⟳ goes back to the next release smoothly.
+- Text size: Compact and Large (the old medium size). Settings: the logo row no longer changes size.
+- Fixed: the text of news rows could disappear while scrolling.
+
 ## 1.88.1 beta
 
 - Fixed: with four or more featured tickers the box scrolled badly and cut the rows in half.

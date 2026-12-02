@@ -641,12 +641,14 @@ async function newsRead(sym) {
   seen[sym] = Date.now(); delete nw[sym];
   await chrome.storage.local.set({ nseen: seen, nnew: nw });
 }
+// gruppi dei tag come nel widget (Risultati, Acquisizioni, Dirigenti, Rischi; tutto il resto: Altro)
+const NTGRP = { res: "res", gui: "res", cal: "res", acc: "res", ma: "ma", rst: "ma", exe: "exe", leg: "leg", bk: "leg", lst: "leg" };
 // controllo periodico dei titoli con gli avvisi attivi
 let newsBusy = false;
 async function newsCheck() {
   if (newsBusy) return; newsBusy = true;
   try {
-    const o = await chrome.storage.local.get(["nsub", "nseen", "nnew", "lang", "lists", "pf", "nlog"]);
+    const o = await chrome.storage.local.get(["nsub", "nseen", "nnew", "lang", "lists", "pf", "nlog", "ntags"]);
     // registro delle notifiche (campanella nel pannello): le notizie uscite dopo che hai iniziato a seguire l'azienda
     let log = Array.isArray(o.nlog) ? o.nlog : [];
     const inLog = new Set(log.map((x) => x.link));
@@ -657,7 +659,9 @@ async function newsCheck() {
     for (const k of Object.keys(nw)) if (!sub[k]) delete nw[k];
     for (const sym of Object.keys(sub)) {
       const from = Math.max(seen[sym] || 0, sub[sym] || 0);
-      const all = (await newsFor(sym, true, names[sym])) || [];
+      // solo le notizie con i tag scelti per questo ticker (nessuna scelta: tutti)
+      const okT = o.ntags && Array.isArray(o.ntags[sym]) ? new Set(o.ntags[sym]) : null;
+      const all = ((await newsFor(sym, true, names[sym])) || []).filter((n) => !okT || okT.has(NTGRP[n.tag] || "gen"));
       for (const n of all) if (n.t > (sub[sym] || 0) && n.link && !inLog.has(n.link)) {
         inLog.add(n.link);
         log.push({ s: sym, t: n.t, at: Date.now(), title: n.title, titleIt: n.titleIt, link: n.link, tag: n.tag, lvl: n.lvl, k: n.k, src: n.src });
@@ -992,14 +996,16 @@ function openSide(tab) {
   return win(); // browser senza pannello laterale: una finestrella stretta
 }
 try { if (chrome.sidePanel && chrome.sidePanel.setPanelBehavior) chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false }).catch(() => {}); } catch (_) {}
+// riaprendo il widget: il pannello resta chiuso se l'avevi chiuso tenendo i titoli in evidenza (se non ce ne sono, lo apro)
+const reopen = (open, bar, barOff) => open !== false || !!barOff || !(Array.isArray(bar) && bar.some(Boolean));
 chrome.action.onClicked.addListener(async (tab) => {
   if (!canEmbed(tab)) return openSide(tab);
   if (await isExcluded(tab)) return;
   const w = await ensureWidget(tab);
   if (!w) return;
-  const { hidden, open } = await chrome.storage.local.get(["hidden", "open"]);
-  // appena comparso col clic: aperto; già presente: apro o chiudo il pannello
-  chrome.storage.local.set(hidden || w === "new" ? { hidden: false, open: true } : { open: !open });
+  const { hidden, open, bar, barOff } = await chrome.storage.local.get(["hidden", "open", "bar", "barOff"]);
+  // nascosto o appena comparso: torna com'era (solo i titoli in evidenza, se avevi chiuso il pannello); già visibile: apro o chiudo il pannello
+  chrome.storage.local.set(hidden || w === "new" ? { hidden: false, open: reopen(open, bar, barOff) } : { open: !open });
 });
 // Scorciatoia di Chrome (predefinita Alt+Shift+M): mostra il widget o lo nasconde
 chrome.commands.onCommand.addListener(async (cmd, tab) => {
@@ -1010,9 +1016,9 @@ chrome.commands.onCommand.addListener(async (cmd, tab) => {
   if (!tab || (await isExcluded(tab))) return;
   const w = await ensureWidget(tab);
   if (!w) return;
-  const { hidden, open } = await chrome.storage.local.get(["hidden", "open"]);
-  // nascosto o appena comparso: lo apro col pannello; visibile (anche solo la barra, col pannello chiuso): lo nascondo subito
-  chrome.storage.local.set(hidden || w === "new" ? { hidden: false, open: true } : { hidden: true });
+  const { hidden, open, bar, barOff } = await chrome.storage.local.get(["hidden", "open", "bar", "barOff"]);
+  // nascosto o appena comparso: torna com'era; visibile (anche solo la barra, col pannello chiuso): lo nascondo subito
+  chrome.storage.local.set(hidden || w === "new" ? { hidden: false, open: reopen(open, bar, barOff) } : { hidden: true });
 });
 chrome.runtime.onMessage.addListener((msg, _sender, send) => {
   if (msg.type === "cmdkey") {
@@ -1021,3 +1027,5 @@ chrome.runtime.onMessage.addListener((msg, _sender, send) => {
   }
   if (msg.type === "shortcuts") chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
 });
+
+importScripts("dock.js"); // Dock: liste di mercato di Yahoo Finance (azioni e cripto)
